@@ -1,0 +1,74 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  formatDate,
+  formatDateRange,
+  fromTimestamp,
+  parseDate,
+  parseTime,
+  toDateString,
+  toTimestamp,
+  toTimeString,
+} from './date';
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date(2027, 5, 15, 12));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+describe('dates', () => {
+  it('uses the local day, also late in the evening', () => {
+    expect(toDateString(new Date(2027, 0, 5, 23, 59))).toBe('2027-01-05');
+  });
+
+  it('reads back the date it wrote', () => {
+    expect(toDateString(parseDate('2028-02-29'))).toBe('2028-02-29');
+  });
+});
+
+describe('times', () => {
+  it('writes two digits', () => {
+    expect(toTimeString(new Date(2027, 0, 1, 7, 5))).toBe('07:05');
+  });
+
+  it('reads back the time it wrote', () => {
+    expect(toTimeString(parseTime('23:40'))).toBe('23:40');
+  });
+});
+
+describe('timestamps', () => {
+  it('stores the local time of the airport without a time zone', () => {
+    expect(toTimestamp('2027-01-16', '23:40')).toBe('2027-01-16T23:40:00');
+  });
+
+  it('does not shift the time when the phone is in another time zone', () => {
+    expect(fromTimestamp('2027-01-16T23:40:00')).toEqual({
+      date: '2027-01-16',
+      time: '23:40',
+    });
+  });
+});
+
+describe('formatDate', () => {
+  it('leaves out the current year', () => {
+    expect(formatDate('2027-04-14')).toBe('14 April');
+  });
+
+  it('shows another year', () => {
+    expect(formatDate('2028-04-14')).toBe('14 April 2028');
+  });
+});
+
+describe('formatDateRange', () => {
+  it.each([
+    ['2027-09-02', '2027-09-09', '2 – 9 September'],
+    ['2027-04-28', '2027-05-03', '28 April – 3 May'],
+    ['2027-09-02', '2027-09-02', '2 September'],
+    ['2027-12-28', '2028-01-04', '28 December – 4 January 2028'],
+  ])('from %s to %s', (start, end, expected) => {
+    expect(formatDateRange(start, end)).toBe(expected);
+  });
+});

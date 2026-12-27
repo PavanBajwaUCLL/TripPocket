@@ -1,0 +1,66 @@
+import { TEST_USER } from './fakeSupabase';
+
+/** YYYY-MM-DD, a number of days from today. */
+export function inDays(days: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+export function createTrip(name: string, start: number, end: number) {
+  return {
+    id: `trip-${name.toLowerCase()}`,
+    name,
+    destination: name,
+    start_date: inDays(start),
+    end_date: inDays(end),
+    status: 'planned',
+  };
+}
+
+const LEG = { airline: '', flight_number: '', terminal: '' };
+
+/** A trip to India, with a flight through Doha for the test user. */
+export function createTripWithFlight() {
+  const trip = createTrip('India', 10, 20);
+  const flight = {
+    ...LEG,
+    id: 'flight-1',
+    trip_id: trip.id,
+    from_city: 'Brussels',
+    to_city: 'New Delhi',
+    departs_at: `${inDays(10)}T11:00:00`,
+    airline: 'Qatar Airways',
+    booking_reference: 'ABC123',
+  };
+  const stop = {
+    ...LEG,
+    id: 'stop-1',
+    flight_id: flight.id,
+    position: 1,
+    city: 'Doha',
+    departs_at: `${inDays(10)}T20:15:00`,
+  };
+  const pass = {
+    flight_id: flight.id,
+    traveler_name: TEST_USER.name,
+    file_path: null,
+    created_at: '2026-01-01T00:00:00',
+  };
+  return {
+    trips: [trip],
+    flights: [flight],
+    flight_stops: [stop],
+    boarding_passes: [
+      { ...pass, id: 'pass-1', stop_id: null, seat: '12A' },
+      { ...pass, id: 'pass-2', stop_id: stop.id, seat: '30C' },
+    ],
+  };
+}
+
+export const PDF = {
+  contents: Cypress.Buffer.from('%PDF-1.4 test'),
+  fileName: 'boarding-pass.pdf',
+  mimeType: 'application/pdf',
+};
