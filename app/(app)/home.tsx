@@ -1,34 +1,107 @@
+import { Fragment, useCallback, useState } from 'react';
 import { Image, Pressable, StyleSheet } from 'react-native';
-import { router } from 'expo-router';
-import { Row, Stack, Text } from '@/components/primitives';
+import { router, useFocusEffect } from 'expo-router';
+import { FormError } from '@/components/auth/FormError';
+import { EmptyState, Row, Skeleton, Stack, Text } from '@/components/primitives';
+import { StyledButton } from '@/components/StyledButton';
 import { TabScreen } from '@/components/TabScreen';
 import { TripCard } from '@/components/TripCard';
+import { useAction } from '@/hooks/useAction';
+import { getDataErrorMessage } from '@/services';
 import { useAuthStore } from '@/state/useAuthStore';
+import { useTripStore } from '@/state/useTripStore';
 import { colors } from '@/theme';
+import type { Trip } from '@/types';
+import { formatDateRange } from '@/utils/date';
+import {
+  formatCount,
+  getTripChips,
+  getTripPhase,
+  TRIP_ILLUSTRATIONS,
+} from '@/utils/trips';
+import type { TripPhase } from '@/utils/trips';
 
-interface SectionHeaderProps {
-  title: string;
-  count: string;
-}
+const SECTIONS: { phase: TripPhase; title: string; status: string }[] = [
+  { phase: 'active', title: 'Active', status: 'Active' },
+  { phase: 'past', title: 'Past', status: 'Completed' },
+  { phase: 'upcoming', title: 'Upcoming', status: 'Planned' },
+];
 
-function SectionHeader({ title, count }: SectionHeaderProps) {
-  return (
-    <Row justify="space-between">
-      <Text size="section" weight="extrabold">
-        {title}
-      </Text>
-      <Text size="sm" color={colors.muted}>
-        {count}
-      </Text>
-    </Row>
-  );
+function TripList({ trips }: { trips: Trip[] }) {
+  if (trips.length === 0) {
+    return (
+      <EmptyState
+        title="No trips yet"
+        description="Create your first trip to keep all your tickets, hotels and documents together."
+        action={
+          <StyledButton
+            label="Create a trip"
+            onPress={() => router.push('/new-trip')}
+            testID="first-trip-button"
+          />
+        }
+      />
+    );
+  }
+
+  return SECTIONS.map(({ phase, title, status }) => {
+    const sectionTrips = trips.filter((trip) => getTripPhase(trip) === phase);
+    if (sectionTrips.length === 0) return null;
+    // Trips are sorted by start date. The most recent past trip comes first.
+    if (phase === 'past') sectionTrips.reverse();
+
+    return (
+      <Fragment key={phase}>
+        <Row justify="space-between">
+          <Text size="section" weight="extrabold">
+            {title}
+          </Text>
+          <Text size="sm" color={colors.muted}>
+            {formatCount(sectionTrips.length, 'trip')}
+          </Text>
+        </Row>
+        {sectionTrips.map((trip) => {
+          const card = {
+            name: trip.name,
+            dates: formatDateRange(trip.startDate, trip.endDate),
+            illustration: TRIP_ILLUSTRATIONS[phase],
+          };
+          return phase === 'active' ? (
+            <TripCard
+              key={trip.id}
+              variant="featured"
+              chips={getTripChips(trip)}
+              {...card}
+            />
+          ) : (
+            <TripCard key={trip.id} variant="compact" status={status} {...card} />
+          );
+        })}
+      </Fragment>
+    );
+  });
 }
 
 export default function HomeScreen() {
   const name = useAuthStore((state) => state.user?.name);
+  const { trips, loadTrips } = useTripStore();
+  const { isLoading, error, run } = useAction(getDataErrorMessage);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      run(loadTrips);
+    }, [loadTrips, run]),
+  );
+
+  const handleRefresh = async () => {
+    setIsRefreshing(true);
+    await run(loadTrips);
+    setIsRefreshing(false);
+  };
 
   return (
-    <TabScreen active="trips">
+    <TabScreen active="trips" isRefreshing={isRefreshing} onRefresh={handleRefresh}>
       <Row justify="space-between">
         <Stack gap="hairline">
           <Text size="bodyTight" color={colors.muted}>
@@ -54,32 +127,21 @@ export default function HomeScreen() {
         </Pressable>
       </Row>
 
-      <SectionHeader title="Active" count="1 trip" />
-      <TripCard
-        variant="featured"
-        name="Japan"
-        dates="14 April – 28 April"
-        illustration={require('../../assets/images/trips/japan.png')}
-        chips={['2 flights', '2 hotels', '4 documents']}
-      />
-
-      <SectionHeader title="Past" count="1 trip" />
-      <TripCard
-        variant="compact"
-        name="Italy"
-        dates="2 – 9 September"
-        illustration={require('../../assets/images/trips/italy.png')}
-        status="Completed"
-      />
-
-      <SectionHeader title="Upcoming" count="1 trip" />
-      <TripCard
-        variant="compact"
-        name="Norway"
-        dates="12 – 19 December"
-        illustration={require('../../assets/images/trips/norway.png')}
-        status="Planned"
-      />
+      <FormError message={error} />
+      {trips !== null && <TripList trips={trips} />}
+      {trips === null && isLoading && (
+        <>
+          <Skeleton height={210} borderRadius={24} />
+          <Skeleton height={104} borderRadius={20} />
+        </>
+      )}
+      {trips === null && error !== undefined && (
+        <StyledButton
+          label="Try again"
+          variant="secondary"
+          onPress={() => run(loadTrips)}
+        />
+      )}
     </TabScreen>
   );
 }

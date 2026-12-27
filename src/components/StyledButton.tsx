@@ -1,11 +1,13 @@
 import { Pressable, StyleSheet } from 'react-native';
-import { colors } from '../theme';
+import { colors, spacing } from '../theme';
+import { Icon } from './primitives/Icon';
 import { Spinner } from './primitives/Spinner';
 import { Text } from './primitives/Text';
 
 interface StyledButtonProps {
   label: string;
   onPress: () => void;
+  icon?: React.ComponentProps<typeof Icon>['name'];
   variant?: 'primary' | 'secondary';
   isLoading?: boolean;
   disabled?: boolean;
@@ -15,6 +17,7 @@ interface StyledButtonProps {
 export function StyledButton({
   label,
   onPress,
+  icon,
   variant = 'primary',
   isLoading = false,
   disabled = false,
@@ -38,9 +41,12 @@ export function StyledButton({
       {isLoading ? (
         <Spinner size="small" color={labelColor} />
       ) : (
-        <Text size="label" weight="extrabold" color={labelColor}>
-          {label}
-        </Text>
+        <>
+          {icon !== undefined && <Icon name={icon} size={20} color={labelColor} />}
+          <Text size="label" weight="extrabold" color={labelColor}>
+            {label}
+          </Text>
+        </>
       )}
     </Pressable>
   );
@@ -51,6 +57,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'stretch',
     borderRadius: 14,
+    flexDirection: 'row',
+    gap: spacing.sm,
     height: 52,
     justifyContent: 'center',
   },

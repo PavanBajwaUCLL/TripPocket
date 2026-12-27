@@ -1,0 +1,50 @@
+import { StyleSheet, View } from 'react-native';
+import { colors, spacing } from '../../theme';
+import { Text } from './Text';
+
+interface FieldProps {
+  label: string;
+  children: React.ReactNode;
+  error?: string;
+  isFocused?: boolean;
+}
+
+/** Label, box and error message shared by every form field. */
+export function Field({ label, children, error, isFocused = false }: FieldProps) {
+  return (
+    <View style={styles.container}>
+      <Text size="bodyTight" weight="semibold" color={colors.muted}>
+        {label}
+      </Text>
+      <View
+        style={[
+          styles.box,
+          isFocused && styles.boxFocused,
+          error !== undefined && styles.boxError,
+        ]}
+      >
+        {children}
+      </View>
+      {error !== undefined && (
+        <Text size="sm" color={colors.danger}>
+          {error}
+        </Text>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { alignSelf: 'stretch', gap: spacing.sm },
+  box: {
+    alignItems: 'center',
+    backgroundColor: colors.field,
+    borderColor: colors.field,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    flexDirection: 'row',
+    height: 50,
+  },
+  boxFocused: { borderColor: colors.primary },
+  boxError: { borderColor: colors.danger },
+});

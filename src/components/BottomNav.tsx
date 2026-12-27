@@ -1,4 +1,4 @@
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Nav, NavItem } from './primitives';
@@ -34,18 +34,18 @@ export function BottomNav({ active }: BottomNavProps) {
         onPress={() => router.replace('/profile')}
       />
       <View style={styles.newTripRow} pointerEvents="box-none">
-        <View
-          accessible
+        <Pressable
           accessibilityRole="button"
           accessibilityLabel="New trip"
-          aria-disabled
-          style={styles.newTrip}
+          onPress={() => router.push('/new-trip')}
+          style={({ pressed }) => [styles.newTrip, pressed && styles.pressed]}
+          testID="new-trip-button"
         >
           <Image
             source={require('../../assets/images/icons/plus.png')}
             style={styles.plus}
           />
-        </View>
+        </Pressable>
       </View>
     </Nav>
   );
@@ -73,5 +73,6 @@ const styles = StyleSheet.create({
     shadowRadius: 7,
     width: 56,
   },
+  pressed: { opacity: 0.85 },
   plus: { height: 26, width: 26 },
 });

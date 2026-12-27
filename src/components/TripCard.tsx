@@ -50,7 +50,12 @@ export function TripCard(props: TripCardProps) {
         {props.variant === "featured" ? (
           <View style={styles.featuredContent}>
             <Stack gap="xs">
-              <Text size="title" weight="extrabold" color={colors.white}>
+              <Text
+                size="title"
+                weight="extrabold"
+                color={colors.white}
+                numberOfLines={1}
+              >
                 {name}
               </Text>
               <Text color={colors.white}>{dates}</Text>
@@ -63,15 +68,20 @@ export function TripCard(props: TripCardProps) {
           </View>
         ) : (
           <View style={styles.compactContent}>
-            <Row justify="space-between" align="flex-end">
-              <Stack>
-                <Text size="cardTitle" weight="extrabold" color={colors.white}>
+            <Row justify="space-between" align="flex-end" gap="sm">
+              <View style={styles.compactText}>
+                <Text
+                  size="cardTitle"
+                  weight="extrabold"
+                  color={colors.white}
+                  numberOfLines={1}
+                >
                   {name}
                 </Text>
                 <Text size="bodyTight" color={colors.white}>
                   {dates}
                 </Text>
-              </Stack>
+              </View>
               <Badge label={props.status} variant="onImage" />
             </Row>
           </View>
@@ -99,6 +109,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: 20,
   },
+  compactText: { flex: 1 },
   compactContent: {
     bottom: 12,
     left: spacing.md,

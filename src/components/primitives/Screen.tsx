@@ -1,11 +1,14 @@
-import { ScrollView, View, StyleSheet } from 'react-native';
-import { spacing } from '../../theme';
+import { RefreshControl, ScrollView, View, StyleSheet } from 'react-native';
+import { colors, spacing } from '../../theme';
 
 interface ScreenProps {
   children: React.ReactNode;
   padding?: 'none' | 'sm' | 'md' | 'lg';
   scrollable?: boolean;
   backgroundColor?: string;
+  /** Enables pull to refresh on a scrollable screen. */
+  onRefresh?: () => void;
+  isRefreshing?: boolean;
 }
 
 export function Screen({
@@ -13,6 +16,8 @@ export function Screen({
   padding = 'md',
   scrollable = true,
   backgroundColor,
+  onRefresh,
+  isRefreshing = false,
 }: ScreenProps) {
   const background = backgroundColor !== undefined && { backgroundColor };
 
@@ -28,6 +33,16 @@ export function Screen({
     <ScrollView
       style={[styles.scroll, background]}
       contentContainerStyle={[styles.content, styles[padding]]}
+      refreshControl={
+        onRefresh && (
+          <RefreshControl
+            colors={[colors.primary]}
+            onRefresh={onRefresh}
+            refreshing={isRefreshing}
+            tintColor={colors.primary}
+          />
+        )
+      }
     >
       {children}
     </ScrollView>

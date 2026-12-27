@@ -6,6 +6,7 @@ export { CodeInput } from './CodeInput';
 export { Container } from './Container';
 export { Divider } from './Divider';
 export { EmptyState } from './EmptyState';
+export { Field } from './Field';
 export { Icon } from './Icon';
 export { InputField } from './InputField';
 export { Menu } from './Menu';

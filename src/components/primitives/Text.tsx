@@ -18,6 +18,7 @@ interface TextProps {
     | 'dialogTitle'
     | 'screenTitle'
     | 'heading'
+    | 'pageTitle'
     | 'title'
     | 'display';
   weight?: 'normal' | 'medium' | 'semibold' | 'bold' | 'extrabold';
@@ -71,6 +72,7 @@ const styles = StyleSheet.create({
   dialogTitle: { fontSize: 17, lineHeight: 21 },
   screenTitle: { fontSize: 22, lineHeight: 28 },
   heading: { fontSize: 26, lineHeight: 32.5 },
+  pageTitle: { fontSize: 28, lineHeight: 35 },
   title: { fontSize: 30, lineHeight: 38 },
   display: { fontSize: 36, lineHeight: 45 },
   // Each weight is its own font file, so fontWeight must not be set as well.
