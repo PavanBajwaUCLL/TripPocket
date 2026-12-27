@@ -2,6 +2,7 @@ export { Avatar } from './Avatar';
 export { Badge } from './Badge';
 export { Card } from './Card';
 export { Checkbox } from './Checkbox';
+export { CodeInput } from './CodeInput';
 export { Container } from './Container';
 export { Divider } from './Divider';
 export { EmptyState } from './EmptyState';

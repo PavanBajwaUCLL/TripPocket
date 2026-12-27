@@ -6,6 +6,8 @@ export const colors = {
   ink: '#0d1b3e',
   muted: '#5b6779',
   border: '#dde3ec',
+  field: '#f4f6fa',
+  danger: '#b42318',
   white: '#ffffff',
 } as const;
 

@@ -15,6 +15,8 @@ interface TextProps {
     | 'section'
     | 'subtitle'
     | 'cardTitle'
+    | 'dialogTitle'
+    | 'screenTitle'
     | 'heading'
     | 'title'
     | 'display';
@@ -66,6 +68,8 @@ const styles = StyleSheet.create({
   section: { fontSize: 16, lineHeight: 20 },
   subtitle: { fontSize: 18, lineHeight: 23 },
   cardTitle: { fontSize: 20, lineHeight: 25 },
+  dialogTitle: { fontSize: 17, lineHeight: 21 },
+  screenTitle: { fontSize: 22, lineHeight: 28 },
   heading: { fontSize: 26, lineHeight: 32.5 },
   title: { fontSize: 30, lineHeight: 38 },
   display: { fontSize: 36, lineHeight: 45 },

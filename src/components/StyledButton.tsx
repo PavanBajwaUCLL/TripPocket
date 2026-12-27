@@ -8,6 +8,7 @@ interface StyledButtonProps {
   onPress: () => void;
   variant?: 'primary' | 'secondary';
   isLoading?: boolean;
+  disabled?: boolean;
   testID?: string;
 }
 
@@ -16,6 +17,7 @@ export function StyledButton({
   onPress,
   variant = 'primary',
   isLoading = false,
+  disabled = false,
   testID,
 }: StyledButtonProps) {
   const labelColor = variant === 'primary' ? colors.white : colors.primary;
@@ -24,17 +26,17 @@ export function StyledButton({
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      disabled={isLoading}
+      disabled={isLoading || disabled}
       style={({ pressed }) => [
         styles.base,
         styles[variant],
         pressed && styles.pressed,
-        isLoading && styles.disabled,
+        (isLoading || disabled) && styles.disabled,
       ]}
       testID={testID}
     >
       {isLoading ? (
-        <Spinner size="small" />
+        <Spinner size="small" color={labelColor} />
       ) : (
         <Text size="label" weight="extrabold" color={labelColor}>
           {label}
