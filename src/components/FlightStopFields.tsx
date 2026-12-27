@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
+import { FileField } from './FileField';
 import { FlightLegFields, type FlightLegValues } from './FlightLegFields';
 import { InputField, Row, Text } from './primitives';
 import { colors, spacing } from '../theme';
@@ -12,7 +13,7 @@ interface FlightStopFieldsProps {
   /** For example "Flight 2: Doha → Tokyo". */
   nextFlightTitle: string;
   values: FlightStopValues;
-  onChange: (key: keyof FlightStop, value: string) => void;
+  onChange: (changes: Partial<FlightStopValues>) => void;
   onRemove: () => void;
   initialDate?: string;
   getRequiredError: (value: string | undefined, message: string) => string | undefined;
@@ -51,7 +52,7 @@ export function FlightStopFields({
       <InputField
         label="Where do you change planes?"
         value={values.city}
-        onChangeText={(city) => onChange('city', city)}
+        onChangeText={(city) => onChange({ city })}
         placeholder="Doha"
         autoCapitalize="words"
         error={getRequiredError(values.city, 'Enter a city.')}
@@ -66,6 +67,12 @@ export function FlightStopFields({
         initialDate={initialDate}
         getRequiredError={getRequiredError}
         testIDPrefix={`${testID}-`}
+      />
+      <FileField
+        name="boarding pass"
+        value={values.boardingPass}
+        onChange={(boardingPass) => onChange({ boardingPass })}
+        testID={`${testID}-file`}
       />
     </View>
   );

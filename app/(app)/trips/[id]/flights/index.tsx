@@ -7,6 +7,7 @@ import {
   getFlightSummary,
   getFlightTitle,
   getRoute,
+  getPassLabel,
   getStopsSummary,
 } from '@/utils/flights';
 
@@ -37,6 +38,7 @@ export default function FlightsScreen() {
           title={getFlightTitle(flight)}
           subtitle={getFlightSummary(flight)}
           detail={getStopsSummary(flight)}
+          badge={getPassLabel(flight)}
           onPress={() => router.push(`/trips/${id}/flights/${flight.id}`)}
           testID="flight-row"
         />

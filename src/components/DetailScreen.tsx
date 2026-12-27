@@ -10,6 +10,8 @@ interface DetailScreenProps {
   /** Name of the previous screen, next to the back button. */
   backLabel: string;
   onBack: () => void;
+  /** Button at the top right. */
+  action?: React.ReactNode;
   children: React.ReactNode;
   footer?: React.ReactNode;
 }
@@ -20,6 +22,7 @@ export function DetailScreen({
   subtitle,
   backLabel,
   onBack,
+  action,
   children,
   footer,
 }: DetailScreenProps) {
@@ -27,7 +30,12 @@ export function DetailScreen({
     <PaddedScreen footer={footer}>
       <View style={styles.back}>
         <BackButton onPress={onBack} />
-        <Text weight="semibold">{backLabel}</Text>
+        <View style={styles.backLabel}>
+          <Text weight="semibold" numberOfLines={1}>
+            {backLabel}
+          </Text>
+        </View>
+        {action}
       </View>
       <View style={styles.heading}>
         <Text size="pageTitle" weight="extrabold">
@@ -46,5 +54,6 @@ export function DetailScreen({
 
 const styles = StyleSheet.create({
   back: { alignItems: 'center', flexDirection: 'row', gap: spacing.snug },
+  backLabel: { flex: 1 },
   heading: { gap: spacing.tight },
 });

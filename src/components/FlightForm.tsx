@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { FormError } from './auth/FormError';
 import { DetailScreen } from './DetailScreen';
+import { FileField } from './FileField';
 import { EMPTY_LEG, FlightLegFields, type FlightLegValues } from './FlightLegFields';
 import { FlightStopFields, type FlightStopValues } from './FlightStopFields';
 import { FormRow } from './FormRow';
@@ -29,6 +30,7 @@ function toLeg(values: FlightLegValues): FlightLeg | undefined {
     flightNumber: values.flightNumber.trim(),
     terminal: values.terminal.trim(),
     seat: values.seat.trim(),
+    boardingPass: values.boardingPass,
   };
 }
 
@@ -41,6 +43,7 @@ function toStop(values: FlightStopValues): FlightStop | undefined {
 
 interface FlightFormProps {
   title: string;
+  backLabel?: string;
   onBack: () => void;
   submitLabel: string;
   /** Saves the flight and leaves the screen. An error is shown in the form. */
@@ -54,6 +57,7 @@ interface FlightFormProps {
 
 export function FlightForm({
   title,
+  backLabel = 'Flights',
   onBack,
   submitLabel,
   onSubmit,
@@ -66,13 +70,13 @@ export function FlightForm({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const { isLoading, error, run } = useAction(getDataErrorMessage);
 
-  const setValue = (key: keyof FormValues) => (value: string) =>
-    setValues((current) => ({ ...current, [key]: value }));
+  const change = (changes: Partial<FormValues>) =>
+    setValues((current) => ({ ...current, ...changes }));
 
-  const setStopValue = (index: number, key: keyof FlightStop, value: string) =>
+  const changeStop = (index: number, changes: Partial<FlightStopValues>) =>
     setStops((current) =>
       current.map((stop, position) =>
-        position === index ? { ...stop, [key]: value } : stop,
+        position === index ? { ...stop, ...changes } : stop,
       ),
     );
 
@@ -118,10 +122,20 @@ export function FlightForm({
     return `Flight ${index + 1}: ${getFlightTitle({ from, to })}`;
   };
 
+  // Below its own flight when there are stops, otherwise at the end of the form.
+  const firstFile = (
+    <FileField
+      name="boarding pass"
+      value={values.boardingPass}
+      onChange={(boardingPass) => change({ boardingPass })}
+      testID="file"
+    />
+  );
+
   return (
     <DetailScreen
       title={title}
-      backLabel="Flights"
+      backLabel={backLabel}
       onBack={onBack}
       footer={
         <View style={styles.footer}>
@@ -141,7 +155,7 @@ export function FlightForm({
           <InputField
             label="From"
             value={values.from}
-            onChangeText={setValue('from')}
+            onChangeText={(from) => change({ from })}
             placeholder="Brussels"
             autoCapitalize="words"
             error={getRequiredError(values.from, 'Enter a city.')}
@@ -150,7 +164,7 @@ export function FlightForm({
           <InputField
             label={hasStops ? 'Final destination' : 'To'}
             value={values.to}
-            onChangeText={setValue('to')}
+            onChangeText={(to) => change({ to })}
             placeholder="Tokyo"
             autoCapitalize="words"
             error={getRequiredError(values.to, 'Enter a city.')}
@@ -166,17 +180,18 @@ export function FlightForm({
         )}
         <FlightLegFields
           values={values}
-          onChange={(key, value) => setValue(key)(value)}
+          onChange={change}
           initialDate={tripStartDate}
           getRequiredError={getRequiredError}
         />
+        {hasStops && firstFile}
         {stops.map((stop, index) => (
           <FlightStopFields
             key={index}
             number={index + 1}
             nextFlightTitle={getLegTitle(index + 1)}
             values={stop}
-            onChange={(key, value) => setStopValue(index, key, value)}
+            onChange={(changes) => changeStop(index, changes)}
             onRemove={() => removeStop(index)}
             initialDate={
               (index === 0 ? values.date : stops[index - 1].date) ?? tripStartDate
@@ -188,11 +203,12 @@ export function FlightForm({
         <InputField
           label="Booking reference"
           value={values.bookingReference}
-          onChangeText={setValue('bookingReference')}
+          onChangeText={(bookingReference) => change({ bookingReference })}
           placeholder="Optional"
           autoCapitalize="characters"
           testID="reference-input"
         />
+        {!hasStops && firstFile}
         <StyledButton
           label="Add stop"
           icon="add"

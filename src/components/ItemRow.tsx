@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { Card, Icon, Row, Text } from './primitives';
+import { Badge, Card, Icon, Row, Text } from './primitives';
 import { colors, spacing } from '../theme';
 
 interface ItemRowProps {
@@ -8,6 +8,8 @@ interface ItemRowProps {
   subtitle: string;
   /** Extra line below the subtitle. */
   detail?: string;
+  /** Short label on the right. */
+  badge?: string;
   onPress: () => void;
   testID?: string;
 }
@@ -18,12 +20,13 @@ export function ItemRow({
   title,
   subtitle,
   detail,
+  badge,
   onPress,
   testID,
 }: ItemRowProps) {
   return (
     <Card
-      accessibilityLabel={[title, subtitle, detail].filter(Boolean).join(', ')}
+      accessibilityLabel={[title, subtitle, detail, badge].filter(Boolean).join(', ')}
       onPress={onPress}
       testID={testID}
       variant="outlined"
@@ -45,6 +48,11 @@ export function ItemRow({
             </Text>
           )}
         </View>
+        {badge !== undefined && (
+          <View style={styles.badge}>
+            <Badge label={badge} variant="soft" />
+          </View>
+        )}
       </Row>
     </Card>
   );
@@ -59,5 +67,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 42,
   },
+  badge: { alignSelf: 'center' },
   text: { flex: 1, gap: spacing.hairline },
 });

@@ -4,13 +4,13 @@ import { Text } from './Text';
 
 interface BadgeProps {
   label: string;
-  variant?: 'default' | 'success' | 'warning' | 'error' | 'onImage';
+  variant?: 'default' | 'success' | 'warning' | 'error' | 'onImage' | 'soft';
 }
 
 export function Badge({ label, variant = 'default' }: BadgeProps) {
   return (
     <View style={[styles.base, styles[variant]]}>
-      {variant === 'onImage' ? (
+      {variant === 'onImage' || variant === 'soft' ? (
         <Text size="sm" weight="extrabold" color={colors.primary}>
           {label}
         </Text>
@@ -43,6 +43,10 @@ const styles = StyleSheet.create({
   onImage: {
     backgroundColor: colors.white,
     paddingHorizontal: 11,
+    paddingVertical: 5,
+  },
+  soft: {
+    backgroundColor: colors.primarySoft,
     paddingVertical: 5,
   },
 });

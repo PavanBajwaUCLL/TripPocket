@@ -2,10 +2,12 @@
 export const colors = {
   primary: '#3b3bd9',
   primarySoft: '#ececff',
+  primaryBorder: '#aab4f5',
   accent: '#d9480f',
   ink: '#0d1b3e',
   muted: '#5b6779',
   border: '#dde3ec',
+  dashed: '#b8c4cf',
   field: '#f4f6fa',
   danger: '#b42318',
   dangerBorder: '#f1b5b0',

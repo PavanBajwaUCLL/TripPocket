@@ -11,11 +11,12 @@ export const EMPTY_LEG: FlightLegValues = {
   flightNumber: '',
   terminal: '',
   seat: '',
+  boardingPass: null,
 };
 
 interface FlightLegFieldsProps {
   values: FlightLegValues;
-  onChange: (key: keyof FlightLeg, value: string) => void;
+  onChange: (changes: Partial<FlightLegValues>) => void;
   /** The calendar opens here when no date is chosen yet. */
   initialDate?: string;
   getRequiredError: (value: string | undefined, message: string) => string | undefined;
@@ -31,7 +32,8 @@ export function FlightLegFields({
   getRequiredError,
   testIDPrefix = '',
 }: FlightLegFieldsProps) {
-  const setValue = (key: keyof FlightLeg) => (value: string) => onChange(key, value);
+  const setValue = (key: keyof FlightLeg) => (value: string) =>
+    onChange({ [key]: value });
 
   return (
     <>

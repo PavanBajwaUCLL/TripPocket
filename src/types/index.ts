@@ -1,4 +1,12 @@
 export type { User } from './User';
 export type { Item } from './Item';
-export type { Flight, FlightInput, FlightLeg, FlightStop } from './Flight';
+export type {
+  BoardingPass,
+  Flight,
+  FlightInput,
+  FlightLeg,
+  FlightStop,
+  SavedLeg,
+} from './Flight';
+export type { PickedFile } from './PickedFile';
 export type { Trip, TripInput, TripItemType } from './Trip';

@@ -1,5 +1,7 @@
 import { supabase } from '../../lib/supabase';
 import type { Trip, TripInput } from '../types/Trip';
+import { FileError, removeFiles } from './fileService';
+import { getFilePaths, getFlights } from './flightService';
 
 const TRIP_COLUMNS =
   'id, name, destination, start_date, end_date, flights(id)';
@@ -68,11 +70,14 @@ export async function updateTrip(id: string, trip: TripInput): Promise<Trip> {
 
 /** The database also deletes everything that belongs to the trip. */
 export async function deleteTrip(id: string): Promise<void> {
+  const flights = await getFlights(id);
   const { error } = await supabase.from('trips').delete().eq('id', id);
   if (error) throw error;
+  await removeFiles(flights.flatMap(getFilePaths));
 }
 
 export function getDataErrorMessage(error: unknown): string {
+  if (error instanceof FileError) return error.message;
   const message = (error as { message?: unknown } | null)?.message;
   if (typeof message === 'string' && /fetch|network/i.test(message)) {
     return 'No connection. Check your internet and try again.';

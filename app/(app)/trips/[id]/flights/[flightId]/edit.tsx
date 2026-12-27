@@ -18,11 +18,12 @@ export default function EditFlightScreen() {
     return <Redirect href={`/trips/${id}/flights`} />;
   }
 
-  const goBack = () => router.dismissTo(`/trips/${id}/flights`);
+  const goBack = () => router.dismissTo(`/trips/${id}/flights/${flightId}`);
 
   return (
     <FlightForm
       title="Edit flight"
+      backLabel="Boarding pass"
       onBack={goBack}
       initialFlight={flight}
       submitLabel="Save changes"
@@ -38,7 +39,7 @@ export default function EditFlightScreen() {
           onDelete={async () => {
             isDeleted.current = true;
             await deleteFlight(id, flightId);
-            goBack();
+            router.dismissTo(`/trips/${id}/flights`);
           }}
         />
       }

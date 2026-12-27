@@ -1,8 +1,10 @@
 import { supabase } from '../../lib/supabase';
-import type { Flight, FlightInput, FlightLeg, FlightStop } from '../types/Flight';
+import type { Flight, FlightInput, FlightLeg, SavedLeg } from '../types/Flight';
 import { fromTimestamp, toTimestamp } from '../utils/date';
+import { removeFiles, uploadFile } from './fileService';
 
-const LEG_COLUMNS = 'departs_at, airline, flight_number, terminal, seat';
+const LEG_COLUMNS =
+  'departs_at, airline, flight_number, terminal, seat, boarding_pass_path';
 const STOP_COLUMNS = `position, city, ${LEG_COLUMNS}`;
 const FLIGHT_COLUMNS = `id, from_city, to_city, booking_reference, ${LEG_COLUMNS}, flight_stops(${STOP_COLUMNS})`;
 
@@ -12,7 +14,11 @@ interface LegRow {
   flight_number: string;
   terminal: string;
   seat: string;
+  boarding_pass_path: string | null;
 }
+
+/** A flight whose files have been uploaded. */
+type UploadedFlight = Omit<Flight, 'id'>;
 
 interface StopRow extends LegRow {
   position: number;
@@ -27,7 +33,7 @@ interface FlightRow extends LegRow {
   flight_stops: StopRow[];
 }
 
-function toLeg(row: LegRow): FlightLeg {
+function toLeg(row: LegRow): SavedLeg {
   const { date, time } = fromTimestamp(row.departs_at);
   return {
     date,
@@ -36,6 +42,7 @@ function toLeg(row: LegRow): FlightLeg {
     flightNumber: row.flight_number,
     terminal: row.terminal,
     seat: row.seat,
+    boardingPass: row.boarding_pass_path,
   };
 }
 
@@ -52,23 +59,56 @@ function toFlight(row: FlightRow): Flight {
   };
 }
 
-function toLegColumns(leg: FlightLeg): LegRow {
+function toLegColumns(leg: SavedLeg): LegRow {
   return {
     departs_at: toTimestamp(leg.date, leg.departure),
     airline: leg.airline,
     flight_number: leg.flightNumber,
     terminal: leg.terminal,
     seat: leg.seat,
+    boarding_pass_path: leg.boardingPass,
   };
 }
 
-function toFlightColumns(flight: FlightInput) {
+function toFlightColumns(flight: UploadedFlight) {
   return {
     from_city: flight.from,
     to_city: flight.to,
     booking_reference: flight.bookingReference,
     ...toLegColumns(flight),
   };
+}
+
+/** Paths of all boarding passes of a flight. */
+export function getFilePaths(flight: UploadedFlight): string[] {
+  return [flight, ...flight.stops]
+    .map((leg) => leg.boardingPass)
+    .filter((path) => path !== null);
+}
+
+/** Uploads the new boarding passes. All of them, or none when one fails. */
+async function uploadFiles(flight: FlightInput) {
+  const uploadedPaths: string[] = [];
+  const upload = async <Leg extends FlightLeg>(leg: Leg): Promise<Leg & SavedLeg> => {
+    let { boardingPass } = leg;
+    if (boardingPass !== null && typeof boardingPass !== 'string') {
+      boardingPass = await uploadFile(boardingPass);
+      uploadedPaths.push(boardingPass);
+    }
+    return { ...leg, boardingPass };
+  };
+
+  try {
+    const { stops, ...first } = flight;
+    const savedFirst = await upload(first);
+    const savedStops: UploadedFlight['stops'] = [];
+    for (const stop of stops) savedStops.push(await upload(stop));
+    const uploaded: UploadedFlight = { ...savedFirst, stops: savedStops };
+    return { flight: uploaded, uploadedPaths };
+  } catch (error) {
+    await removeFiles(uploadedPaths);
+    throw error;
+  }
 }
 
 async function getFlight(id: string): Promise<Flight> {
@@ -82,7 +122,10 @@ async function getFlight(id: string): Promise<Flight> {
 }
 
 /** Saves the stops by position, then removes the ones that no longer exist. */
-async function saveStops(flightId: string, stops: FlightStop[]): Promise<void> {
+async function saveStops(
+  flightId: string,
+  stops: UploadedFlight['stops'],
+): Promise<void> {
   if (stops.length > 0) {
     const { error } = await supabase.from('flight_stops').upsert(
       stops.map((stop, index) => ({
@@ -113,10 +156,7 @@ export async function getFlights(tripId: string): Promise<Flight[]> {
   return data.map(toFlight);
 }
 
-export async function createFlight(
-  tripId: string,
-  flight: FlightInput,
-): Promise<Flight> {
+async function insertFlight(tripId: string, flight: UploadedFlight): Promise<Flight> {
   const { data, error } = await supabase
     .from('flights')
     .insert({ trip_id: tripId, ...toFlightColumns(flight) })
@@ -129,25 +169,46 @@ export async function createFlight(
       await saveStops(data.id, flight.stops);
     } catch (stopError) {
       // Otherwise trying again would save the flight twice.
-      await deleteFlight(data.id);
+      await supabase.from('flights').delete().eq('id', data.id);
       throw stopError;
     }
   }
   return { ...flight, id: data.id };
 }
 
-export async function updateFlight(id: string, flight: FlightInput): Promise<Flight> {
+export async function createFlight(
+  tripId: string,
+  input: FlightInput,
+): Promise<Flight> {
+  const { flight, uploadedPaths } = await uploadFiles(input);
+  try {
+    return await insertFlight(tripId, flight);
+  } catch (error) {
+    await removeFiles(uploadedPaths);
+    throw error;
+  }
+}
+
+export async function updateFlight(id: string, input: FlightInput): Promise<Flight> {
+  const previous = await getFlight(id);
+  // The files stay when saving fails halfway, because a row can already use them.
+  const { flight } = await uploadFiles(input);
   const { error } = await supabase
     .from('flights')
     .update(toFlightColumns(flight))
     .eq('id', id);
   if (error) throw error;
   await saveStops(id, flight.stops);
-  return getFlight(id);
+
+  const paths = getFilePaths(flight);
+  await removeFiles(getFilePaths(previous).filter((path) => !paths.includes(path)));
+  return { ...flight, id };
 }
 
 /** The database also deletes the stops. */
 export async function deleteFlight(id: string): Promise<void> {
+  const flight = await getFlight(id);
   const { error } = await supabase.from('flights').delete().eq('id', id);
   if (error) throw error;
+  await removeFiles(getFilePaths(flight));
 }

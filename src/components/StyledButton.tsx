@@ -8,7 +8,7 @@ interface StyledButtonProps {
   label: string;
   onPress: () => void;
   icon?: React.ComponentProps<typeof Icon>['name'];
-  variant?: 'primary' | 'secondary' | 'danger';
+  variant?: 'primary' | 'secondary' | 'outline' | 'danger';
   isLoading?: boolean;
   disabled?: boolean;
   testID?: string;
@@ -17,6 +17,7 @@ interface StyledButtonProps {
 const LABEL_COLORS = {
   primary: colors.white,
   secondary: colors.primary,
+  outline: colors.ink,
   danger: colors.danger,
 } as const;
 
@@ -70,6 +71,11 @@ const styles = StyleSheet.create({
   },
   primary: { backgroundColor: colors.primary },
   secondary: { backgroundColor: colors.primarySoft },
+  outline: {
+    backgroundColor: colors.white,
+    borderColor: colors.border,
+    borderWidth: 1.5,
+  },
   danger: {
     backgroundColor: colors.white,
     borderColor: colors.dangerBorder,

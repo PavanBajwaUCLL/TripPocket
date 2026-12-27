@@ -1,4 +1,5 @@
-import type { Flight, FlightInput } from '../types/Flight';
+import type { BoardingPass, Flight, FlightInput } from '../types/Flight';
+import type { PickedFile } from '../types/PickedFile';
 import { formatDate } from './date';
 
 export function getFlightTitle({ from, to }: Pick<FlightInput, 'from' | 'to'>): string {
@@ -27,4 +28,47 @@ export function getRoute(flights: Flight[]): string | undefined {
   return last.to === first.from
     ? `${first.from} ⇄ ${first.to}`
     : `${first.from} → ${last.to}`;
+}
+
+/** Every flight of a journey, because you get a boarding pass for each one. */
+export function getBoardingPasses(flight: Flight): BoardingPass[] {
+  const { stops, ...first } = flight;
+  const cities = [flight.from, ...stops.map((stop) => stop.city), flight.to];
+  return [first, ...stops].map((leg, index) => ({
+    flightId: flight.id,
+    leg: index,
+    from: cities[index],
+    to: cities[index + 1],
+    date: leg.date,
+    departure: leg.departure,
+    airline: leg.airline,
+    flightNumber: leg.flightNumber,
+    terminal: leg.terminal,
+    seat: leg.seat,
+    bookingReference: flight.bookingReference,
+    boardingPass: leg.boardingPass,
+  }));
+}
+
+/** The flight with a new file for one of its boarding passes. */
+export function setBoardingPass(
+  flight: Flight,
+  leg: number,
+  boardingPass: PickedFile,
+): FlightInput {
+  if (leg === 0) return { ...flight, boardingPass };
+  return {
+    ...flight,
+    stops: flight.stops.map((stop, index) =>
+      index === leg - 1 ? { ...stop, boardingPass } : stop,
+    ),
+  };
+}
+
+/** "Pass", or "Pass 1/2" when some flights of the journey have none yet. */
+export function getPassLabel(flight: Flight): string | undefined {
+  const passes = getBoardingPasses(flight);
+  const count = passes.filter((pass) => pass.boardingPass !== null).length;
+  if (count === 0) return undefined;
+  return count === passes.length ? 'Pass' : `Pass ${count}/${passes.length}`;
 }
