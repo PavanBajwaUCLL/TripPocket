@@ -27,11 +27,11 @@ An app where each trip has its own place for flights, hotels and documents, with
 
 **Final version: native app**
 
-- [ ] Connect Home and Profile to the database
+- [x] Connect Home and Profile to the database
 - [x] Sign in and sign up
 - [ ] Sign in with Google and Apple (if I have extra time)
 - [x] Forgot password with email code verification
-- [ ] Create a new trip screen
+- [x] Create a new trip screen
 - [ ] Trip overview with all trip sections
 - [ ] Flights: list, add a flight, view and upload boarding pass
 - [ ] Hotels: list, add a hotel, upload booking confirmation

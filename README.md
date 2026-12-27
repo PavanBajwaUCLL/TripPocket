@@ -50,7 +50,8 @@ The app currently has:
 * **Onboarding** (3 steps, displayed only on first use).
   * To view the onboarding again in a browser, remove the `trippocket.onboarding-completed` key from your browser's local storage and reload the app.
 * **Sign up, sign in and forgot password**, connected to Supabase Auth. An email code is used to reset a password.
-* **Home screen** (static trips), displaying active, past and upcoming trips.
+* **Home screen**, displaying your active, past and upcoming trips.
+* **New trip**, to create a trip with a destination and dates.
 * **Profile screen**, with your name, email and sign out.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -84,7 +85,8 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 
 ## Database
 
-* The test database is hosted on Supabase. Supabase Auth manages the accounts, the trips on the screens are still static.
+* The test database is hosted on Supabase. Supabase Auth manages the accounts.
+* Run the SQL files in `supabase/migrations` in the SQL Editor of Supabase. They turn on Row Level Security, so users only see their own data.
 * On iOS and Android the session is stored encrypted with `expo-secure-store`.
 * Vercel has the keys stored as environment variables.
 
@@ -135,10 +137,10 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 1. Open the [public link](https://trip-pocket-blue.vercel.app).
 2. Go through the 3 onboarding steps. They are only shown the first time.
 3. Sign up or sign in.
-4. View your trips on Home.
+4. Tap + to create a trip and view your trips on Home.
 5. Use the bottom navigation to switch between Trips and Profile.
 
-The + button, trip cards and the other Profile rows are not active yet.
+The trip cards and the other Profile rows are not active yet.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
