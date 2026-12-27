@@ -136,6 +136,20 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
    npx expo export -p web
    ```
 
+### Tests
+
+* Unit tests of the functions for dates, trips, flights and passwords
+  ```sh
+  npm test
+  ```
+* End-to-end tests with Cypress. Start the app first, and run Cypress in a second terminal
+  ```sh
+  npx expo start --web
+  npm run cypress:run
+  ```
+
+Cypress answers every Supabase request itself, so the tests never touch real data. The checklist for testing on a phone is in [docs/testing.md](docs/testing.md).
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Usage
