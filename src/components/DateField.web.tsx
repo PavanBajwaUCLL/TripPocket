@@ -8,7 +8,9 @@ export function DateField({
   mode = 'date',
   value,
   onChange,
+  onClear,
   minimumDate,
+  maximumDate,
   error,
   testID,
 }: DateFieldProps) {
@@ -19,10 +21,12 @@ export function DateField({
       <input
         aria-label={label}
         data-testid={testID}
+        max={maximumDate}
         min={minimumDate}
         onBlur={() => setIsFocused(false)}
         onChange={(event) => {
           if (event.target.value !== '') onChange(event.target.value);
+          else onClear?.();
         }}
         onFocus={() => setIsFocused(true)}
         style={{

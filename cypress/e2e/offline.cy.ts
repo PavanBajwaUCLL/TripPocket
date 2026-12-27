@@ -1,4 +1,4 @@
-import { createTripWithFlight } from '../support/data';
+import { createHotel, createTrip, createTripWithFlight, inDays } from '../support/data';
 import { startFakeSupabase } from '../support/fakeSupabase';
 
 describe('Offline', () => {
@@ -33,6 +33,39 @@ describe('Offline', () => {
     cy.byTestId('save-button').click();
     cy.see('No connection. Check your internet and try again.');
     cy.then(() => expect(db.flights[0].departs_at).to.contain('11:00'));
+  });
+
+  it('shows hotels that you never opened before', () => {
+    const db = startFakeSupabase({
+      trips: [createTrip('Japan', 5, 19)],
+      hotels: [createHotel('Tokyo Central Hotel', 5, 10, { address: '1-2 Ginza, Tokyo' })],
+    });
+    cy.login();
+    cy.see('Japan');
+    cy.window().should((window) => {
+      const saved = Object.entries(window.localStorage).some(
+        ([key, value]) => key.endsWith('.hotels') && value.includes('Ginza'),
+      );
+      expect(saved).to.equal(true);
+    });
+
+    cy.then(() => {
+      db.isOffline = true;
+    });
+    cy.visit('/home', {
+      onBeforeLoad: (window) => {
+        Object.defineProperty(window.navigator, 'onLine', { get: () => false });
+      },
+    });
+    cy.byTestId('trip-card').click();
+    cy.byTestId('section-hotels').click();
+    cy.byTestId('hotel-card').should('contain', '1-2 Ginza, Tokyo');
+
+    cy.byTestId('edit-button').click();
+    cy.fill('check-out-date-input', inDays(12));
+    cy.byTestId('save-button').click();
+    cy.see('No connection. Check your internet and try again.');
+    cy.then(() => expect(db.hotels[0].check_out_date).to.equal(inDays(10)));
   });
 
   it('removes the saved data after signing out', () => {

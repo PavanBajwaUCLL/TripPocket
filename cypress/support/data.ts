@@ -59,6 +59,25 @@ export function createTripWithFlight() {
   };
 }
 
+/** A hotel of the trip to Japan. Only the required fields are filled in. */
+export function createHotel(name: string, start: number, end: number, values: object = {}) {
+  return {
+    id: `hotel-${name.toLowerCase().replace(/ /g, '-')}`,
+    trip_id: 'trip-japan',
+    name,
+    address: '',
+    check_in_date: inDays(start),
+    check_in_time: null,
+    check_out_date: inDays(end),
+    check_out_time: null,
+    phone: '',
+    reservation_number: '',
+    note: '',
+    confirmation_path: null,
+    ...values,
+  };
+}
+
 export const PDF = {
   contents: Cypress.Buffer.from('%PDF-1.4 test'),
   fileName: 'boarding-pass.pdf',

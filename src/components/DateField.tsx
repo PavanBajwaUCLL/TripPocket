@@ -9,7 +9,7 @@ import {
   toDateString,
   toTimeString,
 } from '../utils/date';
-import { Field, Text } from './primitives';
+import { Field, Icon, Text } from './primitives';
 import { StyledButton } from './StyledButton';
 import { colors, spacing } from '../theme';
 
@@ -28,7 +28,9 @@ export function DateField({
   mode = 'date',
   value,
   onChange,
+  onClear,
   minimumDate,
+  maximumDate,
   initialValue,
   error,
   testID,
@@ -42,12 +44,6 @@ export function DateField({
     setDraft(parse(value ?? initialValue ?? minimumDate ?? toValue(new Date())));
     setIsOpen(true);
   };
-
-  const pickerProps = {
-    mode,
-    value: draft,
-    minimumDate: minimumDate === undefined ? undefined : parseDate(minimumDate),
-  } as const;
 
   return (
     <>
@@ -67,11 +63,24 @@ export function DateField({
             {value === undefined ? `Select ${mode}` : format(value)}
           </Text>
         </Pressable>
+        {onClear !== undefined && value !== undefined && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Clear ${label}`}
+            onPress={onClear}
+            style={styles.clear}
+          >
+            <Icon name="close" size={18} color={colors.muted} />
+          </Pressable>
+        )}
       </Field>
 
       {isOpen && Platform.OS === 'android' && (
         <DateTimePicker
-          {...pickerProps}
+          mode={mode}
+          value={draft}
+          minimumDate={minimumDate === undefined ? undefined : parseDate(minimumDate)}
+          maximumDate={maximumDate === undefined ? undefined : parseDate(maximumDate)}
           is24Hour
           onChange={(event, date) => {
             setIsOpen(false);
@@ -96,13 +105,17 @@ export function DateField({
             />
             <View style={styles.dialog}>
               <DateTimePicker
-                {...pickerProps}
+                // No earliest or latest date here. iOS uses the same picker again for
+                // the next field, and the limits of a date then block the time.
+                mode={mode}
+                value={draft}
                 accentColor={colors.primary}
                 display={mode === 'date' ? 'inline' : 'spinner'}
                 // British English shows the time in 24 hours.
                 locale="en-GB"
-                onChange={(_event, date) => {
-                  if (date) setDraft(date);
+                onChange={(event, date) => {
+                  // Closing also gives an event, with the old value.
+                  if (event.type === 'set' && date) setDraft(date);
                 }}
                 themeVariant="light"
               />
@@ -123,6 +136,7 @@ export function DateField({
 
 const styles = StyleSheet.create({
   button: { flex: 1, height: '100%', justifyContent: 'center', paddingHorizontal: 14.5 },
+  clear: { alignItems: 'center', height: '100%', justifyContent: 'center', width: 44 },
   modal: { flex: 1, justifyContent: 'center', padding: spacing.lg },
   backdrop: {
     ...StyleSheet.absoluteFillObject,

@@ -1,11 +1,9 @@
-import { useState } from 'react';
-import { Image, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { FormError } from './auth/FormError';
-import { FileViewer } from './FileViewer';
 import { Icon, Spinner, Text } from './primitives';
 import { useFileUrl } from '../hooks/useFileUrl';
+import { useOpenFile } from '../hooks/useOpenFile';
 import { colors, spacing } from '../theme';
-import { openPdf } from '../utils/openPdf';
 
 interface FilePreviewProps {
   /** Path of the stored file, null when there is none yet. */
@@ -17,8 +15,8 @@ interface FilePreviewProps {
 /** Shows a stored image or PDF. Tap to open it large. */
 export function FilePreview({ path, emptyLabel, openLabel }: FilePreviewProps) {
   const { url, error } = useFileUrl(path);
-  const [isOpen, setIsOpen] = useState(false);
-  const [openError, setOpenError] = useState<string>();
+  const isPdf = path?.endsWith('.pdf') ?? false;
+  const { open, openError, viewer } = useOpenFile(url, isPdf);
 
   if (path === null || error !== undefined) {
     return (
@@ -37,19 +35,6 @@ export function FilePreview({ path, emptyLabel, openLabel }: FilePreviewProps) {
       </View>
     );
   }
-
-  const isPdf = path.endsWith('.pdf');
-
-  const open = async () => {
-    setOpenError(undefined);
-    try {
-      if (Platform.OS === 'web') await Linking.openURL(url);
-      else if (Platform.OS === 'android' && isPdf) await openPdf(url);
-      else setIsOpen(true);
-    } catch {
-      setOpenError('No app found to open this PDF.');
-    }
-  };
 
   return (
     <>
@@ -70,14 +55,7 @@ export function FilePreview({ path, emptyLabel, openLabel }: FilePreviewProps) {
         </Text>
       </Pressable>
       <FormError message={openError} />
-      {Platform.OS !== 'web' && (
-        <FileViewer
-          uri={url}
-          isPdf={isPdf}
-          isOpen={isOpen}
-          onClose={() => setIsOpen(false)}
-        />
-      )}
+      {viewer}
     </>
   );
 }

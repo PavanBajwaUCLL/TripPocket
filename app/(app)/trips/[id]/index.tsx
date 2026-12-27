@@ -92,6 +92,7 @@ export default function TripScreen() {
               icon="bed-outline"
               title="Hotels"
               subtitle={describe('hotel', 'hotel')}
+              onPress={() => router.push(`/trips/${id}/hotels`)}
             />
           </View>
           <View style={styles.tiles}>

@@ -31,6 +31,18 @@
     {
       "source": "/trips/:id/flights/:flightId/traveler",
       "destination": "/trips/[id]/flights/[flightId]/traveler"
+    },
+    {
+      "source": "/trips/:id/hotels",
+      "destination": "/trips/[id]/hotels"
+    },
+    {
+      "source": "/trips/:id/hotels/new",
+      "destination": "/trips/[id]/hotels/new"
+    },
+    {
+      "source": "/trips/:id/hotels/:hotelId",
+      "destination": "/trips/[id]/hotels/[hotelId]"
     }
   ]
 }

@@ -2,10 +2,11 @@ import { supabase } from '../../lib/supabase';
 import type { Trip, TripInput } from '../types/Trip';
 import { FileError, removeFiles } from './fileService';
 import { getFilePaths, getFlights } from './flightService';
+import { getHotelFilePaths, getHotels } from './hotelService';
 import { requireInternet } from './networkService';
 
 const TRIP_COLUMNS =
-  'id, name, destination, start_date, end_date, flights(id)';
+  'id, name, destination, start_date, end_date, flights(id), hotels(id)';
 
 interface TripRow {
   id: string;
@@ -14,6 +15,7 @@ interface TripRow {
   start_date: string;
   end_date: string;
   flights: { id: string }[];
+  hotels: { id: string }[];
 }
 
 function toTrip(row: TripRow): Trip {
@@ -23,7 +25,7 @@ function toTrip(row: TripRow): Trip {
     destination: row.destination,
     startDate: row.start_date,
     endDate: row.end_date,
-    itemCounts: { flight: row.flights.length },
+    itemCounts: { flight: row.flights.length, hotel: row.hotels.length },
   };
 }
 
@@ -74,10 +76,10 @@ export async function updateTrip(id: string, trip: TripInput): Promise<Trip> {
 
 /** The database also deletes everything that belongs to the trip. */
 export async function deleteTrip(id: string): Promise<void> {
-  const flights = await getFlights(id);
+  const [flights, hotels] = await Promise.all([getFlights(id), getHotels(id)]);
   const { error } = await supabase.from('trips').delete().eq('id', id);
   if (error) throw error;
-  await removeFiles(flights.flatMap(getFilePaths));
+  await removeFiles([...flights.flatMap(getFilePaths), ...getHotelFilePaths(hotels)]);
 }
 
 export function getDataErrorMessage(error: unknown): string {

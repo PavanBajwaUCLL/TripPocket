@@ -1,28 +1,11 @@
 import { StyleSheet, View } from 'react-native';
+import { Detail } from './Detail';
 import { FilePreview } from './FilePreview';
 import { FormRow } from './FormRow';
 import { Icon, Text } from './primitives';
 import { colors, spacing } from '../theme';
 import type { JourneyLeg } from '../types';
 import { formatDate } from '../utils/date';
-
-function Detail({ label, value }: { label: string; value: string }) {
-  return (
-    <View style={styles.detail}>
-      <Text size="sm" color={colors.muted}>
-        {label}
-      </Text>
-      <Text
-        size="label"
-        weight="extrabold"
-        color={value === '' ? colors.muted : colors.ink}
-        numberOfLines={1}
-      >
-        {value === '' ? '–' : value}
-      </Text>
-    </View>
-  );
-}
 
 interface BoardingPassCardProps {
   leg: JourneyLeg;
@@ -82,5 +65,4 @@ const styles = StyleSheet.create({
   route: { alignItems: 'center', flexDirection: 'row', gap: 12 },
   city: { flex: 1 },
   line: { backgroundColor: colors.border, height: 2 },
-  detail: { gap: spacing.hairline },
 });

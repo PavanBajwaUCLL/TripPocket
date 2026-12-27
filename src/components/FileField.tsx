@@ -9,6 +9,8 @@ import { pickFile } from '../utils/pickFile';
 interface FileFieldProps {
   /** For example "boarding pass". */
   name: string;
+  /** Shown below the label when there is no file yet. */
+  hint?: string;
   /** The path of a saved file, or a file that is uploaded when the form is saved. */
   value: string | PickedFile | null;
   onChange: (value: PickedFile | null) => void;
@@ -16,7 +18,13 @@ interface FileFieldProps {
 }
 
 /** Box to add, replace or remove an optional file in a form. */
-export function FileField({ name, value, onChange, testID }: FileFieldProps) {
+export function FileField({
+  name,
+  hint = 'PDF or image · optional',
+  value,
+  onChange,
+  testID,
+}: FileFieldProps) {
   const [error, setError] = useState<string>();
   const label = value === null ? `Upload ${name}` : `Replace ${name}`;
 
@@ -31,7 +39,7 @@ export function FileField({ name, value, onChange, testID }: FileFieldProps) {
   };
 
   const getDescription = () => {
-    if (value === null) return 'PDF or image · optional';
+    if (value === null) return hint;
     return typeof value === 'string' ? 'Added' : value.name;
   };
 
