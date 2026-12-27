@@ -1,0 +1,69 @@
+# Project context
+
+What every agent must know about TripPocket. Keep it short, and link to other documents instead of copying them. Never write secrets here.
+
+## Business
+
+- TripPocket keeps everything for one trip in one place: flights, boarding passes, hotels, tickets, documents, notes and a timeline.
+- It is for travelers who book everything separately and lose track of it in apps and emails.
+- It is a student project for the course Mobile Applications at UCLL, built by one developer.
+- The idea, roadmap and competitors are in [docs/idea.md](../docs/idea.md).
+
+## What works
+
+- Onboarding, sign up, sign in and forgot password with an email code.
+- Trips: create, edit, delete, and an overview with a tile for each section.
+- Flights: list, add, edit and delete, with stops.
+- Boarding passes: a PDF or image and a seat for each traveler on each flight.
+- Trips, flights and boarding passes can be viewed without internet. Changes need internet.
+
+The sections that are not built yet are visible on the trip, but cannot be opened. The roadmap in `docs/idea.md` shows what is left.
+
+## Technology
+
+- Expo SDK 52, React Native 0.76, TypeScript in strict mode, Expo Router with typed routes.
+- Zustand for state that several screens share.
+- Supabase: Auth, Postgres with Row Level Security, and a private Storage bucket named `documents`.
+- One codebase for iOS, Android and the web. Native is the goal, the web version is hosted on Vercel.
+
+## Architecture
+
+```text
+Screen (app/) → Store (src/state) → Service (src/services) → Supabase (lib/supabase.ts)
+```
+
+| Folder | Contains |
+| --- | --- |
+| `app/` | Screens and routes. `(app)` is for signed-in users, `(auth)` for accounts |
+| `src/components` | Reusable components, with the basic ones in `primitives` |
+| `src/hooks` | Shared behavior of screens, such as loading and errors |
+| `src/state` | Zustand stores |
+| `src/services` | Everything that talks to Supabase, the device or the network |
+| `src/utils` | Functions without side effects, such as dates and texts |
+| `src/types` | Shared types |
+| `supabase/migrations` | SQL, run by hand in the SQL Editor in the order of the file names |
+
+Flights are the best example of a complete feature: `app/(app)/trips/[id]/flights`, `useFlightStore.ts` and `flightService.ts`.
+
+## Rules
+
+- The structure and components of the course boilerplate stay in the project, also when they are unused. Never remove or move them without asking.
+- Every section of a trip has its own table. The tables are listed in [README.md](../README.md#database).
+- Users only see and change their own data. This is enforced in the database, not only in the app.
+- Files are stored in a folder with the id of the user. They are removed when the row that uses them is deleted.
+- Times on a ticket are the local time of the place, stored without a time zone.
+- Percentages in absolutely positioned elements ignore the padding of the parent on native, unlike on web.
+- A new screen with an id in its path also needs a rewrite in `vercel.json`.
+- Work happens on the branch `dev`. The developer makes every commit, with a message in English.
+- Keys are in `.env` and in Vercel, never in the repository.
+
+## Checks
+
+| Command | Checks |
+| --- | --- |
+| `npx tsc --noEmit` | Types. The errors in `*.stories.tsx` come from the boilerplate |
+| `npm test` | Unit tests with Vitest |
+| `npm run cypress:run` | End-to-end tests. First start the app with `npx expo start --web` |
+| `npx expo export -p web` | The build that Vercel makes |
+
+The checklist for testing on a phone is in [docs/testing.md](../docs/testing.md).
