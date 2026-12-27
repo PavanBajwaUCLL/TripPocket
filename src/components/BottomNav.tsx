@@ -33,23 +33,33 @@ export function BottomNav({ active }: BottomNavProps) {
         }
         onPress={() => router.replace('/profile')}
       />
-      <View
-        accessible
-        accessibilityRole="button"
-        accessibilityLabel="New trip"
-        aria-disabled
-        style={styles.newTrip}
-      >
-        <Image
-          source={require('../../assets/images/icons/plus.png')}
-          style={styles.plus}
-        />
+      <View style={styles.newTripRow} pointerEvents="box-none">
+        <View
+          accessible
+          accessibilityRole="button"
+          accessibilityLabel="New trip"
+          aria-disabled
+          style={styles.newTrip}
+        >
+          <Image
+            source={require('../../assets/images/icons/plus.png')}
+            style={styles.plus}
+          />
+        </View>
       </View>
     </Nav>
   );
 }
 
 const styles = StyleSheet.create({
+  // Spans the full bar, because a percentage offset ignores the bar's padding on native.
+  newTripRow: {
+    alignItems: 'center',
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: -17,
+  },
   newTrip: {
     alignItems: 'center',
     backgroundColor: colors.primary,
@@ -57,14 +67,10 @@ const styles = StyleSheet.create({
     elevation: 6,
     height: 56,
     justifyContent: 'center',
-    left: '50%',
-    marginLeft: -28,
-    position: 'absolute',
     shadowColor: colors.primary,
     shadowOffset: { height: 6, width: 0 },
     shadowOpacity: 0.35,
     shadowRadius: 7,
-    top: -17,
     width: 56,
   },
   plus: { height: 26, width: 26 },
