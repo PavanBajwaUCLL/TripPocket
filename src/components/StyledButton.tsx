@@ -8,11 +8,17 @@ interface StyledButtonProps {
   label: string;
   onPress: () => void;
   icon?: React.ComponentProps<typeof Icon>['name'];
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'danger';
   isLoading?: boolean;
   disabled?: boolean;
   testID?: string;
 }
+
+const LABEL_COLORS = {
+  primary: colors.white,
+  secondary: colors.primary,
+  danger: colors.danger,
+} as const;
 
 export function StyledButton({
   label,
@@ -23,7 +29,7 @@ export function StyledButton({
   disabled = false,
   testID,
 }: StyledButtonProps) {
-  const labelColor = variant === 'primary' ? colors.white : colors.primary;
+  const labelColor = LABEL_COLORS[variant];
 
   return (
     <Pressable
@@ -64,6 +70,11 @@ const styles = StyleSheet.create({
   },
   primary: { backgroundColor: colors.primary },
   secondary: { backgroundColor: colors.primarySoft },
+  danger: {
+    backgroundColor: colors.white,
+    borderColor: colors.dangerBorder,
+    borderWidth: 1.5,
+  },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.6 },
 });

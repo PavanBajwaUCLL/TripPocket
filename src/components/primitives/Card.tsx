@@ -5,12 +5,30 @@ interface CardProps {
   children: React.ReactNode;
   onPress?: () => void;
   variant?: 'plain' | 'outlined';
+  accessibilityLabel?: string;
+  testID?: string;
 }
 
-export function Card({ children, onPress, variant = 'plain' }: CardProps) {
+export function Card({
+  children,
+  onPress,
+  variant = 'plain',
+  accessibilityLabel,
+  testID,
+}: CardProps) {
   if (onPress !== undefined) {
     return (
-      <Pressable onPress={onPress} style={[styles.base, styles[variant]]}>
+      <Pressable
+        accessibilityLabel={accessibilityLabel}
+        accessibilityRole="button"
+        onPress={onPress}
+        style={({ pressed }) => [
+          styles.base,
+          styles[variant],
+          pressed && styles.pressed,
+        ]}
+        testID={testID}
+      >
         {children}
       </Pressable>
     );
@@ -22,6 +40,7 @@ export function Card({ children, onPress, variant = 'plain' }: CardProps) {
 const styles = StyleSheet.create({
   base: {},
   plain: {},
+  pressed: { opacity: 0.85 },
   outlined: {
     backgroundColor: colors.white,
     borderColor: colors.border,

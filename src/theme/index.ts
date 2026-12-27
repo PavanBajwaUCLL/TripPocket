@@ -8,6 +8,8 @@ export const colors = {
   border: '#dde3ec',
   field: '#f4f6fa',
   danger: '#b42318',
+  dangerBorder: '#f1b5b0',
+  dangerSoft: '#fdecea',
   white: '#ffffff',
 } as const;
 

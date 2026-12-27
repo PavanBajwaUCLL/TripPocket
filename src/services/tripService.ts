@@ -1,5 +1,5 @@
 import { supabase } from '../../lib/supabase';
-import type { NewTrip, Trip, TripItemType } from '../types/Trip';
+import type { Trip, TripInput, TripItemType } from '../types/Trip';
 
 const TRIP_COLUMNS =
   'id, name, destination, start_date, end_date, trip_items(type)';
@@ -38,22 +38,42 @@ export async function getTrips(): Promise<Trip[]> {
   return data.map(toTrip);
 }
 
+function toColumns(trip: TripInput) {
+  return {
+    name: trip.destination,
+    destination: trip.destination,
+    start_date: trip.startDate,
+    end_date: trip.endDate,
+  };
+}
+
 /** The database links the trip to the signed-in user. */
-export async function createTrip(trip: NewTrip): Promise<Trip> {
+export async function createTrip(trip: TripInput): Promise<Trip> {
   const { data, error } = await supabase
     .from('trips')
-    .insert({
-      name: trip.destination,
-      destination: trip.destination,
-      start_date: trip.startDate,
-      end_date: trip.endDate,
-      // Required by the table. The app derives the real status from the dates.
-      status: 'planned',
-    })
+    // The table requires a status. The app derives the real one from the dates.
+    .insert({ ...toColumns(trip), status: 'planned' })
     .select(TRIP_COLUMNS)
     .single<TripRow>();
   if (error) throw error;
   return toTrip(data);
+}
+
+export async function updateTrip(id: string, trip: TripInput): Promise<Trip> {
+  const { data, error } = await supabase
+    .from('trips')
+    .update(toColumns(trip))
+    .eq('id', id)
+    .select(TRIP_COLUMNS)
+    .single<TripRow>();
+  if (error) throw error;
+  return toTrip(data);
+}
+
+/** The database also deletes everything that belongs to the trip. */
+export async function deleteTrip(id: string): Promise<void> {
+  const { error } = await supabase.from('trips').delete().eq('id', id);
+  if (error) throw error;
 }
 
 export function getDataErrorMessage(error: unknown): string {

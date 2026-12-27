@@ -11,6 +11,7 @@ interface TripCardBaseProps {
   name: string;
   dates: string;
   illustration: ImageSourcePropType;
+  onPress: () => void;
 }
 
 interface FeaturedTripCardProps extends TripCardBaseProps {
@@ -26,17 +27,17 @@ interface CompactTripCardProps extends TripCardBaseProps {
 type TripCardProps = FeaturedTripCardProps | CompactTripCardProps;
 
 export function TripCard(props: TripCardProps) {
-  const { name, dates, illustration, variant } = props;
+  const { name, dates, illustration, variant, onPress } = props;
   const details =
     props.variant === "featured" ? props.chips.join(", ") : props.status;
 
   return (
-    <Card>
-      <View
-        accessible
-        accessibilityLabel={`${name}, ${dates}, ${details}`}
-        style={[styles.photo, styles[`${variant}Photo`]]}
-      >
+    <Card
+      accessibilityLabel={`${name}, ${dates}, ${details}`}
+      onPress={onPress}
+      testID="trip-card"
+    >
+      <View style={[styles.photo, styles[`${variant}Photo`]]}>
         <Image
           source={illustration}
           resizeMode="cover"

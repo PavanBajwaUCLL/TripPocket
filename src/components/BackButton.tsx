@@ -3,9 +3,11 @@ import { colors } from '../theme';
 
 interface BackButtonProps {
   onPress: () => void;
+  /** White button without a border, for use on a photo. */
+  onImage?: boolean;
 }
 
-export function BackButton({ onPress }: BackButtonProps) {
+export function BackButton({ onPress, onImage = false }: BackButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -13,7 +15,7 @@ export function BackButton({ onPress }: BackButtonProps) {
       onPress={onPress}
       style={({ pressed }) => [styles.touchArea, pressed && styles.pressed]}
     >
-      <View style={styles.circle}>
+      <View style={[styles.circle, onImage && styles.onImage]}>
         <Image
           source={require('../../assets/images/icons/back.png')}
           style={styles.icon}
@@ -43,5 +45,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 36,
   },
+  onImage: { backgroundColor: colors.white, borderColor: colors.white },
   icon: { height: 18, width: 18 },
 });

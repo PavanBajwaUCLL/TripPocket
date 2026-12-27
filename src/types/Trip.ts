@@ -1,4 +1,11 @@
-export type TripItemType = 'flight' | 'hotel' | 'ticket' | 'document';
+export type TripItemType =
+  | 'flight'
+  | 'hotel'
+  | 'transport'
+  | 'ticket'
+  | 'checklist'
+  | 'note'
+  | 'document';
 
 export interface Trip {
   id: string;
@@ -10,7 +17,7 @@ export interface Trip {
   itemCounts: Partial<Record<TripItemType, number>>;
 }
 
-export interface NewTrip {
+export interface TripInput {
   destination: string;
   startDate: string;
   endDate: string;

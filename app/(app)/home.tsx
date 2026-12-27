@@ -65,6 +65,7 @@ function TripList({ trips }: { trips: Trip[] }) {
             name: trip.name,
             dates: formatDateRange(trip.startDate, trip.endDate),
             illustration: TRIP_ILLUSTRATIONS[phase],
+            onPress: () => router.push(`/trips/${trip.id}`),
           };
           return phase === 'active' ? (
             <TripCard

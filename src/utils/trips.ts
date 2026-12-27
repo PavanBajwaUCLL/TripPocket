@@ -21,11 +21,11 @@ export function formatCount(count: number, singular: string): string {
   return `${count} ${singular}${count === 1 ? '' : 's'}`;
 }
 
-const ITEM_TYPES: TripItemType[] = ['flight', 'hotel', 'ticket', 'document'];
+const CHIP_TYPES: TripItemType[] = ['flight', 'hotel', 'ticket', 'document'];
 
 /** For example ["2 flights", "1 hotel"]. */
 export function getTripChips({ itemCounts }: Trip): string[] {
-  return ITEM_TYPES.flatMap((type) => {
+  return CHIP_TYPES.flatMap((type) => {
     const count = itemCounts[type] ?? 0;
     return count === 0 ? [] : [formatCount(count, type)];
   });
