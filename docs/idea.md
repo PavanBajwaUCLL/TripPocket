@@ -32,7 +32,8 @@ An app where each trip has its own place for flights, hotels and documents, with
 - [ ] Sign in with Google and Apple (if I have extra time)
 - [x] Forgot password with email code verification
 - [x] Create a new trip screen
-- [ ] Trip overview with all trip sections
+- [x] Trip overview with all trip sections
+- [x] Edit and delete a trip
 - [ ] Flights: list, add a flight, view and upload boarding pass
 - [ ] Hotels: list, add a hotel, upload booking confirmation
 - [ ] Transport and tickets: list, add a ticket, view and change QR code

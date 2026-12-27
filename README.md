@@ -52,6 +52,7 @@ The app currently has:
 * **Sign up, sign in and forgot password**, connected to Supabase Auth. An email code is used to reset a password.
 * **Home screen**, displaying your active, past and upcoming trips.
 * **New trip**, to create a trip with a destination and dates.
+* **Trip overview**, with all sections of a trip. You can edit or delete the trip. The sections themselves cannot be opened yet.
 * **Profile screen**, with your name, email and sign out.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -138,9 +139,10 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 2. Go through the 3 onboarding steps. They are only shown the first time.
 3. Sign up or sign in.
 4. Tap + to create a trip and view your trips on Home.
-5. Use the bottom navigation to switch between Trips and Profile.
+5. Tap a trip to see its overview, and the pencil to edit or delete it.
+6. Use the bottom navigation to switch between Trips and Profile.
 
-The trip cards and the other Profile rows are not active yet.
+The sections of a trip and the other Profile rows are not active yet.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
