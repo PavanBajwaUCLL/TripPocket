@@ -34,7 +34,8 @@ An app where each trip has its own place for flights, hotels and documents, with
 - [x] Create a new trip screen
 - [x] Trip overview with all trip sections
 - [x] Edit and delete a trip
-- [ ] Flights: list, add a flight, view and upload boarding pass
+- [x] Flights: list, add, edit and delete a flight, with stops
+- [ ] Boarding pass: view and upload
 - [ ] Hotels: list, add a hotel, upload booking confirmation
 - [ ] Transport and tickets: list, add a ticket, view and change QR code
 - [ ] Documents: travel folder with all passes, reservations and tickets

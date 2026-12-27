@@ -52,7 +52,8 @@ The app currently has:
 * **Sign up, sign in and forgot password**, connected to Supabase Auth. An email code is used to reset a password.
 * **Home screen**, displaying your active, past and upcoming trips.
 * **New trip**, to create a trip with a destination and dates.
-* **Trip overview**, with all sections of a trip. You can edit or delete the trip. The sections themselves cannot be opened yet.
+* **Trip overview**, with all sections of a trip. You can edit or delete the trip.
+* **Flights** of a trip, to add, edit and delete flights. A flight can have one or more stops.
 * **Profile screen**, with your name, email and sign out.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -95,7 +96,9 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 | --- | --- |
 | `users` | Name and email of each user |
 | `trips` | Trips of a user, with destination, dates and status |
-| `trip_items` | Flights, hotels and documents that belong to a trip |
+| `flights` | Flights of a trip, with the details of the first departure |
+| `flight_stops` | Stops of a flight, with the details of the next departure |
+| `trip_items` | No longer used, every section of a trip gets its own table |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -142,7 +145,7 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 5. Tap a trip to see its overview, and the pencil to edit or delete it.
 6. Use the bottom navigation to switch between Trips and Profile.
 
-The sections of a trip and the other Profile rows are not active yet.
+The other sections of a trip and the other Profile rows are not active yet.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
