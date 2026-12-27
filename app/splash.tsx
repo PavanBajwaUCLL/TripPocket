@@ -1,22 +1,33 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Image, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Screen, Stack, Text } from '@/components/primitives';
 import { hasCompletedOnboarding } from '@/services';
+import { useAuthStore } from '@/state/useAuthStore';
 import { colors } from '@/theme';
 
 const SPLASH_DURATION_MS = 1500;
 
 export default function SplashScreen() {
-  useEffect(() => {
-    const timer = setTimeout(async () => {
-      const completed = await hasCompletedOnboarding();
-      router.replace(completed ? '/home' : '/onboarding/one');
-    }, SPLASH_DURATION_MS);
+  const { isAuthenticated, isReady } = useAuthStore();
+  const [hasWaited, setHasWaited] = useState(false);
 
+  useEffect(() => {
+    const timer = setTimeout(() => setHasWaited(true), SPLASH_DURATION_MS);
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (!hasWaited || !isReady) return;
+    if (isAuthenticated) {
+      router.replace('/home');
+      return;
+    }
+    hasCompletedOnboarding().then((completed) =>
+      router.replace(completed ? '/login' : '/onboarding/one'),
+    );
+  }, [hasWaited, isAuthenticated, isReady]);
 
   return (
     <Screen scrollable={false} padding="none" backgroundColor={colors.primary}>

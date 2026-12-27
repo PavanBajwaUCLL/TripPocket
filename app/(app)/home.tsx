@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { Row, Stack, Text } from '@/components/primitives';
 import { TabScreen } from '@/components/TabScreen';
 import { TripCard } from '@/components/TripCard';
+import { useAuthStore } from '@/state/useAuthStore';
 import { colors } from '@/theme';
 
 interface SectionHeaderProps {
@@ -24,12 +25,14 @@ function SectionHeader({ title, count }: SectionHeaderProps) {
 }
 
 export default function HomeScreen() {
+  const name = useAuthStore((state) => state.user?.name);
+
   return (
     <TabScreen active="trips">
       <Row justify="space-between">
         <Stack gap="hairline">
           <Text size="bodyTight" color={colors.muted}>
-            Hello, Pavanpreet Singh Bajwa
+            {name ? `Hello, ${name}` : 'Hello'}
           </Text>
           <Text size="title" weight="extrabold">
             Your trips
