@@ -2,5 +2,15 @@
   "buildCommand": "npx expo export -p web",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "framework": null
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/trips/:id",
+      "destination": "/trips/[id]"
+    },
+    {
+      "source": "/trips/:id/edit",
+      "destination": "/trips/[id]/edit"
+    }
+  ]
 }
