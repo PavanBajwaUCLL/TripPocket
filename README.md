@@ -150,6 +150,10 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 
 Cypress answers every Supabase request itself, so the tests never touch real data. The checklist for testing on a phone is in [docs/testing.md](docs/testing.md).
 
+### Agents
+
+Three AI agents help to build this app: `features` describes a feature, `develop` builds it and `test` checks it. They are in [.github/agents](.github/agents), and what they write is in [.adf](.adf/README.md).
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Usage
