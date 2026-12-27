@@ -54,6 +54,7 @@ The app currently has:
 * **New trip**, to create a trip with a destination and dates.
 * **Trip overview**, with all sections of a trip. You can edit or delete the trip.
 * **Flights** of a trip, to add, edit and delete flights. A flight can have one or more stops.
+* **Boarding pass** for each flight, uploaded as a PDF or image to private Supabase storage.
 * **Profile screen**, with your name, email and sign out.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -98,7 +99,6 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 | `trips` | Trips of a user, with destination, dates and status |
 | `flights` | Flights of a trip, with the details of the first departure |
 | `flight_stops` | Stops of a flight, with the details of the next departure |
-| `trip_items` | No longer used, every section of a trip gets its own table |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
