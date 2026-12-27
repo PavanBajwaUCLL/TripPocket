@@ -5,6 +5,7 @@ import { colors, fonts } from '../theme';
 
 export function DateField({
   label,
+  mode = 'date',
   value,
   onChange,
   minimumDate,
@@ -35,7 +36,7 @@ export function DateField({
           minWidth: 0,
           padding: '0 12px',
         }}
-        type="date"
+        type={mode}
         value={value ?? ''}
       />
     </Field>

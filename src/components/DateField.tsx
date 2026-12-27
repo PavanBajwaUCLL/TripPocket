@@ -2,31 +2,49 @@ import { useState } from 'react';
 import { Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import type { DateFieldProps } from '../types/DateField';
-import { formatDate, parseDate, toDateString } from '../utils/date';
+import {
+  formatDate,
+  parseDate,
+  parseTime,
+  toDateString,
+  toTimeString,
+} from '../utils/date';
 import { Field, Text } from './primitives';
 import { StyledButton } from './StyledButton';
 import { colors, spacing } from '../theme';
 
-/** Opens the date picker of the device. The web version is in DateField.web.tsx. */
+const MODES = {
+  date: { parse: parseDate, toValue: toDateString, format: formatDate },
+  time: {
+    parse: parseTime,
+    toValue: toTimeString,
+    format: (time: string) => time,
+  },
+};
+
+/** Opens the date or time picker of the device. The web version is in DateField.web.tsx. */
 export function DateField({
   label,
+  mode = 'date',
   value,
   onChange,
   minimumDate,
+  initialValue,
   error,
   testID,
 }: DateFieldProps) {
+  const { parse, toValue, format } = MODES[mode];
   const [isOpen, setIsOpen] = useState(false);
   // iOS only: the choice is saved when the user taps Done.
   const [draft, setDraft] = useState(new Date());
 
   const open = () => {
-    setDraft(parseDate(value ?? minimumDate ?? toDateString(new Date())));
+    setDraft(parse(value ?? initialValue ?? minimumDate ?? toValue(new Date())));
     setIsOpen(true);
   };
 
   const pickerProps = {
-    mode: 'date',
+    mode,
     value: draft,
     minimumDate: minimumDate === undefined ? undefined : parseDate(minimumDate),
   } as const;
@@ -36,7 +54,7 @@ export function DateField({
       <Field label={label} error={error} isFocused={isOpen}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${label}, ${value === undefined ? 'no date' : formatDate(value)}`}
+          accessibilityLabel={`${label}, ${value === undefined ? 'not set' : format(value)}`}
           onPress={open}
           style={styles.button}
           testID={testID}
@@ -46,7 +64,7 @@ export function DateField({
             color={value === undefined ? colors.muted : colors.ink}
             numberOfLines={1}
           >
-            {value === undefined ? 'Select date' : formatDate(value)}
+            {value === undefined ? `Select ${mode}` : format(value)}
           </Text>
         </Pressable>
       </Field>
@@ -54,9 +72,10 @@ export function DateField({
       {isOpen && Platform.OS === 'android' && (
         <DateTimePicker
           {...pickerProps}
+          is24Hour
           onChange={(event, date) => {
             setIsOpen(false);
-            if (event.type === 'set' && date) onChange(toDateString(date));
+            if (event.type === 'set' && date) onChange(toValue(date));
           }}
         />
       )}
@@ -79,7 +98,9 @@ export function DateField({
               <DateTimePicker
                 {...pickerProps}
                 accentColor={colors.primary}
-                display="inline"
+                display={mode === 'date' ? 'inline' : 'spinner'}
+                // British English shows the time in 24 hours.
+                locale="en-GB"
                 onChange={(_event, date) => {
                   if (date) setDraft(date);
                 }}
@@ -89,7 +110,7 @@ export function DateField({
                 label="Done"
                 onPress={() => {
                   setIsOpen(false);
-                  onChange(toDateString(draft));
+                  onChange(toValue(draft));
                 }}
               />
             </View>

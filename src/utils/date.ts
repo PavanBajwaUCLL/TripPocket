@@ -25,6 +25,31 @@ export function parseDate(value: string): Date {
   return new Date(year, month - 1, day);
 }
 
+export function toTimeString(date: Date): string {
+  const hours = String(date.getHours()).padStart(2, '0');
+  return `${hours}:${String(date.getMinutes()).padStart(2, '0')}`;
+}
+
+/** Today at the given HH:MM. */
+export function parseTime(value: string): Date {
+  const [hours, minutes] = value.split(':').map(Number);
+  const date = new Date();
+  date.setHours(hours, minutes, 0, 0);
+  return date;
+}
+
+/**
+ * A ticket shows the local time of the airport or city, so it is stored without
+ * a time zone and never shifts when the phone is somewhere else.
+ */
+export function toTimestamp(date: string, time: string): string {
+  return `${date}T${time}:00`;
+}
+
+export function fromTimestamp(timestamp: string): { date: string; time: string } {
+  return { date: timestamp.slice(0, 10), time: timestamp.slice(11, 16) };
+}
+
 /** "14 April", or "14 April 2027" when it is not this year. */
 export function formatDate(value: string): string {
   const date = parseDate(value);

@@ -1,8 +1,8 @@
 import { supabase } from '../../lib/supabase';
-import type { Trip, TripInput, TripItemType } from '../types/Trip';
+import type { Trip, TripInput } from '../types/Trip';
 
 const TRIP_COLUMNS =
-  'id, name, destination, start_date, end_date, trip_items(type)';
+  'id, name, destination, start_date, end_date, flights(id)';
 
 interface TripRow {
   id: string;
@@ -10,21 +10,17 @@ interface TripRow {
   destination: string;
   start_date: string;
   end_date: string;
-  trip_items: { type: TripItemType }[];
+  flights: { id: string }[];
 }
 
 function toTrip(row: TripRow): Trip {
-  const itemCounts: Trip['itemCounts'] = {};
-  row.trip_items.forEach(({ type }) => {
-    itemCounts[type] = (itemCounts[type] ?? 0) + 1;
-  });
   return {
     id: row.id,
     name: row.name,
     destination: row.destination,
     startDate: row.start_date,
     endDate: row.end_date,
-    itemCounts,
+    itemCounts: { flight: row.flights.length },
   };
 }
 

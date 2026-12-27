@@ -80,6 +80,7 @@ export default function TripScreen() {
               icon="paper-plane-outline"
               title="Flights"
               subtitle={describe('flight', 'flight')}
+              onPress={() => router.push(`/trips/${id}/flights`)}
             />
             <TripSectionCard
               variant="tile"
