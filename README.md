@@ -44,13 +44,14 @@ and emails to find items such as a boarding pass, hotel reservation or train tic
 
 This version is a Progressive Web App (PWA) that can be installed on a phone. A native iOS and Android version will follow from the same codebase.
 
-The current screens are static:
+The app currently has:
 
 * **Splash screen**
 * **Onboarding** (3 steps, displayed only on first use).
   * To view the onboarding again in a browser, remove the `trippocket.onboarding-completed` key from your browser's local storage and reload the app.
-* **Home screen**, displaying active, past and upcoming trips.
-* **Profile screen**.
+* **Sign up, sign in and forgot password**, connected to Supabase Auth. An email code is used to reset a password.
+* **Home screen** (static trips), displaying active, past and upcoming trips.
+* **Profile screen**, with your name, email and sign out.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -67,7 +68,7 @@ The current screens are static:
 
 **Public link:** [https://trip-pocket-blue.vercel.app](https://trip-pocket-blue.vercel.app)
 
-**Login:** no login credentials are needed. The app opens directly after onboarding.
+**Login:** create an account on the Sign up screen after onboarding.
 
 **Install on iPhone:** open the link in Safari, tap Share, then Add to Home Screen.
 
@@ -83,8 +84,8 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 
 ## Database
 
-* The test database is hosted on Supabase. The current screens are static and do not read from it yet.
-* The setup for Supabase is done in the codebase, but it is not tested yet in the application.
+* The test database is hosted on Supabase. Supabase Auth manages the accounts, the trips on the screens are still static.
+* On iOS and Android the session is stored encrypted with `expo-secure-store`.
 * Vercel has the keys stored as environment variables.
 
 | Table | Purpose |
@@ -100,7 +101,7 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 ### Prerequisites
 
 * Node.js and npm
-* A Supabase project (only needed once the app connects to the database)
+* A Supabase project
 
 ### Installation
 
@@ -133,10 +134,11 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 
 1. Open the [public link](https://trip-pocket-blue.vercel.app).
 2. Go through the 3 onboarding steps. They are only shown the first time.
+3. Sign up or sign in.
 4. View your trips on Home.
 5. Use the bottom navigation to switch between Trips and Profile.
 
-The + button, trip cards and Profile rows are not active yet, because this version is static.
+The + button, trip cards and the other Profile rows are not active yet.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
