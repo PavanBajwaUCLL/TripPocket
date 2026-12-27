@@ -5,6 +5,8 @@ import {
   getTrips as getTripsService,
   updateTrip as updateTripService,
 } from '../services/tripService';
+import { isOffline } from '../services/networkService';
+import { readSaved, save } from '../services/savedDataService';
 import type { Trip, TripInput } from '../types/Trip';
 import { useAuthStore } from './useAuthStore';
 
@@ -17,15 +19,28 @@ interface TripState {
   deleteTrip: (id: string) => Promise<void>;
 }
 
+const savedKey = (userId: string) => `${userId}.trips`;
+
 const byStartDate = (a: Trip, b: Trip) => a.startDate.localeCompare(b.startDate);
 
-export const useTripStore = create<TripState>((set) => ({
+export const useTripStore = create<TripState>((set, get) => ({
   trips: null,
   loadTrips: async () => {
     const userId = useAuthStore.getState().user?.id;
-    const trips = await getTripsService();
     // Ignore an answer that arrives after switching accounts.
-    if (userId === useAuthStore.getState().user?.id) set({ trips });
+    const isSameUser = () => userId === useAuthStore.getState().user?.id;
+
+    if (get().trips === null && userId !== undefined) {
+      const saved = await readSaved<Trip[]>(savedKey(userId));
+      if (saved !== null && get().trips === null && isSameUser()) {
+        set({ trips: saved });
+      }
+    }
+    // The saved trips are enough without internet.
+    if (get().trips !== null && (await isOffline())) return;
+
+    const trips = await getTripsService();
+    if (isSameUser()) set({ trips });
   },
   createTrip: async (input) => {
     const trip = await createTripService(input);
@@ -50,4 +65,12 @@ export const useTripStore = create<TripState>((set) => ({
 // Never show the trips of the previous account.
 useAuthStore.subscribe((state, previous) => {
   if (state.user?.id !== previous.user?.id) useTripStore.setState({ trips: null });
+});
+
+// Keep a copy on the device for use without internet.
+useTripStore.subscribe(({ trips }, previous) => {
+  const userId = useAuthStore.getState().user?.id;
+  if (userId !== undefined && trips !== null && trips !== previous.trips) {
+    save(savedKey(userId), trips);
+  }
 });

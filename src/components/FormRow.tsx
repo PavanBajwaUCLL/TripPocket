@@ -5,8 +5,8 @@ import { StyleSheet, View } from 'react-native';
 export function FormRow({ children }: { children: React.ReactNode }) {
   return (
     <View style={styles.row}>
-      {Children.map(children, (field) => (
-        <View style={styles.field}>{field}</View>
+      {Children.toArray(children).map((field, index) => (
+        <View key={index} style={styles.field}>{field}</View>
       ))}
     </View>
   );

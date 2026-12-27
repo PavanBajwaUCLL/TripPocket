@@ -1,7 +1,9 @@
-import { AuthError, isAuthError } from '@supabase/supabase-js';
+import { AuthError, isAuthError, isAuthRetryableFetchError } from '@supabase/supabase-js';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../../lib/supabase';
 import type { User } from '../types/User';
+import { clearLocalFiles } from './localFileService';
+import { clearSaved, readSaved, save } from './savedDataService';
 
 const EMAIL_IN_USE = 'An account with this email already exists. Try signing in.';
 
@@ -43,9 +45,50 @@ function toUser({ user, access_token }: Session): User {
   };
 }
 
+const SAVED_USER = 'user';
+
+/** True when there is a session, but it cannot be renewed without internet. */
+async function isSessionOutOfReach(): Promise<boolean> {
+  const { data, error } = await supabase.auth.getSession();
+  return data.session !== null || isAuthRetryableFetchError(error);
+}
+
+/**
+ * Reports the user now and after every change. The last user is saved on the
+ * device, because Supabase reports no session when it has expired offline.
+ */
 export function onUserChange(callback: (user: User | null) => void): () => void {
-  const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-    callback(session === null ? null : toUser(session));
+  let isKnown = false;
+  const savedUser = readSaved<User>(SAVED_USER);
+
+  const reportSignedOut = () => {
+    isKnown = true;
+    clearSaved();
+    clearLocalFiles().catch(() => undefined);
+    callback(null);
+  };
+
+  savedUser.then((user) => {
+    if (user !== null && !isKnown) callback(user);
+  });
+
+  const { data } = supabase.auth.onAuthStateChange((event, session) => {
+    if (session !== null) {
+      isKnown = true;
+      const user = toUser(session);
+      // The token stays in the secure storage of the session.
+      save(SAVED_USER, { ...user, token: '' });
+      callback(user);
+    } else if (event === 'INITIAL_SESSION') {
+      // Supabase does not allow other auth calls during this event.
+      setTimeout(async () => {
+        const hasUser = (await savedUser) !== null;
+        const isOutOfReach = hasUser && (await isSessionOutOfReach());
+        if (!isKnown && !isOutOfReach) reportSignedOut();
+      }, 0);
+    } else {
+      reportSignedOut();
+    }
   });
   return () => data.subscription.unsubscribe();
 }

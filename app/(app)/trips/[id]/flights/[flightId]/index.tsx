@@ -5,28 +5,30 @@ import { BoardingPassCard } from '@/components/BoardingPassCard';
 import { DetailScreen } from '@/components/DetailScreen';
 import { EditButton } from '@/components/EditButton';
 import { StyledButton } from '@/components/StyledButton';
+import { TravelerTabs } from '@/components/TravelerTabs';
 import { useAction } from '@/hooks/useAction';
 import { getDataErrorMessage } from '@/services';
 import { useFlightStore } from '@/state/useFlightStore';
 import { useTripStore } from '@/state/useTripStore';
 import { spacing } from '@/theme';
-import { getBoardingPasses, setBoardingPass } from '@/utils/flights';
+import { getJourneyLegs, getPass, getTravelerNames } from '@/utils/flights';
 import { pickFile } from '@/utils/pickFile';
 
 export default function BoardingPassScreen() {
   // `leg` is 0 for the first flight, 1 for the flight after the first stop.
-  const { id, flightId, leg = '0' } = useLocalSearchParams<{
+  const { id, flightId, leg = '0', traveler } = useLocalSearchParams<{
     id: string;
     flightId: string;
     leg?: string;
+    traveler?: string;
   }>();
   const trip = useTripStore((state) => state.trips?.find((item) => item.id === id));
-  const { flightsByTrip, updateFlight } = useFlightStore();
+  const { flightsByTrip, updateTraveler } = useFlightStore();
   const { isLoading, error, run } = useAction(getDataErrorMessage);
 
   const flights = flightsByTrip[id] ?? [];
-  const passes = flights.flatMap(getBoardingPasses);
-  const index = passes.findIndex(
+  const legs = flights.flatMap(getJourneyLegs);
+  const index = legs.findIndex(
     (item) => item.flightId === flightId && item.leg === Number(leg),
   );
   const flight = flights.find((item) => item.id === flightId);
@@ -34,17 +36,29 @@ export default function BoardingPassScreen() {
   if (index === -1 || flight === undefined) {
     return <Redirect href={`/trips/${id}/flights`} />;
   }
-  const pass = passes[index];
-  const next = passes[index + 1];
+  const current = legs[index];
+  const next = legs[index + 1];
+  const names = getTravelerNames(flight);
+  const name = names.find((item) => item === traveler) ?? names[0];
+  const pass = getPass(flight, name, current.leg);
   const uploadLabel =
-    pass.boardingPass === null ? 'Upload boarding pass' : 'Replace boarding pass';
+    pass.file === null ? 'Upload boarding pass' : 'Replace boarding pass';
 
   const upload = () =>
     run(async () => {
       const file = await pickFile(uploadLabel);
-      if (file) {
-        await updateFlight(id, flightId, setBoardingPass(flight, pass.leg, file));
-      }
+      if (!file) return;
+      const passes = getJourneyLegs(flight).map((item) => {
+        const saved = getPass(flight, name, item.leg);
+        return item.leg === current.leg ? { ...saved, file } : saved;
+      });
+      await updateTraveler(id, flightId, name, { name, passes });
+    });
+
+  const openTraveler = (selected?: string) =>
+    router.push({
+      pathname: '/trips/[id]/flights/[flightId]/traveler',
+      params: { id, flightId, ...(selected !== undefined && { name: selected }) },
     });
 
   return (
@@ -63,7 +77,7 @@ export default function BoardingPassScreen() {
           <StyledButton
             label={uploadLabel}
             icon="push-outline"
-            variant={pass.boardingPass === null ? 'primary' : 'secondary'}
+            variant={pass.file === null ? 'primary' : 'secondary'}
             onPress={upload}
             isLoading={isLoading}
             testID="upload-button"
@@ -73,9 +87,15 @@ export default function BoardingPassScreen() {
               label="Show next flight"
               variant="outline"
               onPress={() =>
-                router.replace(
-                  `/trips/${id}/flights/${next.flightId}?leg=${next.leg}`,
-                )
+                router.replace({
+                  pathname: '/trips/[id]/flights/[flightId]',
+                  params: {
+                    id,
+                    flightId: next.flightId,
+                    leg: next.leg,
+                    traveler: name,
+                  },
+                })
               }
               testID="next-flight-button"
             />
@@ -83,7 +103,14 @@ export default function BoardingPassScreen() {
         </View>
       }
     >
-      <BoardingPassCard pass={pass} />
+      <TravelerTabs
+        names={names}
+        selected={name}
+        onSelect={(selected) => router.setParams({ traveler: selected })}
+        onEdit={() => openTraveler(name)}
+        onAdd={() => openTraveler()}
+      />
+      <BoardingPassCard leg={current} seat={pass.seat} file={pass.file} />
       <FormError message={error} />
     </DetailScreen>
   );

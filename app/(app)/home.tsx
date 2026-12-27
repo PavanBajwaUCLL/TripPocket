@@ -2,12 +2,15 @@ import { Fragment, useCallback, useState } from 'react';
 import { Image, Pressable, StyleSheet } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { FormError } from '@/components/auth/FormError';
+import { OfflineNotice } from '@/components/OfflineNotice';
 import { EmptyState, Row, Skeleton, Stack, Text } from '@/components/primitives';
 import { StyledButton } from '@/components/StyledButton';
 import { TabScreen } from '@/components/TabScreen';
 import { TripCard } from '@/components/TripCard';
 import { useAction } from '@/hooks/useAction';
+import { useIsOffline } from '@/hooks/useIsOffline';
 import { getDataErrorMessage } from '@/services';
+import { saveForOffline } from '@/state/saveForOffline';
 import { useAuthStore } from '@/state/useAuthStore';
 import { useTripStore } from '@/state/useTripStore';
 import { colors } from '@/theme';
@@ -86,13 +89,16 @@ function TripList({ trips }: { trips: Trip[] }) {
 export default function HomeScreen() {
   const name = useAuthStore((state) => state.user?.name);
   const { trips, loadTrips } = useTripStore();
+  const isOffline = useIsOffline();
   const { isLoading, error, run } = useAction(getDataErrorMessage);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
-      run(loadTrips);
-    }, [loadTrips, run]),
+      run(loadTrips).then(() => {
+        if (!isOffline) saveForOffline();
+      });
+    }, [isOffline, loadTrips, run]),
   );
 
   const handleRefresh = async () => {
@@ -128,6 +134,7 @@ export default function HomeScreen() {
         </Pressable>
       </Row>
 
+      <OfflineNotice />
       <FormError message={error} />
       {trips !== null && <TripList trips={trips} />}
       {trips === null && isLoading && (

@@ -27,6 +27,10 @@
     {
       "source": "/trips/:id/flights/:flightId/edit",
       "destination": "/trips/[id]/flights/[flightId]/edit"
+    },
+    {
+      "source": "/trips/:id/flights/:flightId/traveler",
+      "destination": "/trips/[id]/flights/[flightId]/traveler"
     }
   ]
 }

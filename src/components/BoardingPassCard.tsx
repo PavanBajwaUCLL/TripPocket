@@ -3,7 +3,7 @@ import { FilePreview } from './FilePreview';
 import { FormRow } from './FormRow';
 import { Icon, Text } from './primitives';
 import { colors, spacing } from '../theme';
-import type { BoardingPass } from '../types';
+import type { JourneyLeg } from '../types';
 import { formatDate } from '../utils/date';
 
 function Detail({ label, value }: { label: string; value: string }) {
@@ -24,37 +24,45 @@ function Detail({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function BoardingPassCard({ pass }: { pass: BoardingPass }) {
+interface BoardingPassCardProps {
+  leg: JourneyLeg;
+  seat: string;
+  /** Path of the stored file, null when there is none yet. */
+  file: string | null;
+}
+
+/** The boarding pass of one traveler for one flight. */
+export function BoardingPassCard({ leg, seat, file }: BoardingPassCardProps) {
   return (
     <View style={styles.card}>
       <View style={styles.route}>
         <View style={styles.city}>
           <Text size="screenTitle" weight="extrabold" numberOfLines={2}>
-            {pass.from}
+            {leg.from}
           </Text>
         </View>
         <Icon name="paper-plane-outline" size={28} color={colors.primary} />
         <View style={styles.city}>
           <Text size="screenTitle" weight="extrabold" align="right" numberOfLines={2}>
-            {pass.to}
+            {leg.to}
           </Text>
         </View>
       </View>
       <View style={styles.line} />
       <FormRow>
-        <Detail label="Date" value={formatDate(pass.date)} />
-        <Detail label="Departure" value={pass.departure} />
+        <Detail label="Date" value={formatDate(leg.date)} />
+        <Detail label="Departure" value={leg.departure} />
       </FormRow>
       <FormRow>
-        <Detail label="Flight" value={pass.flightNumber} />
-        <Detail label="Terminal" value={pass.terminal} />
+        <Detail label="Flight" value={leg.flightNumber} />
+        <Detail label="Terminal" value={leg.terminal} />
       </FormRow>
       <FormRow>
-        <Detail label="Seat" value={pass.seat} />
-        <Detail label="Booking ref." value={pass.bookingReference} />
+        <Detail label="Seat" value={seat} />
+        <Detail label="Booking ref." value={leg.bookingReference} />
       </FormRow>
       <FilePreview
-        path={pass.boardingPass}
+        path={file}
         emptyLabel="Your boarding pass appears here"
         openLabel="Open boarding pass"
       />

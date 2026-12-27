@@ -11,7 +11,7 @@ import { StyledButton } from './StyledButton';
 import { useAction } from '../hooks/useAction';
 import { getDataErrorMessage } from '../services';
 import { colors, spacing } from '../theme';
-import type { FlightInput, FlightLeg, FlightStop } from '../types';
+import type { FlightInput, FlightLeg, FlightStop, PassInput } from '../types';
 import { getFlightTitle } from '../utils/flights';
 
 type FormValues = FlightLegValues & Pick<FlightInput, 'from' | 'to' | 'bookingReference'>;
@@ -29,8 +29,6 @@ function toLeg(values: FlightLegValues): FlightLeg | undefined {
     airline: values.airline.trim(),
     flightNumber: values.flightNumber.trim(),
     terminal: values.terminal.trim(),
-    seat: values.seat.trim(),
-    boardingPass: values.boardingPass,
   };
 }
 
@@ -38,16 +36,22 @@ function toLeg(values: FlightLegValues): FlightLeg | undefined {
 function toStop(values: FlightStopValues): FlightStop | undefined {
   const city = values.city.trim();
   const leg = toLeg(values);
-  return city === '' || leg === undefined ? undefined : { city, ...leg };
+  return city === '' || leg === undefined ? undefined : { id: values.id, city, ...leg };
 }
+
+const toPass = ({ seat, file }: PassInput): PassInput => ({ seat: seat.trim(), file });
 
 interface FlightFormProps {
   title: string;
   backLabel?: string;
   onBack: () => void;
   submitLabel: string;
-  /** Saves the flight and leaves the screen. An error is shown in the form. */
-  onSubmit: (flight: FlightInput) => Promise<void>;
+  /**
+   * Saves the flight and leaves the screen. An error is shown in the form.
+   * `passes` has the seat and boarding pass of each flight, for a new flight only.
+   */
+  onSubmit: (flight: FlightInput, passes: PassInput[]) => Promise<void>;
+  /** Without it the form is for a new flight. */
   initialFlight?: FlightInput;
   /** The calendar opens here when no date is chosen yet. */
   tripStartDate?: string;
@@ -65,8 +69,14 @@ export function FlightForm({
   tripStartDate,
   secondaryAction,
 }: FlightFormProps) {
-  const [values, setValues] = useState<FormValues>(initialFlight ?? EMPTY_FLIGHT);
-  const [stops, setStops] = useState<FlightStopValues[]>(initialFlight?.stops ?? []);
+  const [values, setValues] = useState<FormValues>({
+    ...EMPTY_FLIGHT,
+    ...initialFlight,
+  });
+  const [stops, setStops] = useState<FlightStopValues[]>(
+    (initialFlight?.stops ?? []).map((stop) => ({ ...EMPTY_STOP, ...stop })),
+  );
+  const isNew = initialFlight === undefined;
   const [isSubmitted, setIsSubmitted] = useState(false);
   const { isLoading, error, run } = useAction(getDataErrorMessage);
 
@@ -102,13 +112,16 @@ export function FlightForm({
     if (filledStops.length < stops.length) return;
 
     run(() =>
-      onSubmit({
-        from,
-        to,
-        ...leg,
-        bookingReference: values.bookingReference.trim(),
-        stops: filledStops,
-      }),
+      onSubmit(
+        {
+          from,
+          to,
+          ...leg,
+          bookingReference: values.bookingReference.trim(),
+          stops: filledStops,
+        },
+        [values, ...stops].map(toPass),
+      ),
     );
   };
 
@@ -123,11 +136,11 @@ export function FlightForm({
   };
 
   // Below its own flight when there are stops, otherwise at the end of the form.
-  const firstFile = (
+  const firstFile = isNew && (
     <FileField
       name="boarding pass"
-      value={values.boardingPass}
-      onChange={(boardingPass) => change({ boardingPass })}
+      value={values.file}
+      onChange={(file) => change({ file })}
       testID="file"
     />
   );
@@ -183,6 +196,7 @@ export function FlightForm({
           onChange={change}
           initialDate={tripStartDate}
           getRequiredError={getRequiredError}
+          hasSeat={isNew}
         />
         {hasStops && firstFile}
         {stops.map((stop, index) => (
@@ -193,6 +207,7 @@ export function FlightForm({
             values={stop}
             onChange={(changes) => changeStop(index, changes)}
             onRemove={() => removeStop(index)}
+            hasPass={isNew}
             initialDate={
               (index === 0 ? values.date : stops[index - 1].date) ?? tripStartDate
             }

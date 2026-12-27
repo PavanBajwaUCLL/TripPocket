@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { BackButton } from './BackButton';
+import { OfflineNotice } from './OfflineNotice';
 import { PaddedScreen } from './PaddedScreen';
 import { Text } from './primitives';
 import { colors, spacing } from '../theme';
@@ -47,6 +48,7 @@ export function DetailScreen({
           </Text>
         )}
       </View>
+      <OfflineNotice />
       {children}
     </PaddedScreen>
   );

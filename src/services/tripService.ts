@@ -2,6 +2,7 @@ import { supabase } from '../../lib/supabase';
 import type { Trip, TripInput } from '../types/Trip';
 import { FileError, removeFiles } from './fileService';
 import { getFilePaths, getFlights } from './flightService';
+import { requireInternet } from './networkService';
 
 const TRIP_COLUMNS =
   'id, name, destination, start_date, end_date, flights(id)';
@@ -27,6 +28,7 @@ function toTrip(row: TripRow): Trip {
 }
 
 export async function getTrips(): Promise<Trip[]> {
+  await requireInternet();
   const { data, error } = await supabase
     .from('trips')
     .select(TRIP_COLUMNS)
@@ -47,6 +49,7 @@ function toColumns(trip: TripInput) {
 
 /** The database links the trip to the signed-in user. */
 export async function createTrip(trip: TripInput): Promise<Trip> {
+  await requireInternet();
   const { data, error } = await supabase
     .from('trips')
     // The table requires a status. The app derives the real one from the dates.
@@ -58,6 +61,7 @@ export async function createTrip(trip: TripInput): Promise<Trip> {
 }
 
 export async function updateTrip(id: string, trip: TripInput): Promise<Trip> {
+  await requireInternet();
   const { data, error } = await supabase
     .from('trips')
     .update(toColumns(trip))

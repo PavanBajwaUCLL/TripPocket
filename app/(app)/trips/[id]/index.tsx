@@ -6,11 +6,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FormError } from '@/components/auth/FormError';
 import { DetailScreen } from '@/components/DetailScreen';
 import { LoadingScreen } from '@/components/LoadingScreen';
+import { OfflineNotice } from '@/components/OfflineNotice';
 import { Screen, Stack } from '@/components/primitives';
 import { StyledButton } from '@/components/StyledButton';
 import { TripHeader } from '@/components/TripHeader';
 import { TripSectionCard } from '@/components/TripSectionCard';
 import { useAction } from '@/hooks/useAction';
+import { useIsOffline } from '@/hooks/useIsOffline';
 import { getDataErrorMessage } from '@/services';
 import { useTripStore } from '@/state/useTripStore';
 import { colors, spacing } from '@/theme';
@@ -23,12 +25,14 @@ export default function TripScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { trips, loadTrips } = useTripStore();
   const { error, run } = useAction(getDataErrorMessage);
+  const isOffline = useIsOffline();
   const insets = useSafeAreaInsets();
 
   useFocusEffect(
     useCallback(() => {
       run(loadTrips);
-    }, [loadTrips, run]),
+      // Also loads the latest version when the internet is back.
+    }, [isOffline, loadTrips, run]),
   );
 
   const trip = trips?.find((item) => item.id === id);
@@ -73,6 +77,7 @@ export default function TripScreen() {
         ]}
       >
         <Stack gap="md">
+          <OfflineNotice />
           <FormError message={error} />
           <View style={styles.tiles}>
             <TripSectionCard

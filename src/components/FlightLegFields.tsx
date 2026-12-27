@@ -1,17 +1,18 @@
 import { DateField } from './DateField';
 import { FormRow } from './FormRow';
 import { InputField } from './primitives';
-import type { FlightLeg } from '../types';
+import type { FlightLeg, PassInput } from '../types';
 
 export type FlightLegValues = Omit<FlightLeg, 'date' | 'departure'> &
-  Partial<Pick<FlightLeg, 'date' | 'departure'>>;
+  Partial<Pick<FlightLeg, 'date' | 'departure'>> &
+  PassInput;
 
 export const EMPTY_LEG: FlightLegValues = {
   airline: '',
   flightNumber: '',
   terminal: '',
   seat: '',
-  boardingPass: null,
+  file: null,
 };
 
 interface FlightLegFieldsProps {
@@ -20,6 +21,8 @@ interface FlightLegFieldsProps {
   /** The calendar opens here when no date is chosen yet. */
   initialDate?: string;
   getRequiredError: (value: string | undefined, message: string) => string | undefined;
+  /** Hides the seat, which is edited for each traveler once a flight is saved. */
+  hasSeat: boolean;
   /** Put in front of the test ids of the fields. */
   testIDPrefix?: string;
 }
@@ -30,9 +33,10 @@ export function FlightLegFields({
   onChange,
   initialDate,
   getRequiredError,
+  hasSeat,
   testIDPrefix = '',
 }: FlightLegFieldsProps) {
-  const setValue = (key: keyof FlightLeg) => (value: string) =>
+  const setValue = (key: keyof FlightLegValues) => (value: string) =>
     onChange({ [key]: value });
 
   return (
@@ -83,14 +87,16 @@ export function FlightLegFields({
           autoCapitalize="characters"
           testID={`${testIDPrefix}terminal-input`}
         />
-        <InputField
-          label="Seat"
-          value={values.seat}
-          onChangeText={setValue('seat')}
-          placeholder="Optional"
-          autoCapitalize="characters"
-          testID={`${testIDPrefix}seat-input`}
-        />
+        {hasSeat && (
+          <InputField
+            label="Seat"
+            value={values.seat}
+            onChangeText={setValue('seat')}
+            placeholder="Optional"
+            autoCapitalize="characters"
+            testID={`${testIDPrefix}seat-input`}
+          />
+        )}
       </FormRow>
     </>
   );

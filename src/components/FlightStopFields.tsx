@@ -5,7 +5,7 @@ import { InputField, Row, Text } from './primitives';
 import { colors, spacing } from '../theme';
 import type { FlightStop } from '../types';
 
-export type FlightStopValues = FlightLegValues & Pick<FlightStop, 'city'>;
+export type FlightStopValues = FlightLegValues & Pick<FlightStop, 'id' | 'city'>;
 
 interface FlightStopFieldsProps {
   /** Position of the stop in the journey, starting at 1. */
@@ -15,6 +15,8 @@ interface FlightStopFieldsProps {
   values: FlightStopValues;
   onChange: (changes: Partial<FlightStopValues>) => void;
   onRemove: () => void;
+  /** Shows the seat and boarding pass of the first traveler. */
+  hasPass: boolean;
   initialDate?: string;
   getRequiredError: (value: string | undefined, message: string) => string | undefined;
 }
@@ -26,6 +28,7 @@ export function FlightStopFields({
   values,
   onChange,
   onRemove,
+  hasPass,
   initialDate,
   getRequiredError,
 }: FlightStopFieldsProps) {
@@ -66,14 +69,17 @@ export function FlightStopFields({
         onChange={onChange}
         initialDate={initialDate}
         getRequiredError={getRequiredError}
+        hasSeat={hasPass}
         testIDPrefix={`${testID}-`}
       />
-      <FileField
-        name="boarding pass"
-        value={values.boardingPass}
-        onChange={(boardingPass) => onChange({ boardingPass })}
-        testID={`${testID}-file`}
-      />
+      {hasPass && (
+        <FileField
+          name="boarding pass"
+          value={values.file}
+          onChange={(file) => onChange({ file })}
+          testID={`${testID}-file`}
+        />
+      )}
     </View>
   );
 }

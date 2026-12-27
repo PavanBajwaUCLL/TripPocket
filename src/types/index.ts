@@ -6,7 +6,9 @@ export type {
   FlightInput,
   FlightLeg,
   FlightStop,
-  SavedLeg,
+  JourneyLeg,
+  PassInput,
+  TravelerInput,
 } from './Flight';
 export type { PickedFile } from './PickedFile';
 export type { Trip, TripInput, TripItemType } from './Trip';

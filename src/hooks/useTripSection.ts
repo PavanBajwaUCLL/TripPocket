@@ -3,6 +3,7 @@ import { useFocusEffect } from 'expo-router';
 import { getDataErrorMessage } from '../services';
 import { useTripStore } from '../state/useTripStore';
 import { useAction } from './useAction';
+import { useIsOffline } from './useIsOffline';
 
 /** Loads one section of a trip, such as its flights, every time the screen opens. */
 export function useTripSection(
@@ -14,6 +15,8 @@ export function useTripSection(
   );
   const loadTrips = useTripStore((state) => state.loadTrips);
   const { error, run } = useAction(getDataErrorMessage);
+
+  const isOffline = useIsOffline();
 
   const reload = useCallback(
     () =>
@@ -27,7 +30,8 @@ export function useTripSection(
   useFocusEffect(
     useCallback(() => {
       reload();
-    }, [reload]),
+      // Also loads the latest version when the internet is back.
+    }, [isOffline, reload]),
   );
 
   return { trip, error, reload };

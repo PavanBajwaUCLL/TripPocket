@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { getDataErrorMessage, getFileUrl } from '../services';
+import { useIsOffline } from './useIsOffline';
 
 interface FileUrl {
   path: string;
@@ -8,9 +9,10 @@ interface FileUrl {
   error?: string;
 }
 
-/** Gets a new temporary link for a stored file every time the screen opens. */
+/** Finds out where to show a stored file from, every time the screen opens. */
 export function useFileUrl(path: string | null) {
   const [file, setFile] = useState<FileUrl>();
+  const isOffline = useIsOffline();
 
   useFocusEffect(
     useCallback(() => {
@@ -23,7 +25,7 @@ export function useFileUrl(path: string | null) {
       return () => {
         isActive = false;
       };
-    }, [path]),
+    }, [isOffline, path]),
   );
 
   // Never show the previous file while the next one is loading.

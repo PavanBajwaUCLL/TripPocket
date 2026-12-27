@@ -1,5 +1,13 @@
+import { Platform } from 'react-native';
 import { supabase } from '../../lib/supabase';
 import type { PickedFile } from '../types/PickedFile';
+import {
+  copyToLocal,
+  downloadToLocal,
+  getLocalFile,
+  removeLocalFiles,
+} from './localFileService';
+import { requireInternet } from './networkService';
 
 const BUCKET = 'documents';
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -36,21 +44,39 @@ export async function uploadFile(file: PickedFile): Promise<string> {
       contentType: file.mimeType,
     });
   if (error) throw error;
+  // Without this copy the file is downloaded the first time it opens.
+  await copyToLocal(data.path, file.uri).catch(() => undefined);
   return data.path;
 }
 
-/** A link that works for one hour. */
+/**
+ * Where to show a file from. On a phone that is a copy on the device, which is
+ * downloaded the first time. On web it is a link that works for one hour.
+ */
 export async function getFileUrl(path: string): Promise<string> {
+  const localFile = await getLocalFile(path);
+  if (localFile !== null) return localFile;
+
+  await requireInternet();
   const { data, error } = await supabase.storage
     .from(BUCKET)
     .createSignedUrl(path, LINK_SECONDS);
   if (error) throw error;
-  return data.signedUrl;
+  return Platform.OS === 'web'
+    ? data.signedUrl
+    : downloadToLocal(path, data.signedUrl);
+}
+
+/** Downloads the files that are not on this device yet. */
+export async function saveFilesOnDevice(paths: string[]): Promise<void> {
+  if (Platform.OS === 'web') return;
+  for (const path of paths) await getFileUrl(path);
 }
 
 /** Cleans up files that are no longer used. A failure must not stop the user. */
 export async function removeFiles(paths: string[]): Promise<void> {
   if (paths.length === 0) return;
+  await removeLocalFiles(paths).catch(() => undefined);
   const { error } = await supabase.storage.from(BUCKET).remove(paths);
   if (error && __DEV__) console.warn('Files not removed:', error);
 }
