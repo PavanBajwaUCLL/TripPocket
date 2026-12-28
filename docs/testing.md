@@ -32,7 +32,7 @@ A step marked with 📱 can only be tested on a phone or simulator.
 **Create a trip**
 1. Tap the plus button and then save. The destination and dates explain what is missing.
 2. Choose an end date before the start date. This is not possible or shows an error.
-3. Fill in valid dates and save. The trip is on Home, under Active, Past or Upcoming.
+3. Fill in valid dates and save. The trip is on Home, under Active, Upcoming or Past.
 
 **Edit and delete a trip**
 1. Open a trip, tap the pencil and change the destination. The new name is on the trip and on Home.

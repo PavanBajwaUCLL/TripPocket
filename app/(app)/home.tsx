@@ -22,8 +22,8 @@ import type { TripPhase } from '@/utils/trips';
 
 const SECTIONS: { phase: TripPhase; title: string; status: string }[] = [
   { phase: 'active', title: 'Active', status: 'Active' },
-  { phase: 'past', title: 'Past', status: 'Completed' },
   { phase: 'upcoming', title: 'Upcoming', status: 'Planned' },
+  { phase: 'past', title: 'Past', status: 'Completed' },
 ];
 
 function TripList({ trips }: { trips: Trip[] }) {

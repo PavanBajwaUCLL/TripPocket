@@ -33,6 +33,8 @@ describe('Trips', () => {
     cy.see('Past');
     cy.see('Upcoming');
     cy.get('[data-testid="trip-card"]').should('have.length', 3);
+    // The next trip is above the trips that are over.
+    cy.get('[data-testid="trip-card"]').last().should('contain', 'Italy');
   });
 
   it('edits a trip', () => {
