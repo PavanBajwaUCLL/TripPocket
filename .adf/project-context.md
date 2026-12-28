@@ -4,7 +4,7 @@ What every agent must know about TripPocket. Keep it short, and link to other do
 
 ## Business
 
-- TripPocket keeps everything for one trip in one place: flights, boarding passes, hotels, tickets, documents, notes and a timeline.
+- TripPocket keeps everything for one trip in one place: flights, boarding passes, hotels, tickets, documents, a checklist, notes and a timeline.
 - It is for travelers who book everything separately and lose track of it in apps and emails.
 - It is a student project for the course Mobile Applications at UCLL, built by one developer.
 - The idea, roadmap and competitors are in [docs/idea.md](../docs/idea.md).
@@ -21,6 +21,7 @@ What every agent must know about TripPocket. Keep it short, and link to other do
 - Notes: list, add, edit and delete, with a warning when you leave without saving.
 - Documents: all files of a trip in one list, and documents that the traveler adds.
 - Timeline: the bookings of a trip for each day, with own plans in between.
+- Profile: change your name and password, find help and delete your account.
 - Trips, flights, hotels, tickets and their files, checklists, notes, documents and the timeline can be viewed without internet. Changes need internet.
 
 Every section of a trip is built. The roadmap in `docs/idea.md` shows what is left.
@@ -28,6 +29,7 @@ Every section of a trip is built. The roadmap in `docs/idea.md` shows what is le
 ## Technology
 
 - Expo SDK 52, React Native 0.76, TypeScript in strict mode, Expo Router with typed routes.
+- Expo Go from the App Store does not open SDK 52 on a physical iPhone. Use the simulator, or a native build on a phone.
 - Zustand for state that several screens share.
 - Supabase: Auth, Postgres with Row Level Security, and a private Storage bucket named `documents`.
 - One codebase for iOS, Android and the web. Native is the goal, the web version is hosted on Vercel.

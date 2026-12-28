@@ -42,7 +42,7 @@
 TripPocket is a mobile app that allows you to store all the digital information for a single trip in one central place. When traveling, you often have to search through apps
 and emails to find items such as a boarding pass, hotel reservation or train tickets. TripPocket brings all this information together in one well-organized app.
 
-This version is a Progressive Web App (PWA) that can be installed on a phone. A native iOS and Android version will follow from the same codebase.
+TripPocket is made for iOS and Android with Expo. The same codebase also works in a browser, as a Progressive Web App (PWA) that can be installed on a phone.
 
 The app currently has:
 
@@ -57,12 +57,13 @@ The app currently has:
 * **Boarding pass** for each traveler on each flight, uploaded as a PDF or image to private Supabase storage.
 * **Hotels** of a trip, with the check-in and check-out, a booking confirmation, and buttons to call or to get the route.
 * **Transport and tickets** of a trip, with one or more files for each ticket, such as a QR code or barcode.
+* **Camera**, to take a picture of a ticket. You can also choose a photo or file.
 * **Checklist** of a trip, to tick off what is packed or arranged.
 * **Notes** of a trip.
 * **Documents** of a trip: the files of all flights, hotels and tickets in one list, and other documents that you add.
 * **Timeline** of a trip, with the bookings of each day and your own plans in between.
 * **Offline**: trips, flights, hotels, tickets and their files, checklists, notes, documents and the timeline are saved on the device, so you can view them without internet. In a browser this does not include the files.
-* **Profile screen**, with your name, email and sign out.
+* **Profile**, to change your name and password, find help, sign out and delete your account.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -140,14 +141,17 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
    EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
    EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_publishable_key
    ```
-4. Start the app in the browser
+4. Run the SQL files in `supabase/migrations` in the SQL Editor of Supabase, in the order of their names
+5. Start the app, and press `i` for the iOS simulator, `a` for an Android emulator or `w` for the browser
    ```sh
-   npx expo start --web
+   npx expo start
    ```
-5. Build the PWA. The output goes to `dist/`
+6. Build the PWA. The output goes to `dist/`
    ```sh
    npx expo export -p web
    ```
+
+The project uses Expo SDK 52. The simulator and emulator get the right version of Expo Go by themselves. Expo Go from the App Store does not open this version on a physical iPhone, so that needs a native build.
 
 ### Tests
 
@@ -171,14 +175,13 @@ Three AI agents help to build this app: `features` describes a feature, `develop
 
 ## Usage
 
-1. Open the [public link](https://trip-pocket-blue.vercel.app).
+1. Open the app, or the [public link](https://trip-pocket-blue.vercel.app) in a browser.
 2. Go through the 3 onboarding steps. They are only shown the first time.
 3. Sign up or sign in.
 4. Tap + to create a trip and view your trips on Home.
 5. Tap a trip to see its overview, and the pencil to edit or delete it.
-6. Use the bottom navigation to switch between Trips and Profile.
-
-The other Profile rows are not active yet.
+6. Add your flights, hotels and tickets. Their files appear in Documents, and everything is on the Timeline by itself.
+7. Use the bottom navigation to switch between Trips and Profile.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

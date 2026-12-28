@@ -166,6 +166,23 @@ A step marked with 📱 can only be tested on a phone or simulator.
 2. Tap the plan and change its date. The timeline shows the new day.
 3. Tap Delete from timeline and then Cancel. The plan is still there. Confirm, and it is gone.
 
+## Profile
+
+**Account**
+1. Open Account details and save another name. Home and Profile show it.
+2. Open Privacy & security, then Change password. Try a short password and two different ones. The app explains what is wrong.
+3. Save a valid password and sign out. You can only sign in with the new one.
+
+**Help**
+1. Tap a question. The answer appears.
+2. 📱 Tap Send us an email. Your mail app opens. The iOS simulator has none, so there you see the address.
+
+**Delete an account**, only with a test account
+1. Make a new account with a trip and a file.
+2. Tap Delete account and then Cancel. Nothing has changed.
+3. Confirm. You are at the sign in screen, and signing in with this account is not possible anymore.
+4. The account is gone in Supabase under Authentication, and its folder in the bucket `documents` is empty.
+
 ## Offline 📱
 
 1. Open Home with internet and wait a moment.
