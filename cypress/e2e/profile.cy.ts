@@ -15,7 +15,7 @@ describe('Story_001: change my name and password', () => {
     cy.byTestId('name-input').should('have.value', TEST_USER.name);
     cy.byTestId('name-input').clear();
     cy.byTestId('save-button').click();
-    cy.see('Enter your name.');
+    cy.see('What’s your name?');
     cy.fill('name-input', ' Emma ');
     cy.byTestId('save-button').click();
     cy.byTestId('saved-notice').should('exist');
@@ -48,10 +48,17 @@ describe('Story_001: change my name and password', () => {
     cy.byTestId('change-password').click();
     cy.fill('password-input', 'short');
     cy.byTestId('save-button').click();
+    cy.see('Fill in your current password.');
+    cy.fill('current-password-input', 'WrongPassword1');
+    cy.byTestId('save-button').click();
     cy.see('Password needs at least');
-    cy.see('The passwords do not match.');
+    cy.see('These passwords aren’t the same.');
     cy.fill('password-input', 'NewPassword1');
     cy.fill('password-confirm-input', 'NewPassword1');
+    cy.byTestId('save-button').click();
+    cy.see('That isn’t your current password.');
+    cy.then(() => expect(db.users[0].password).to.equal(TEST_USER.password));
+    cy.fill('current-password-input', TEST_USER.password);
     cy.byTestId('save-button').click();
     cy.byTestId('saved-notice').should('exist');
     cy.byTestId('password-input').should('have.value', '');
@@ -63,7 +70,7 @@ describe('Story_001: change my name and password', () => {
     cy.fill('email-input', TEST_USER.email);
     cy.fill('password-input', TEST_USER.password);
     cy.byTestId('login-button').click();
-    cy.see('Incorrect email or password.');
+    cy.see('That email and password don’t match.');
     cy.fill('password-input', 'NewPassword1');
     cy.byTestId('login-button').click();
     cy.see('Your trips');
@@ -100,7 +107,7 @@ describe('Story_002: delete my account', () => {
     cy.fill('email-input', TEST_USER.email);
     cy.fill('password-input', TEST_USER.password);
     cy.byTestId('login-button').click();
-    cy.see('Incorrect email or password.');
+    cy.see('That email and password don’t match.');
   });
 
   it('loses nothing when it fails', () => {
@@ -112,7 +119,7 @@ describe('Story_002: delete my account', () => {
     });
     cy.byTestId('delete-button').click();
     cy.byTestId('confirm-button').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.then(() => {
       expect(db.users).to.have.length(1);
       expect(db.files).to.have.length(3);

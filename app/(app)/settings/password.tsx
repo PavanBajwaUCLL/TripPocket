@@ -6,27 +6,34 @@ import { InputField, Text } from '@/components/primitives';
 import { SavedNotice } from '@/components/SavedNotice';
 import { StyledButton } from '@/components/StyledButton';
 import { useAuthAction } from '@/hooks/useAuthAction';
-import { updatePassword } from '@/services';
+import { changePassword } from '@/services';
+import { useAuthStore } from '@/state/useAuthStore';
 import { colors } from '@/theme';
 import { getPasswordError, PASSWORD_HINT } from '@/validation';
 
 export default function PasswordScreen() {
+  const email = useAuthStore((state) => state.user?.email);
+  const [currentPassword, setCurrentPassword] = useState('');
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
   const { isLoading, error, run } = useAuthAction();
 
+  const currentPasswordError =
+    currentPassword === '' ? 'Fill in your current password.' : undefined;
   const passwordError = getPasswordError(password);
   const confirmationError =
-    confirmation === password ? undefined : 'The passwords do not match.';
+    confirmation === password ? undefined : 'These passwords aren’t the same.';
 
   const handleSave = () => {
     setIsSubmitted(true);
     setIsSaved(false);
-    if (isLoading || passwordError || confirmationError) return;
+    if (isLoading || email === undefined) return;
+    if (currentPasswordError || passwordError || confirmationError) return;
     run(async () => {
-      await updatePassword(password);
+      await changePassword(email, currentPassword, password);
+      setCurrentPassword('');
       setPassword('');
       setConfirmation('');
       setIsSubmitted(false);
@@ -49,6 +56,15 @@ export default function PasswordScreen() {
         />
       }
     >
+      <InputField
+        label="Current password"
+        value={currentPassword}
+        onChangeText={setCurrentPassword}
+        secureTextEntry
+        autoComplete="current-password"
+        error={isSubmitted ? currentPasswordError : undefined}
+        testID="current-password-input"
+      />
       <InputField
         label="New password"
         value={password}
