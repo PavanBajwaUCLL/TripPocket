@@ -126,6 +126,20 @@ A step marked with 📱 can only be tested on a phone or simulator.
 1. Tap the pencil, change a name, delete an item and tap Cancel. Nothing has changed.
 2. Do the same and tap Save changes. The list shows the changes, and ticked items are still ticked.
 
+## Notes
+
+**Add, edit and delete**
+1. Tap save without a title. The app asks for one.
+2. Save a note with several lines. The list shows the whole text with the same lines.
+3. Tap the pencil, change the text and save. The note is still in the same place.
+4. Tap Delete note and then Cancel. The note is still there. Confirm, and it is gone.
+
+**Leave without saving**
+1. Change a note and tap the back button. Tap Keep editing, and your text is still there.
+2. Tap the back button again and then Discard changes. The old text is in the list.
+3. 📱 Change a note and swipe back on iOS. You stay on the screen. The back button of Android shows the question.
+4. Open a note and leave without a change. You see no question.
+
 ## Offline 📱
 
 1. Open Home with internet and wait a moment.

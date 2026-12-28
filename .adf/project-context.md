@@ -18,7 +18,8 @@ What every agent must know about TripPocket. Keep it short, and link to other do
 - Hotels: list, add, edit and delete, with a booking confirmation, and links to call or navigate.
 - Transport and tickets: list, add, edit and delete, with one or more files for each ticket, such as a QR code or barcode.
 - Checklist: add, tick off, rename and delete items.
-- Trips, flights, hotels, tickets and their files, and checklists can be viewed without internet. Changes need internet.
+- Notes: list, add, edit and delete, with a warning when you leave without saving.
+- Trips, flights, hotels, tickets and their files, checklists and notes can be viewed without internet. Changes need internet.
 
 The sections that are not built yet are visible on the trip, but cannot be opened. The roadmap in `docs/idea.md` shows what is left.
 
@@ -56,7 +57,7 @@ Flights are the best example of a complete feature: `app/(app)/trips/[id]/flight
 - Files are stored in a folder with the id of the user. They are removed when the row that uses them is deleted.
 - Times on a ticket are the local time of the place, stored without a time zone.
 - The date picker keeps its earliest and latest date on iOS when it is used again, so `DateField` does not set them there.
-- iOS cannot open the photos, camera or another dialog while a `Modal` is closing. `FileSourceSheet` waits for `onDismiss`.
+- iOS cannot open the photos, camera or another dialog while a `Modal` is closing. Use `useAfterDismiss` to wait for that.
 - Percentages in absolutely positioned elements ignore the padding of the parent on native, unlike on web.
 - A new screen with an id in its path also needs a rewrite in `vercel.json`.
 - Work happens on the branch `dev`. The developer makes every commit, with a message in English.

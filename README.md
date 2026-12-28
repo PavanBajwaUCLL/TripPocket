@@ -58,7 +58,8 @@ The app currently has:
 * **Hotels** of a trip, with the check-in and check-out, a booking confirmation, and buttons to call or to get the route.
 * **Transport and tickets** of a trip, with one or more files for each ticket, such as a QR code or barcode.
 * **Checklist** of a trip, to tick off what is packed or arranged.
-* **Offline**: trips, flights, hotels, tickets and their files, and checklists are saved on the device, so you can view them without internet. In a browser this does not include the files.
+* **Notes** of a trip.
+* **Offline**: trips, flights, hotels, tickets and their files, checklists and notes are saved on the device, so you can view them without internet. In a browser this does not include the files.
 * **Profile screen**, with your name, email and sign out.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -108,6 +109,7 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 | `tickets` | Transport, museums, events and other reservations of a trip |
 | `ticket_files` | Files of a ticket, such as a QR code or barcode for each traveler |
 | `checklist_items` | Items on the checklist of a trip, and which ones are done |
+| `notes` | Notes of a trip |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -145,7 +147,7 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 
 ### Tests
 
-* Unit tests of the functions for dates, trips, flights, hotels, tickets, checklists and passwords
+* Unit tests of the functions for dates, trips, flights, hotels, tickets, checklists, notes and passwords
   ```sh
   npm test
   ```
