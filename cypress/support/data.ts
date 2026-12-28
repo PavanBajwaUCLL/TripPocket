@@ -117,6 +117,17 @@ export function createChecklistItem(name: string, position: number, isDone = fal
   };
 }
 
+/** A note of the trip to Japan. */
+export function createNote(title: string, position: number, content = '') {
+  return {
+    id: `note-${position}`,
+    trip_id: 'trip-japan',
+    title,
+    content,
+    created_at: `2026-01-01T00:00:0${position}`,
+  };
+}
+
 export const PDF = {
   contents: Cypress.Buffer.from('%PDF-1.4 test'),
   fileName: 'boarding-pass.pdf',

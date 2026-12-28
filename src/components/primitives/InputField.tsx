@@ -12,6 +12,7 @@ interface InputFieldProps
     | 'autoComplete'
     | 'blurOnSubmit'
     | 'keyboardType'
+    | 'multiline'
     | 'onSubmitEditing'
     | 'returnKeyType'
   > {
@@ -35,6 +36,7 @@ export function InputField({
   error,
   testID,
   autoCapitalize = 'none',
+  multiline = false,
   ...inputProps
 }: InputFieldProps) {
   const [isFocused, setIsFocused] = useState(false);
@@ -46,6 +48,7 @@ export function InputField({
       isLabelHidden={isLabelHidden}
       error={error}
       isFocused={isFocused}
+      isTall={multiline}
     >
       <TextInput
         {...inputProps}
@@ -58,8 +61,10 @@ export function InputField({
         placeholderTextColor={colors.muted}
         secureTextEntry={secureTextEntry && !isRevealed}
         autoCapitalize={autoCapitalize}
-        autoCorrect={false}
-        style={styles.input}
+        // Useful in a text, but not in names and codes.
+        autoCorrect={multiline}
+        multiline={multiline}
+        style={[styles.input, multiline && styles.multiline]}
         testID={testID}
       />
       {secureTextEntry && (
@@ -91,6 +96,7 @@ const styles = StyleSheet.create({
     minWidth: 0,
     paddingHorizontal: 14.5,
   },
+  multiline: { paddingVertical: 14, textAlignVertical: 'top' },
   toggle: {
     alignItems: 'center',
     height: '100%',

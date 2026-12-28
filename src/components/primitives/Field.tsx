@@ -9,6 +9,8 @@ interface FieldProps {
   children: React.ReactNode;
   error?: string;
   isFocused?: boolean;
+  /** Box with room for several lines. */
+  isTall?: boolean;
 }
 
 /** Label, box and error message shared by every form field. */
@@ -18,6 +20,7 @@ export function Field({
   children,
   error,
   isFocused = false,
+  isTall = false,
 }: FieldProps) {
   return (
     <View style={styles.container}>
@@ -29,6 +32,7 @@ export function Field({
       <View
         style={[
           styles.box,
+          isTall && styles.boxTall,
           isFocused && styles.boxFocused,
           error !== undefined && styles.boxError,
         ]}
@@ -55,6 +59,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     height: 50,
   },
+  boxTall: { alignItems: 'flex-start', height: 200 },
   boxFocused: { borderColor: colors.primary },
   boxError: { borderColor: colors.danger },
 });

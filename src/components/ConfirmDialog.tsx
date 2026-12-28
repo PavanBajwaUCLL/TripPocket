@@ -8,8 +8,11 @@ interface ConfirmDialogProps {
   title: string;
   description: string;
   confirmLabel: string;
+  cancelLabel?: string;
   onConfirm: () => void;
   onCancel: () => void;
+  /** iOS only, see useAfterDismiss. */
+  onDismiss?: () => void;
 }
 
 /** Asks for confirmation before something is deleted. */
@@ -18,12 +21,15 @@ export function ConfirmDialog({
   title,
   description,
   confirmLabel,
+  cancelLabel = 'Cancel',
   onConfirm,
   onCancel,
+  onDismiss,
 }: ConfirmDialogProps) {
   return (
     <Modal
       animationType="fade"
+      onDismiss={onDismiss}
       onRequestClose={onCancel}
       statusBarTranslucent
       transparent
@@ -54,7 +60,7 @@ export function ConfirmDialog({
               testID="confirm-button"
             />
             <StyledButton
-              label="Cancel"
+              label={cancelLabel}
               variant="secondary"
               onPress={onCancel}
               testID="cancel-button"

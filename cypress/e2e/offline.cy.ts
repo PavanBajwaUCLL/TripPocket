@@ -1,6 +1,7 @@
 import {
   createChecklistItem,
   createHotel,
+  createNote,
   createTicket,
   createTrip,
   createTripWithFlight,
@@ -143,6 +144,39 @@ describe('Offline', () => {
       expect(db.checklist_items).to.have.length(1);
       expect(db.checklist_items[0].is_done).to.equal(false);
     });
+  });
+
+  it('shows notes that you never opened before', () => {
+    const db = startFakeSupabase({
+      trips: [createTrip('Japan', 5, 19)],
+      notes: [createNote('Door code', 1, '4821')],
+    });
+    cy.login();
+    cy.see('Japan');
+    cy.window().should((window) => {
+      const saved = Object.entries(window.localStorage).some(
+        ([key, value]) => key.endsWith('.notes') && value.includes('4821'),
+      );
+      expect(saved).to.equal(true);
+    });
+
+    cy.then(() => {
+      db.isOffline = true;
+    });
+    cy.visit('/home', {
+      onBeforeLoad: (window) => {
+        Object.defineProperty(window.navigator, 'onLine', { get: () => false });
+      },
+    });
+    cy.byTestId('trip-card').click();
+    cy.byTestId('section-notes').click();
+    cy.byTestId('note-card').should('contain', '4821');
+    cy.byTestId('edit-note-button').click();
+    cy.fill('content-input', '1234');
+    cy.byTestId('save-button').click();
+    cy.see('No connection. Check your internet and try again.');
+    cy.byTestId('content-input').should('have.value', '1234');
+    cy.then(() => expect(db.notes[0].content).to.equal('4821'));
   });
 
   it('removes the saved data after signing out', () => {

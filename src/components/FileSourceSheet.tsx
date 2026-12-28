@@ -1,7 +1,7 @@
-import { useRef } from 'react';
-import { Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, Text } from './primitives';
+import { useAfterDismiss } from '../hooks/useAfterDismiss';
 import { colors, spacing } from '../theme';
 import type { PickedFile } from '../types';
 import { pickDocument, pickPhoto, takePicture } from '../utils/pickFile';
@@ -25,25 +25,17 @@ export function FileSourceSheet({
   remove,
 }: FileSourceSheetProps) {
   const insets = useSafeAreaInsets();
-  const nextStep = useRef<() => void>();
-
-  const runNextStep = () => {
-    const step = nextStep.current;
-    nextStep.current = undefined;
-    step?.();
-  };
+  const { runAfterDismiss, onDismiss } = useAfterDismiss();
 
   const closeAndThen = (step: () => void) => {
-    nextStep.current = step;
     onClose();
-    // iOS cannot open the photos or camera until this sheet is gone. See onDismiss.
-    if (Platform.OS !== 'ios') runNextStep();
+    runAfterDismiss(step);
   };
 
   return (
     <Modal
       animationType="slide"
-      onDismiss={Platform.OS === 'ios' ? runNextStep : undefined}
+      onDismiss={onDismiss}
       onRequestClose={onClose}
       statusBarTranslucent
       transparent

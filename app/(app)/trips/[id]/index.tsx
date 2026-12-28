@@ -127,6 +127,7 @@ export default function TripScreen() {
               icon="document-text-outline"
               title="Notes"
               subtitle={describe('note', 'note')}
+              onPress={() => router.push(`/trips/${id}/notes`)}
             />
           </View>
           <TripSectionCard

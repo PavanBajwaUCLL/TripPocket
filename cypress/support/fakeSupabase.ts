@@ -11,7 +11,8 @@ type TableName =
   | 'hotels'
   | 'tickets'
   | 'ticket_files'
-  | 'checklist_items';
+  | 'checklist_items'
+  | 'notes';
 
 export interface FakeSupabase extends Record<TableName, Row[]> {
   users: Row[];
@@ -42,6 +43,7 @@ const CHILDREN: Partial<Record<TableName, [TableName, string][]>> = {
     ['hotels', 'trip_id'],
     ['tickets', 'trip_id'],
     ['checklist_items', 'trip_id'],
+    ['notes', 'trip_id'],
   ],
   flights: [
     ['flight_stops', 'flight_id'],
@@ -101,6 +103,7 @@ export function startFakeSupabase(data: Partial<FakeSupabase> = {}): FakeSupabas
     tickets: [],
     ticket_files: [],
     checklist_items: [],
+    notes: [],
     files: [],
     failing: [],
     isOffline: false,
