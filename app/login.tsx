@@ -18,7 +18,7 @@ export default function LoginScreen() {
   const { error, run } = useAuthAction();
 
   const emailError = getEmailError(email);
-  const passwordError = password === '' ? 'Enter your password.' : undefined;
+  const passwordError = password === '' ? 'Fill in your password.' : undefined;
 
   const handleLogin = () => {
     setIsSubmitted(true);

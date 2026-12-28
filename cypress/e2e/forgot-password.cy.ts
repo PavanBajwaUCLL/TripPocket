@@ -14,7 +14,7 @@ describe('Forgot password', () => {
   it('refuses a wrong code', () => {
     cy.byTestId('code-input').type('000000');
     cy.byTestId('verify-button').click();
-    cy.see('This code is incorrect or has expired.');
+    cy.see('This code is wrong or has expired.');
   });
 
   it('sets a new password with the code', () => {
@@ -25,7 +25,7 @@ describe('Forgot password', () => {
     cy.fill('password-input', 'NewPassword1');
     cy.fill('password-confirm-input', 'Different1');
     cy.byTestId('save-password-button').click();
-    cy.see('The passwords do not match.');
+    cy.see('These passwords aren’t the same.');
 
     cy.fill('password-confirm-input', 'NewPassword1');
     cy.byTestId('save-password-button').click();

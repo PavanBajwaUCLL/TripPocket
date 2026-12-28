@@ -47,7 +47,7 @@ export function FlightLegFields({
           value={values.date}
           onChange={setValue('date')}
           initialValue={initialDate}
-          error={getRequiredError(values.date, 'Choose a date.')}
+          error={getRequiredError(values.date, 'Pick a date.')}
           testID={`${testIDPrefix}date-input`}
         />
         <DateField
@@ -56,7 +56,7 @@ export function FlightLegFields({
           value={values.departure}
           onChange={setValue('departure')}
           initialValue="12:00"
-          error={getRequiredError(values.departure, 'Choose a time.')}
+          error={getRequiredError(values.departure, 'Pick a time.')}
           testID={`${testIDPrefix}departure-input`}
         />
       </FormRow>

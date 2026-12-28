@@ -19,15 +19,15 @@ describe('Login screen', () => {
 
   it('explains what is missing', () => {
     cy.byTestId('login-button').click();
-    cy.see('Enter a valid email address.');
-    cy.see('Enter your password.');
+    cy.see('Check your email address.');
+    cy.see('Fill in your password.');
   });
 
   it('refuses a wrong password', () => {
     cy.fill('email-input', TEST_USER.email);
     cy.fill('password-input', 'Wrong1234');
     cy.byTestId('login-button').click();
-    cy.see('Incorrect email or password.');
+    cy.see('That email and password don’t match.');
     cy.url().should('include', '/login');
   });
 

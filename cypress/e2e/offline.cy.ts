@@ -41,7 +41,7 @@ describe('Offline', () => {
     cy.byTestId('edit-button').click();
     cy.fill('departure-input', '09:05');
     cy.byTestId('save-button').click();
-    cy.see('No connection. Check your internet and try again.');
+    cy.see('You’re offline. Connect to the internet and try again.');
     cy.then(() => expect(db.flights[0].departs_at).to.contain('11:00'));
   });
 
@@ -74,7 +74,7 @@ describe('Offline', () => {
     cy.byTestId('edit-button').click();
     cy.fill('check-out-date-input', inDays(12));
     cy.byTestId('save-button').click();
-    cy.see('No connection. Check your internet and try again.');
+    cy.see('You’re offline. Connect to the internet and try again.');
     cy.then(() => expect(db.hotels[0].check_out_date).to.equal(inDays(10)));
   });
 
@@ -108,7 +108,7 @@ describe('Offline', () => {
     cy.byTestId('edit-details-button').click();
     cy.fill('name-input', 'Other name');
     cy.byTestId('save-button').click();
-    cy.see('No connection. Check your internet and try again.');
+    cy.see('You’re offline. Connect to the internet and try again.');
     cy.then(() => expect(db.tickets[0].name).to.equal('Art museum'));
   });
 
@@ -137,7 +137,7 @@ describe('Offline', () => {
     cy.byTestId('trip-card').click();
     cy.byTestId('section-checklist').click();
     cy.byTestId('checklist-item').should('contain', 'Passport').click();
-    cy.see('No connection. Check your internet and try again.');
+    cy.see('You’re offline. Connect to the internet and try again.');
     cy.see('0 of 1 done');
     cy.fill('item-input', 'Phone');
     cy.byTestId('add-item-button').click();
@@ -176,7 +176,7 @@ describe('Offline', () => {
     cy.byTestId('edit-note-button').click();
     cy.fill('content-input', '1234');
     cy.byTestId('save-button').click();
-    cy.see('No connection. Check your internet and try again.');
+    cy.see('You’re offline. Connect to the internet and try again.');
     cy.byTestId('content-input').should('have.value', '1234');
     cy.then(() => expect(db.notes[0].content).to.equal('4821'));
   });
@@ -211,7 +211,7 @@ describe('Offline', () => {
     cy.byTestId('edit-document-button').click();
     cy.fill('name-input', 'Other name');
     cy.byTestId('save-button').click();
-    cy.see('No connection. Check your internet and try again.');
+    cy.see('You’re offline. Connect to the internet and try again.');
     cy.then(() => expect(db.documents[0].name).to.equal('Visa'));
   });
 
@@ -244,7 +244,7 @@ describe('Offline', () => {
     cy.byTestId('timeline-plan').should('contain', 'Dinner').click();
     cy.fill('title-input', 'Lunch');
     cy.byTestId('save-button').click();
-    cy.see('No connection. Check your internet and try again.');
+    cy.see('You’re offline. Connect to the internet and try again.');
     cy.then(() => expect(db.plans[0].title).to.equal('Dinner'));
   });
 

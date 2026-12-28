@@ -15,8 +15,8 @@ describe('Flights', () => {
     cy.byTestId('add-button').click();
 
     cy.byTestId('save-button').click();
-    cy.see('Enter a city.');
-    cy.see('Choose a time.');
+    cy.see('Where do you fly from?');
+    cy.see('Pick a time.');
 
     cy.fill('from-input', 'Brussels');
     cy.fill('to-input', 'Tokyo');
@@ -51,7 +51,7 @@ describe('Flights', () => {
     cy.see('Flight 1: Brussels → Helsinki');
     cy.see('Flight 2: Helsinki → Tokyo');
     cy.byTestId('save-button').click();
-    cy.see('Choose a date.');
+    cy.see('Pick a date.');
     cy.fill('stop-1-date-input', inDays(5));
     cy.fill('stop-1-departure-input', '17:30');
     cy.byTestId('save-button').click();
@@ -75,7 +75,7 @@ describe('Flights', () => {
     cy.fill('date-input', inDays(5));
     cy.fill('departure-input', '10:40');
     cy.byTestId('save-button').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.then(() => expect(db.flights).to.have.length(0));
   });
 

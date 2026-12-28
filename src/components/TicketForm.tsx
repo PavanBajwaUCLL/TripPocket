@@ -121,7 +121,7 @@ export function TicketForm({
           onChangeText={(name) => change({ name })}
           placeholder={EXAMPLES[type]}
           autoCapitalize="words"
-          error={isSubmitted && values.name.trim() === '' ? 'Enter a name.' : undefined}
+          error={isSubmitted && values.name.trim() === '' ? 'Give your ticket a name.' : undefined}
           testID="name-input"
         />
         {hasRoute && (
@@ -155,7 +155,7 @@ export function TicketForm({
             maximumDate={trip.endDate}
             error={
               dateError ??
-              (isSubmitted && date === undefined ? 'Choose a date.' : undefined)
+              (isSubmitted && date === undefined ? 'Pick a date.' : undefined)
             }
             testID="date-input"
           />
@@ -173,7 +173,6 @@ export function TicketForm({
           value={values.reservationNumber}
           onChangeText={(reservationNumber) => change({ reservationNumber })}
           placeholder="Optional"
-          autoCapitalize="characters"
           testID="reservation-input"
         />
         {children}

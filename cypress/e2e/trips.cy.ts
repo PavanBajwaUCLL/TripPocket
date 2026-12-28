@@ -9,13 +9,13 @@ describe('Trips', () => {
     cy.byTestId('first-trip-button').click();
 
     cy.byTestId('save-trip-button').click();
-    cy.see('Enter a destination.');
-    cy.see('Choose a date.');
+    cy.see('Where are you going?');
+    cy.see('Pick a date.');
 
     cy.fill('destination-input', 'Japan');
     cy.fill('start-date', inDays(5));
     cy.fill('end-date', inDays(2));
-    cy.see('Ends before it starts.');
+    cy.see('Pick a date after the start.');
     cy.fill('end-date', inDays(12));
     cy.byTestId('save-trip-button').click();
 
@@ -74,7 +74,7 @@ describe('Trips', () => {
       failing: ['trips'],
     });
     cy.login();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.then(() => {
       db.failing = [];
     });
@@ -86,6 +86,6 @@ describe('Trips', () => {
     startFakeSupabase();
     cy.login();
     cy.visit('/trips/unknown');
-    cy.see('Trip not found');
+    cy.see('This trip is gone');
   });
 });

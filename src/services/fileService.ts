@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 import { supabase } from '../../lib/supabase';
 import type { PickedFile } from '../types/PickedFile';
+import { FileError } from './fileError';
 import {
   copyToLocal,
   downloadToLocal,
@@ -21,18 +22,15 @@ const EXTENSIONS: Record<string, string> = {
   'image/heic': 'heic',
 };
 
-/** An error with a message that can be shown to the user. */
-export class FileError extends Error {}
-
 /** Uploads to the user's own folder and returns the path of the file. */
 export async function uploadFile(file: PickedFile): Promise<string> {
   const extension = EXTENSIONS[file.mimeType];
   if (extension === undefined) {
-    throw new FileError('Choose a PDF or an image (JPG, PNG, WebP or HEIC).');
+    throw new FileError('This type of file doesn’t work here. Choose a PDF or a photo.');
   }
   const content = await (await fetch(file.uri)).arrayBuffer();
   if (content.byteLength > MAX_BYTES) {
-    throw new FileError('This file is too big. The maximum is 10 MB.');
+    throw new FileError('This file is bigger than 10 MB. Choose a smaller one.');
   }
 
   const { data: auth } = await supabase.auth.getSession();

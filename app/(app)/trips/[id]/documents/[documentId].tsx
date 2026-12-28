@@ -33,7 +33,7 @@ export default function EditDocumentScreen() {
         <DeleteButton
           label="Delete document"
           confirmTitle="Delete this document?"
-          confirmDescription={`${document.name} will be removed from your trip. You cannot undo this.`}
+          confirmDescription={`${document.name} will be removed from your trip. You can’t undo this.`}
           onDelete={async () => {
             isDeleted.current = true;
             await deleteDocument(id, document);

@@ -15,7 +15,7 @@ describe('getEmailError', () => {
   it.each(['', 'name', 'name@', '@mail.com', 'name@mail', 'a b@mail.com'])(
     'refuses "%s"',
     (email) => {
-      expect(getEmailError(email)).toBe('Enter a valid email address.');
+      expect(getEmailError(email)).toBe('Check your email address. It looks like name@example.com.');
     },
   );
 });

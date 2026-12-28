@@ -55,5 +55,5 @@ export function getRouteErrors(from: string, to: string): { from?: string; to?: 
   if (isFromEmpty === isToEmpty) return {};
   return isFromEmpty
     ? { from: 'Where do you leave from?' }
-    : { to: 'Where do you go to?' };
+    : { to: 'Where are you going?' };
 }

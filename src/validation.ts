@@ -16,7 +16,7 @@ export function normalizeEmail(email: string): string {
 export function getEmailError(email: string): string | undefined {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizeEmail(email))
     ? undefined
-    : 'Enter a valid email address.';
+    : 'Check your email address. It looks like name@example.com.';
 }
 
 /** Names only the rules the password does not meet yet. */

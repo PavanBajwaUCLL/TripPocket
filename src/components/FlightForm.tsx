@@ -171,7 +171,7 @@ export function FlightForm({
             onChangeText={(from) => change({ from })}
             placeholder="Brussels"
             autoCapitalize="words"
-            error={getRequiredError(values.from, 'Enter a city.')}
+            error={getRequiredError(values.from, 'Where do you fly from?')}
             testID="from-input"
           />
           <InputField
@@ -180,7 +180,7 @@ export function FlightForm({
             onChangeText={(to) => change({ to })}
             placeholder="Tokyo"
             autoCapitalize="words"
-            error={getRequiredError(values.to, 'Enter a city.')}
+            error={getRequiredError(values.to, 'Where do you fly to?')}
             testID="to-input"
           />
         </FormRow>

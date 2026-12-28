@@ -35,7 +35,7 @@ export default function EditFlightScreen() {
         <DeleteButton
           label="Delete flight"
           confirmTitle="Delete this flight?"
-          confirmDescription={`${getFlightTitle(flight)} will be removed from your trip. You cannot undo this.`}
+          confirmDescription={`${getFlightTitle(flight)} will be removed from your trip. You can’t undo this.`}
           onDelete={async () => {
             isDeleted.current = true;
             await deleteFlight(id, flightId);

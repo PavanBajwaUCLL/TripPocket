@@ -64,7 +64,7 @@ export default function EditTripScreen() {
       <ConfirmDialog
         visible={isConfirming}
         title={`Delete ${trip.name}?`}
-        description="All flights, hotels, tickets, documents and notes of this trip will be deleted too. You cannot undo this."
+        description="All flights, hotels, tickets, documents and notes of this trip will be deleted too. You can’t undo this."
         confirmLabel="Delete trip"
         onConfirm={handleDelete}
         onCancel={() => setIsConfirming(false)}

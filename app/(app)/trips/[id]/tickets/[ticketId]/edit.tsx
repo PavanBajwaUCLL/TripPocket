@@ -37,7 +37,7 @@ export default function EditTicketScreen() {
         <DeleteButton
           label="Delete ticket"
           confirmTitle="Delete this ticket?"
-          confirmDescription={`${ticket.name} and its files will be removed from your trip. You cannot undo this.`}
+          confirmDescription={`${ticket.name} and its files will be removed from your trip. You can’t undo this.`}
           onDelete={async () => {
             isDeleted.current = true;
             await deleteTicket(id, ticketId);

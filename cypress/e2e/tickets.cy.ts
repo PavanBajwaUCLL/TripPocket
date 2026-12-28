@@ -37,11 +37,11 @@ describe('Story_001: add a ticket and see it in the list', () => {
     cy.see('No tickets yet');
     cy.byTestId('add-button').click();
     cy.byTestId('save-button').click();
-    cy.see('Enter a name.');
-    cy.see('Choose a date.');
+    cy.see('Give your ticket a name.');
+    cy.see('Pick a date.');
     cy.fill('name-input', 'Shinkansen');
     cy.fill('date-input', inDays(20));
-    cy.see('Your trip is');
+    cy.see('Pick a date in your trip');
     cy.byTestId('save-button').click();
     cy.then(() => expect(db.tickets).to.have.length(0));
   });
@@ -55,7 +55,7 @@ describe('Story_001: add a ticket and see it in the list', () => {
     cy.fill('time-input', '09:12');
     cy.fill('from-input', 'Tokyo');
     cy.byTestId('save-button').click();
-    cy.see('Where do you go to?');
+    cy.see('Where are you going?');
     cy.then(() => expect(db.tickets).to.have.length(0));
 
     cy.fill('to-input', 'Kyoto');
@@ -108,7 +108,7 @@ describe('Story_001: add a ticket and see it in the list', () => {
       db.failing = ['ticket_files'];
     });
     cy.byTestId('save-button').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.byTestId('name-input').should('have.value', 'Art museum');
     // Nothing is saved halfway, so trying again does not make a second ticket.
     cy.wrap(db).should(() => {
@@ -159,12 +159,12 @@ describe('Story_002: show a ticket with its file', () => {
     cy.byTestId('change-file-button').should('contain', 'Upload ticket file').click();
     cy.get('[data-testid="source-remove"]').should('not.exist');
     cy.chooseFile('source-file', { ...PDF, fileName: 'a.txt', mimeType: 'text/plain' });
-    cy.see('Choose a PDF or an image');
+    cy.see('Choose a PDF or a photo');
     chooseFile('change-file-button', {
       ...PDF,
       contents: Cypress.Buffer.alloc(10 * 1024 * 1024 + 1),
     });
-    cy.see('This file is too big. The maximum is 10 MB.');
+    cy.see('This file is bigger than 10 MB.');
     cy.then(() => expect(db.files).to.have.length(0));
 
     chooseFile('change-file-button');
@@ -181,7 +181,7 @@ describe('Story_003: change or remove a file', () => {
     cy.byTestId('ticket-row').click();
     cy.byTestId('change-file-button').click();
     cy.see('Upload from photos');
-    cy.see('Scan with camera');
+    cy.see('Take a photo');
     cy.see('Remove current file');
     cy.byTestId('sheet-backdrop').click({ force: true });
     cy.get('[data-testid="source-file"]').should('not.exist');
@@ -204,7 +204,7 @@ describe('Story_003: change or remove a file', () => {
       db.failing = ['ticket_files'];
     });
     chooseFile('change-file-button');
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.byTestId('file-preview').should('contain', 'Show this at the entrance');
     cy.wrap(db).should(() => expect(db.files).to.deep.equal(['user-1/file-1.png']));
   });
@@ -277,7 +277,7 @@ describe('Story_004: edit and delete a ticket', () => {
 
     cy.byTestId('delete-button').click();
     cy.byTestId('confirm-button').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.then(() => {
       expect(db.tickets).to.have.length(1);
       db.failing = [];
@@ -311,7 +311,7 @@ describe('Story_005: keep several files with one ticket', () => {
     cy.byTestId('file-tab').should('contain', 'Ticket 1');
     cy.byTestId('add-file-button').click();
     cy.byTestId('save-button').click();
-    cy.see('Add a file.');
+    cy.see('Add a file first.');
     chooseFile('file');
     cy.see(PDF.fileName);
     cy.byTestId('save-button').click();
@@ -324,6 +324,15 @@ describe('Story_005: keep several files with one ticket', () => {
     cy.byTestId('save-button').click();
     cy.byTestId('file-tab').should('contain', 'Mila');
     cy.get('[data-testid="file-tab"]:visible').should('have.length', 2);
+
+    // Two files with the same name look the same in the row.
+    cy.byTestId('add-file-button').click();
+    cy.fill('name-input', 'mila');
+    chooseFile('file');
+    cy.see(PDF.fileName);
+    cy.byTestId('save-button').click();
+    cy.see('is already here. Add a last name.');
+    cy.goBack();
     cy.then(() => {
       expect(db.ticket_files[1].name).to.equal('Mila');
       expect(db.files).to.have.length(2);

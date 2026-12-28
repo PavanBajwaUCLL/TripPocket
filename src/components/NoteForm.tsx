@@ -81,7 +81,7 @@ export function NoteForm({
             <DeleteButton
               label="Delete note"
               confirmTitle="Delete this note?"
-              confirmDescription={`${initialNote.title} will be removed from your trip. You cannot undo this.`}
+              confirmDescription={`${initialNote.title} will be removed from your trip. You can’t undo this.`}
               onDelete={() => finish(onDelete)}
             />
           )}
@@ -96,7 +96,7 @@ export function NoteForm({
           placeholder="Places to eat"
           autoCapitalize="sentences"
           error={
-            isSubmitted && values.title.trim() === '' ? 'Enter a title.' : undefined
+            isSubmitted && values.title.trim() === '' ? 'Give your note a title.' : undefined
           }
           testID="title-input"
         />

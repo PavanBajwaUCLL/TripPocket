@@ -57,7 +57,7 @@ export function TripForm({
   };
 
   const getDateError = (date?: string) =>
-    isSubmitted && date === undefined ? 'Choose a date.' : undefined;
+    isSubmitted && date === undefined ? 'Pick a date.' : undefined;
 
   return (
     <DetailScreen
@@ -86,7 +86,7 @@ export function TripForm({
         autoCapitalize="words"
         error={
           isSubmitted && destination.trim() === ''
-            ? 'Enter a destination.'
+            ? 'Where are you going?'
             : undefined
         }
         testID="destination-input"
@@ -108,7 +108,7 @@ export function TripForm({
             onChange={setEndDate}
             minimumDate={startDate}
             error={
-              isEndBeforeStart ? 'Ends before it starts.' : getDateError(endDate)
+              isEndBeforeStart ? 'Pick a date after the start.' : getDateError(endDate)
             }
             testID="end-date"
           />

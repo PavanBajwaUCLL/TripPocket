@@ -60,7 +60,7 @@ export default function TravelerScreen() {
           <DeleteButton
             label="Remove traveler"
             confirmTitle={`Remove ${name}?`}
-            confirmDescription="The seat and boarding pass on this flight will be deleted. You cannot undo this."
+            confirmDescription="The seat and boarding pass on this flight will be deleted. You can’t undo this."
             onDelete={async () => {
               isLeaving.current = true;
               await deleteTraveler(id, flightId, name);

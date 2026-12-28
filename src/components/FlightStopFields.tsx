@@ -58,7 +58,7 @@ export function FlightStopFields({
         onChangeText={(city) => onChange({ city })}
         placeholder="Doha"
         autoCapitalize="words"
-        error={getRequiredError(values.city, 'Enter a city.')}
+        error={getRequiredError(values.city, 'Which city is it?')}
         testID={`${testID}-city-input`}
       />
       <Text size="label" weight="extrabold" color={colors.primary}>

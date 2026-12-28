@@ -66,7 +66,7 @@ export function DocumentForm({
         onChangeText={setName}
         placeholder="Travel insurance"
         autoCapitalize="sentences"
-        error={isSubmitted && name.trim() === '' ? 'Enter a name.' : undefined}
+        error={isSubmitted && name.trim() === '' ? 'Give your document a name.' : undefined}
         testID="name-input"
       />
       <FileField
@@ -79,7 +79,7 @@ export function DocumentForm({
         testID="file"
       />
       <FormError
-        message={error ?? (isSubmitted && file === null ? 'Add a file.' : undefined)}
+        message={error ?? (isSubmitted && file === null ? 'Add a file first.' : undefined)}
       />
     </DetailScreen>
   );

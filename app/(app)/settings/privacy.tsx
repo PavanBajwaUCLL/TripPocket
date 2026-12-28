@@ -23,7 +23,7 @@ export default function PrivacyScreen() {
           <DeleteButton
             label="Delete account"
             confirmTitle="Delete your account?"
-            confirmDescription="Your account, all your trips and all your files will be deleted. You cannot undo this."
+            confirmDescription="Your account, all your trips and all your files will be deleted. You can’t undo this."
             // The app opens the sign in screen when the account is gone.
             onDelete={deleteAccount}
           />

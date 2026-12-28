@@ -122,7 +122,7 @@ describe('Story_001: see all files of a trip in one place', () => {
       db.failing = ['hotels'];
     });
     cy.byTestId('section-documents').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
   });
 });
 
@@ -132,8 +132,8 @@ describe('Story_002: add other documents', () => {
     openDocuments();
     cy.byTestId('add-button').click();
     cy.byTestId('save-button').click();
-    cy.see('Enter a name.');
-    cy.see('Add a file.');
+    cy.see('Give your document a name.');
+    cy.see('Add a file first.');
     cy.then(() => expect(db.documents).to.have.length(0));
 
     cy.fill('name-input', 'Travel insurance');
@@ -163,7 +163,7 @@ describe('Story_002: add other documents', () => {
     cy.chooseFile('source-file', { ...PDF, fileName: 'a.txt', mimeType: 'text/plain' });
     cy.see('a.txt');
     cy.byTestId('save-button').click();
-    cy.see('Choose a PDF or an image');
+    cy.see('Choose a PDF or a photo');
 
     cy.byTestId('file').click();
     cy.chooseFile('source-file', PDF);
@@ -172,7 +172,7 @@ describe('Story_002: add other documents', () => {
       db.failing = ['documents'];
     });
     cy.byTestId('save-button').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.byTestId('name-input').should('have.value', 'Visa');
     cy.wrap(db).should(() => expect(db.files).to.have.length(0));
   });

@@ -34,7 +34,7 @@ export default function ResetPasswordScreen() {
 
   const passwordError = getPasswordError(password);
   const confirmationError =
-    confirmation === password ? undefined : 'The passwords do not match.';
+    confirmation === password ? undefined : 'These passwords aren’t the same.';
 
   const handleSave = () => {
     setIsSubmitted(true);

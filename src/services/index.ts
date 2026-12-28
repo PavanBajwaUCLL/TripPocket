@@ -2,6 +2,8 @@ export * from './accountService';
 export * from './authService';
 export * from './checklistService';
 export * from './documentService';
+export * from './errorMessages';
+export * from './fileError';
 export * from './fileService';
 export * from './flightService';
 export * from './hotelService';

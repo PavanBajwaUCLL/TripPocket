@@ -56,7 +56,7 @@ export default function AccountScreen() {
           autoCapitalize="words"
           autoComplete="name"
           onSubmitEditing={handleSave}
-          error={isSubmitted && name.trim() === '' ? 'Enter your name.' : undefined}
+          error={isSubmitted && name.trim() === '' ? 'What’s your name?' : undefined}
           testID="name-input"
         />
         <Detail label="Email" value={user?.email ?? ''} />

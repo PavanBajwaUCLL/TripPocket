@@ -8,8 +8,8 @@ describe('Sign up', () => {
 
   it('checks the fields and the password rules', () => {
     cy.byTestId('sign-up-button').click();
-    cy.see('Enter your name.');
-    cy.see('Enter a valid email address.');
+    cy.see('What’s your name?');
+    cy.see('Check your email address.');
 
     cy.fill('password-input', 'short');
     cy.see('Password needs at least 8 characters, an uppercase letter and a number.');
@@ -29,6 +29,6 @@ describe('Sign up', () => {
     cy.fill('email-input', TEST_USER.email);
     cy.fill('password-input', 'Password123');
     cy.byTestId('sign-up-button').click();
-    cy.see('An account with this email already exists.');
+    cy.see('You already have an account with this email.');
   });
 });

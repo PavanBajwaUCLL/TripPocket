@@ -22,7 +22,7 @@ export default function SignUpScreen() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const { isLoading, error, run } = useAuthAction();
 
-  const nameError = name.trim() === '' ? 'Enter your name.' : undefined;
+  const nameError = name.trim() === '' ? 'What’s your name?' : undefined;
   const emailError = getEmailError(email);
   const passwordError = getPasswordError(password);
   const isValid = !nameError && !emailError && !passwordError;

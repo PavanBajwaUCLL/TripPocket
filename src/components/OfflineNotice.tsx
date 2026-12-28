@@ -17,7 +17,7 @@ export function OfflineNotice() {
       <Icon name="cloud-offline-outline" size={20} color={colors.muted} />
       <View style={styles.text}>
         <Text size="bodyTight" color={colors.muted}>
-          You are offline. You can view your trips, but not change them.
+          You’re offline. You can look at everything, but not change it.
         </Text>
       </View>
     </View>

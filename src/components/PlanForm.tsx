@@ -90,7 +90,7 @@ export function PlanForm({
           placeholder="Dinner with friends"
           autoCapitalize="sentences"
           error={
-            isSubmitted && values.title.trim() === '' ? 'Enter a title.' : undefined
+            isSubmitted && values.title.trim() === '' ? 'What are you planning?' : undefined
           }
           testID="title-input"
         />
@@ -103,7 +103,7 @@ export function PlanForm({
             maximumDate={trip.endDate}
             error={
               dateError ??
-              (isSubmitted && date === undefined ? 'Choose a date.' : undefined)
+              (isSubmitted && date === undefined ? 'Pick a date.' : undefined)
             }
             testID="date-input"
           />

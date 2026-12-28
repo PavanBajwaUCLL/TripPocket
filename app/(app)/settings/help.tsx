@@ -46,7 +46,7 @@ export default function HelpScreen() {
       await Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=TripPocket`);
     } catch {
       // For example in the iOS simulator, which has no mail app.
-      setError(`No mail app found. You can reach us at ${SUPPORT_EMAIL}.`);
+      setError(`We couldn’t find a mail app. You can reach us at ${SUPPORT_EMAIL}.`);
     }
   };
 

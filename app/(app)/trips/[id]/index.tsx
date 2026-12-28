@@ -42,8 +42,8 @@ export default function TripScreen() {
     return (
       <DetailScreen
         backLabel="Your trips"
-        title={trips === null ? 'Trip not loaded' : 'Trip not found'}
-        subtitle={trips === null ? error : 'This trip no longer exists.'}
+        title={trips === null ? 'We couldn’t load your trip' : 'This trip is gone'}
+        subtitle={trips === null ? error : 'It may have been deleted on another device.'}
         onBack={goHome}
       >
         {trips === null && (

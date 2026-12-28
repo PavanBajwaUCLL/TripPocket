@@ -45,7 +45,7 @@ export function FileField({
       setError(
         cause instanceof FileError
           ? cause.message
-          : 'This file could not be opened. Please try again.',
+          : 'We couldn’t open this file. Try again or choose another one.',
       );
     }
   };

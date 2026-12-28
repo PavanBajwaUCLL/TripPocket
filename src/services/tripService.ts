@@ -2,7 +2,7 @@ import { supabase } from '../../lib/supabase';
 import type { TicketType } from '../types/Ticket';
 import type { Trip, TripInput } from '../types/Trip';
 import { getDocuments } from './documentService';
-import { FileError, removeFiles } from './fileService';
+import { removeFiles } from './fileService';
 import { getFilePaths, getFlights } from './flightService';
 import { getHotelFilePaths, getHotels } from './hotelService';
 import { requireInternet } from './networkService';
@@ -121,13 +121,4 @@ export async function deleteTrip(id: string): Promise<void> {
     ...tickets.flatMap(getTicketFilePaths),
     ...documents.map((document) => document.file),
   ]);
-}
-
-export function getDataErrorMessage(error: unknown): string {
-  if (error instanceof FileError) return error.message;
-  const message = (error as { message?: unknown } | null)?.message;
-  if (typeof message === 'string' && /fetch|network/i.test(message)) {
-    return 'No connection. Check your internet and try again.';
-  }
-  return 'Something went wrong. Please try again.';
 }

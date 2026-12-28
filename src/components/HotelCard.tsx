@@ -58,7 +58,7 @@ export function HotelCard({ hotel, onEdit }: HotelCardProps) {
             icon: 'call-outline',
             accessibilityLabel: `Call ${hotel.name}`,
             onPress: () =>
-              open(getPhoneUrl(hotel.phone), 'You cannot call from this device.'),
+              open(getPhoneUrl(hotel.phone), 'This device can’t make calls.'),
             testID: 'call-button',
           }}
         />
@@ -72,7 +72,7 @@ export function HotelCard({ hotel, onEdit }: HotelCardProps) {
           icon: 'navigate-outline',
           accessibilityLabel: `Route to ${hotel.name}`,
           onPress: () =>
-            open(getRouteUrl(hotel.address, Platform.OS), 'The map could not be opened.'),
+            open(getRouteUrl(hotel.address, Platform.OS), 'We couldn’t open your maps app.'),
           testID: 'route-button',
         }}
       />

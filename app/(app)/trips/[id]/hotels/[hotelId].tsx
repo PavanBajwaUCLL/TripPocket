@@ -38,7 +38,7 @@ export default function EditHotelScreen() {
         <DeleteButton
           label="Delete hotel"
           confirmTitle="Delete this hotel?"
-          confirmDescription={`${hotel.name} and its confirmation will be removed from your trip. You cannot undo this.`}
+          confirmDescription={`${hotel.name} and its confirmation will be removed from your trip. You can’t undo this.`}
           onDelete={async () => {
             isDeleted.current = true;
             await deleteHotel(id, hotel);

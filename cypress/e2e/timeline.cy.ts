@@ -128,7 +128,7 @@ describe('Story_001: see my trip day by day', () => {
       db.failing = ['plans'];
     });
     cy.byTestId('section-timeline').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
   });
 });
 
@@ -165,11 +165,11 @@ describe('Story_003: add my own plans', () => {
     openTimeline();
     cy.byTestId('add-button').click();
     cy.byTestId('save-button').click();
-    cy.see('Enter a title.');
-    cy.see('Choose a date.');
+    cy.see('What are you planning?');
+    cy.see('Pick a date.');
     cy.fill('title-input', 'Dinner');
     cy.fill('date-input', inDays(10));
-    cy.see('Your trip is');
+    cy.see('Pick a date in your trip');
     cy.byTestId('save-button').click();
     cy.then(() => expect(db.plans).to.have.length(0));
   });
@@ -225,7 +225,7 @@ describe('Story_003: add my own plans', () => {
     });
     cy.byTestId('delete-button').click();
     cy.byTestId('confirm-button').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.then(() => {
       expect(db.plans).to.have.length(1);
       db.failing = [];
@@ -246,7 +246,7 @@ describe('Story_003: add my own plans', () => {
       db.failing = ['plans'];
     });
     cy.byTestId('save-button').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.byTestId('title-input').should('have.value', 'Dinner');
   });
 });

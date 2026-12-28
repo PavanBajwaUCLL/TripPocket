@@ -19,7 +19,7 @@ export function useOpenFile(url: string | undefined, isPdf: boolean) {
       else if (Platform.OS === 'android' && isPdf) await openPdf(url);
       else setIsOpen(true);
     } catch {
-      setOpenError('No app found to open this PDF.');
+      setOpenError('You need a PDF app to open this file.');
     }
   };
 

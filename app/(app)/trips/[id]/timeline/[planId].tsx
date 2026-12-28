@@ -45,7 +45,7 @@ export default function EditPlanScreen() {
         <DeleteButton
           label="Delete from timeline"
           confirmTitle="Delete this plan?"
-          confirmDescription={`${plan.title} will be removed from your timeline. You cannot undo this.`}
+          confirmDescription={`${plan.title} will be removed from your timeline. You can’t undo this.`}
           onDelete={async () => {
             isDeleted.current = true;
             await deletePlan(id, planId);

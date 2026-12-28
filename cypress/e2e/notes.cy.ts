@@ -25,7 +25,7 @@ describe('Story_001: add a note and see it in the list', () => {
     cy.byTestId('add-button').click();
     cy.fill('content-input', 'Some text');
     cy.byTestId('save-button').click();
-    cy.see('Enter a title.');
+    cy.see('Give your note a title.');
     cy.then(() => expect(db.notes).to.have.length(0));
   });
 
@@ -57,7 +57,7 @@ describe('Story_001: add a note and see it in the list', () => {
       db.failing = ['notes'];
     });
     cy.byTestId('save-button').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.byTestId('title-input').should('have.value', 'Door code');
     cy.byTestId('content-input').should('have.value', '4821');
   });
@@ -100,7 +100,7 @@ describe('Story_002: edit and delete a note', () => {
 
     cy.byTestId('delete-button').click();
     cy.byTestId('confirm-button').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.then(() => {
       expect(db.notes).to.have.length(2);
       db.failing = [];

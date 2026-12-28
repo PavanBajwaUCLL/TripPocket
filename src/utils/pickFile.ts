@@ -1,7 +1,7 @@
 import { Alert, Platform } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
-import { FileError } from '../services/fileService';
+import { FileError } from '../services/fileError';
 import type { PickedFile } from '../types/PickedFile';
 
 export async function pickPhoto(): Promise<PickedFile | undefined> {
@@ -28,7 +28,7 @@ export async function takePicture(): Promise<PickedFile | undefined> {
   const { granted } = await ImagePicker.requestCameraPermissionsAsync();
   if (!granted) {
     throw new FileError(
-      'TripPocket cannot use the camera. Allow it in the settings of your phone, or choose a file.',
+      'Allow the camera for TripPocket in the settings of your phone, or choose a file.',
     );
   }
   let result: ImagePicker.ImagePickerResult;
@@ -36,7 +36,7 @@ export async function takePicture(): Promise<PickedFile | undefined> {
     result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.9 });
   } catch {
     // For example in the iOS simulator, which has no camera.
-    throw new FileError('The camera does not work on this device. Choose a file instead.');
+    throw new FileError('We can’t find a camera on this device. Choose a file instead.');
   }
   if (result.canceled) return undefined;
   const { uri, fileName, mimeType } = result.assets[0];
