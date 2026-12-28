@@ -6,7 +6,7 @@ import { Icon, Text } from './primitives';
 import { colors, spacing } from '../theme';
 import type { Trip } from '../types';
 import { formatDateRange } from '../utils/date';
-import { getTripPhase, TRIP_ILLUSTRATIONS } from '../utils/trips';
+import { getIllustration } from '../utils/illustrations';
 
 const TOP_PADDING = 56;
 
@@ -24,7 +24,7 @@ export function TripHeader({ trip, onBack, onEdit }: TripHeaderProps) {
     <View style={[styles.header, { paddingTop }]}>
       <View style={styles.photo}>
         <Image
-          source={TRIP_ILLUSTRATIONS[getTripPhase(trip)]}
+          source={getIllustration(trip.id)}
           resizeMode="cover"
           style={styles.illustration}
         />

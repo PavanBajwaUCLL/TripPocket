@@ -16,12 +16,8 @@ import { useTripStore } from '@/state/useTripStore';
 import { colors } from '@/theme';
 import type { Trip } from '@/types';
 import { formatDateRange } from '@/utils/date';
-import {
-  formatCount,
-  getTripChips,
-  getTripPhase,
-  TRIP_ILLUSTRATIONS,
-} from '@/utils/trips';
+import { getIllustration } from '@/utils/illustrations';
+import { formatCount, getTripChips, getTripPhase } from '@/utils/trips';
 import type { TripPhase } from '@/utils/trips';
 
 const SECTIONS: { phase: TripPhase; title: string; status: string }[] = [
@@ -67,7 +63,7 @@ function TripList({ trips }: { trips: Trip[] }) {
           const card = {
             name: trip.name,
             dates: formatDateRange(trip.startDate, trip.endDate),
-            illustration: TRIP_ILLUSTRATIONS[phase],
+            illustration: getIllustration(trip.id),
             onPress: () => router.push(`/trips/${trip.id}`),
           };
           return phase === 'active' ? (

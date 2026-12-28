@@ -1,4 +1,3 @@
-import type { ImageSourcePropType } from 'react-native';
 import type { Trip, TripItemType } from '../types/Trip';
 import { toDateString } from './date';
 
@@ -10,12 +9,6 @@ export function getTripPhase(trip: Trip, today = toDateString(new Date())): Trip
   if (trip.startDate > today) return 'upcoming';
   return 'active';
 }
-
-export const TRIP_ILLUSTRATIONS: Record<TripPhase, ImageSourcePropType> = {
-  active: require('../../assets/images/trips/japan.png'),
-  past: require('../../assets/images/trips/italy.png'),
-  upcoming: require('../../assets/images/trips/norway.png'),
-};
 
 export function formatCount(count: number, singular: string): string {
   return `${count} ${singular}${count === 1 ? '' : 's'}`;
