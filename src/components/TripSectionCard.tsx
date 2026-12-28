@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { PressableScale } from './PressableScale';
 import { Icon, Text } from './primitives';
 import { colors, spacing } from '../theme';
 
@@ -23,16 +24,12 @@ export function TripSectionCard({
   onPress,
 }: TripSectionCardProps) {
   return (
-    <Pressable
+    <PressableScale
       accessibilityLabel={`${title}, ${subtitle}`}
       accessibilityRole={onPress && 'button'}
       disabled={onPress === undefined}
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.card,
-        styles[variant],
-        pressed && styles.pressed,
-      ]}
+      style={[styles.card, styles[variant]]}
       testID={`section-${title.toLowerCase()}`}
     >
       <View style={styles.iconTile}>
@@ -53,7 +50,7 @@ export function TripSectionCard({
           </Text>
         </View>
       )}
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -64,7 +61,6 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     borderWidth: 1,
   },
-  pressed: { opacity: 0.6 },
   tile: { flex: 1, gap: spacing.snug, padding: spacing.md },
   row: {
     alignItems: 'center',

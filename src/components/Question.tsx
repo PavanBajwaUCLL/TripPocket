@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Icon, Text } from './primitives';
 import { colors, spacing } from '../theme';
+import { animateLayout } from '../utils/animateLayout';
 
 interface QuestionProps {
   question: string;
@@ -18,7 +19,10 @@ export function Question({ question, answer }: QuestionProps) {
         accessibilityRole="button"
         accessibilityState={{ expanded: isOpen }}
         accessibilityLabel={question}
-        onPress={() => setIsOpen(!isOpen)}
+        onPress={() => {
+          animateLayout();
+          setIsOpen(!isOpen);
+        }}
         style={({ pressed }) => [styles.question, pressed && styles.pressed]}
         testID="question"
       >

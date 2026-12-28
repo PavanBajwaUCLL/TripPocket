@@ -1,8 +1,9 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { colors, spacing } from '../theme';
 import { Icon } from './primitives/Icon';
 import { Spinner } from './primitives/Spinner';
 import { Text } from './primitives/Text';
+import { PressableScale } from './PressableScale';
 
 interface StyledButtonProps {
   label: string;
@@ -33,14 +34,13 @@ export function StyledButton({
   const labelColor = LABEL_COLORS[variant];
 
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       onPress={onPress}
       disabled={isLoading || disabled}
-      style={({ pressed }) => [
+      style={[
         styles.base,
         styles[variant],
-        pressed && styles.pressed,
         (isLoading || disabled) && styles.disabled,
       ]}
       testID={testID}
@@ -55,7 +55,7 @@ export function StyledButton({
           </Text>
         </>
       )}
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -81,6 +81,5 @@ const styles = StyleSheet.create({
     borderColor: colors.dangerBorder,
     borderWidth: 1.5,
   },
-  pressed: { opacity: 0.85 },
   disabled: { opacity: 0.6 },
 });
