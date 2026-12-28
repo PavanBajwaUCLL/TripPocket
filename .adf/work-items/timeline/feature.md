@@ -132,10 +132,10 @@ As a traveler, I want to see my timeline abroad, so that I always know what is n
 
 | StoryId | Title | Status |
 | --- | --- | --- |
-| Story_001 | See my trip day by day | ReadyForTest |
-| Story_002 | Look at one day | ReadyForTest |
-| Story_003 | Add my own plans | ReadyForTest |
-| Story_004 | View the timeline without internet | ReadyForTest |
+| Story_001 | See my trip day by day | Done |
+| Story_002 | Look at one day | Done |
+| Story_003 | Add my own plans | Done |
+| Story_004 | View the timeline without internet | Done |
 
 The stories still have to be checked on a phone. See [test-results.md](test-results.md).
 

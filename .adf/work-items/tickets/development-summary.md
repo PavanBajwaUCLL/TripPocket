@@ -44,4 +44,4 @@ All six stories of [feature.md](feature.md) are built. The migration has to run 
 
 - When you shorten a trip, a ticket can fall outside its dates. The ticket stays, and the form asks for a new date the next time you edit it.
 - A PDF is not shown on the ticket itself. You tap it to open the PDF.
-- In a browser on a computer, "Scan with camera" opens the file window. In a browser, files do not open without internet.
+- In a browser on a computer, "Take a photo" opens the file window. In a browser, files do not open without internet.

@@ -95,8 +95,8 @@ As a traveler, I want an answer to my question, so that I can continue with my t
 
 | StoryId | Title | Status |
 | --- | --- | --- |
-| Story_001 | Change my name and password | ReadyForTest |
-| Story_002 | Delete my account | ReadyForTest |
+| Story_001 | Change my name and password | Done |
+| Story_002 | Delete my account | Done |
 | Story_003 | Find help | ReadyForTest |
 
 The stories still have to be checked on a phone and with the real database. See [test-results.md](test-results.md).

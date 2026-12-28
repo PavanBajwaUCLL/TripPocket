@@ -117,10 +117,10 @@ As a traveler, I want to open my documents abroad, so that I always have them wi
 
 | StoryId | Title | Status |
 | --- | --- | --- |
-| Story_001 | See all files of a trip in one place | ReadyForTest |
-| Story_002 | Add other documents | ReadyForTest |
-| Story_003 | Edit and delete my own documents | ReadyForTest |
-| Story_004 | Open documents without internet | ReadyForTest |
+| Story_001 | See all files of a trip in one place | Done |
+| Story_002 | Add other documents | Done |
+| Story_003 | Edit and delete my own documents | Done |
+| Story_004 | Open documents without internet | Done |
 
 The stories still have to be checked on a phone. See [test-results.md](test-results.md).
 

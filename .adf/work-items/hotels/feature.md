@@ -154,12 +154,12 @@ As a traveler, I want to tap the phone number or address, so that I can call or 
 
 | StoryId | Title | Status |
 | --- | --- | --- |
-| Story_001 | Add a hotel and see it in the list | ReadyForTest |
+| Story_001 | Add a hotel and see it in the list | Done |
 | Story_002 | See the details of a stay | Done |
 | Story_003 | Edit and delete a hotel | Done |
-| Story_004 | Keep the booking confirmation with the hotel | ReadyForTest |
-| Story_005 | View hotels without internet | ReadyForTest |
-| Story_006 | Call the hotel or find the way | ReadyForTest |
+| Story_004 | Keep the booking confirmation with the hotel | Done |
+| Story_005 | View hotels without internet | Done |
+| Story_006 | Call the hotel or find the way | Done |
 
 These stories still have to be checked on a phone. See [test-results.md](test-results.md).
 

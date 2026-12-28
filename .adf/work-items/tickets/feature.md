@@ -39,7 +39,7 @@ Travelers buy train tickets, museum tickets and reservations on many websites, a
 - Without a file, the box invites you to upload one.
 
 **Change file**, a sheet over the ticket
-- "Upload from photos", "Scan with camera", "Choose a file" and "Remove current file".
+- "Upload from photos", "Take a photo", "Choose a file" and "Remove current file".
 
 **Edit ticket** is not in the design. It uses the same form as "Add ticket", with "Save changes" and "Delete ticket", like flights and hotels.
 
@@ -106,8 +106,8 @@ As a traveler, I want to replace a file, so that I never show an old one.
 **Acceptance criteria**
 1. Given a ticket, when I tap "Change file", then I see the four choices of the sheet.
 2. Given a file, when I choose a photo or file, then the new one replaces it and the old file is deleted.
-3. Given "Scan with camera", when I take a picture of the ticket, then that picture becomes the file. 📱
-4. Given that I do not allow the camera, when I tap "Scan with camera", then I read how to allow it and can still choose a file. 📱
+3. Given "Take a photo", when I take a picture of the ticket, then that picture becomes the file. 📱
+4. Given that I do not allow the camera, when I tap "Take a photo", then I read how to allow it and can still choose a file. 📱
 5. Given "Remove current file", when I confirm, then the file is deleted and the ticket stays.
 6. Given that changing fails, then I see an error and the old file is still there.
 
@@ -160,12 +160,12 @@ As a traveler, I want to show my tickets when I have no internet abroad, so that
 
 | StoryId | Title | Status |
 | --- | --- | --- |
-| Story_001 | Add a ticket and see it in the list | ReadyForTest |
-| Story_002 | Show a ticket with its file | ReadyForTest |
-| Story_003 | Change or remove a file | ReadyForTest |
-| Story_004 | Edit and delete a ticket | ReadyForTest |
-| Story_005 | Keep several files with one ticket | ReadyForTest |
-| Story_006 | View tickets without internet | ReadyForTest |
+| Story_001 | Add a ticket and see it in the list | Done |
+| Story_002 | Show a ticket with its file | Done |
+| Story_003 | Change or remove a file | Done |
+| Story_004 | Edit and delete a ticket | Done |
+| Story_005 | Keep several files with one ticket | Done |
+| Story_006 | View tickets without internet | Done |
 
 The stories still have to be checked on a phone. See [test-results.md](test-results.md).
 
@@ -178,6 +178,6 @@ The developer approved these answers on 28 December 2026.
 | OQ-1 | The list in the design shows "Tokyo → Kyoto", but the form has no fields for it. Do we add them? | Yes, "From" and "To", only for transport and not required |
 | OQ-2 | With the types Train, Museum, Event and Other, a bus or ferry would end up under "Tickets & reservations". Do we change that? | Yes, "Train" becomes "Transport" |
 | OQ-3 | Can one ticket have several QR codes, for example for a family? The design shows one | Yes, like the travelers on a boarding pass |
-| OQ-4 | What does "Scan with camera" do? | It takes a picture of the code and saves that, because reading the code and drawing it again does not work for every kind of ticket |
+| OQ-4 | What does "Take a photo" do? | It takes a picture of the code and saves that, because reading the code and drawing it again does not work for every kind of ticket |
 | OQ-5 | Which fields are required, and can a ticket be outside the dates of the trip? | Only type, name and date, and the date is within the trip, like hotels |
 | OQ-6 | A ticket can also have a barcode, or no code at all. What do we call the upload? Raised by the developer after the first version | "Ticket file", in the app, the code and the database. It replaces "QR code" from the design |

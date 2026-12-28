@@ -35,7 +35,11 @@ In the local database, another account could not see, add, change or delete the 
 
 None open.
 
-## Not tested
+## Tested on an iPhone
+
+On 28 December 2026 the student went through the test plan on a real iPhone with iOS 27.3.1, with a native build. This part passed. What needed a change was fixed afterwards. Android was not tested.
+
+## Not tested by the agent
 
 These steps are for the developer. They are in the chapters Documents and Offline of [docs/testing.md](../../../docs/testing.md).
 

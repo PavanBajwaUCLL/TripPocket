@@ -61,7 +61,7 @@ A step marked with 📱 can only be tested on a phone or simulator.
 
 **Several travelers**
 1. Tap Add traveler. The flight is already filled in, so you only enter a name, a seat and a file.
-2. Enter a name that is already on the flight. The app refuses it.
+2. Enter a name that is already on the flight. The app asks for a last name.
 3. Switch between the names. Each one shows their own seat and boarding pass.
 4. Tap the selected name, change the seat and save. The new seat is on the boarding pass.
 5. Remove the traveler. The other travelers are still there.
@@ -71,10 +71,10 @@ A step marked with 📱 can only be tested on a phone or simulator.
 **Add a hotel**
 1. Tap save on an empty form. The name and dates explain what is missing.
 2. Choose a check-out before the check-in, or a date outside the trip. You see an error and cannot save.
-3. 📱 Choose a date and then a time, and tap Done. Both are in the form.
+3. 📱 Tap the month to choose another month and year, and then a day. Then turn the time and tap Done while it is still turning. The form shows what was in the middle.
 4. Fill in only the name and dates and save. The hotel is in the list, and the trip shows the right number.
 5. Add a second hotel. The earliest stay is first, and tapping a closed hotel opens it.
-6. Choose dates that you already have a hotel for. You see a warning, and you can still save.
+6. Choose a check-in on a night that you already have a hotel for. You see a warning, and you can still save.
 
 **Edit and delete a hotel**
 1. Tap the pencil, change the dates and save. The new dates are in the list.
@@ -101,7 +101,7 @@ A step marked with 📱 can only be tested on a phone or simulator.
 **Show and change a ticket file**
 1. Open a ticket. The image is on the screen, and tapping it opens it large. 📱 A photo and a PDF both open in the app.
 2. Tap Change file. 📱 Upload from photos and Choose a file both open after the sheet closes.
-3. 📱 Tap Scan with camera on a real phone and take a picture. The picture is the new file.
+3. 📱 Tap Take a photo on a real phone and take a picture. The picture is the new file.
 4. 📱 Do not allow the camera. The app explains how to allow it. In the iOS simulator, it says that the camera does not work.
 5. Tap Remove current file and then Cancel. The file is still there. Confirm, and only the ticket is left.
 
@@ -118,13 +118,14 @@ A step marked with 📱 can only be tested on a phone or simulator.
 
 **Add and tick off**
 1. Open an empty checklist and tap Add suggestions. Six items are on the list.
-2. Add an item with the plus button, and another one with the return key. 📱 The keyboard stays open.
+2. Add an item with the plus button, and another one with the return key. 📱 The keyboard stays open. It closes when you drag the list, or tap Done on an empty field.
 3. Add `passport`. The app says that it is on your list already.
 4. Tap an item. It is ticked off, and the number and the bar change. Tap it again to undo this.
 
 **Rename and delete**
-1. Tap the pencil, change a name, delete an item and tap Cancel. Nothing has changed.
-2. Do the same and tap Save changes. The list shows the changes, and ticked items are still ticked.
+1. 📱 Swipe an item to the left and tap the bin. The item is gone, and the number and the bar change.
+2. Tap the pencil, change a name, delete an item and tap Cancel. Nothing has changed.
+3. Do the same and tap Save changes. The list shows the changes, and ticked items are still ticked.
 
 ## Notes
 
@@ -170,7 +171,7 @@ A step marked with 📱 can only be tested on a phone or simulator.
 
 **Account**
 1. Open Account details and save another name. Home and Profile show it.
-2. Open Privacy & security, then Change password. Try a short password and two different ones. The app explains what is wrong.
+2. Open Privacy & security, then Change password. Try a wrong current password, a short new one and two different ones. The app explains what is wrong.
 3. Save a valid password and sign out. You can only sign in with the new one.
 
 **Help**
@@ -188,5 +189,5 @@ A step marked with 📱 can only be tested on a phone or simulator.
 1. Open Home with internet and wait a moment.
 2. Turn on airplane mode, close the app and open it again. You are still signed in and see your trips.
 3. Open a flight and its boarding pass, a hotel and its confirmation, a ticket with its files, the documents and the timeline. Both photos and PDFs open.
-4. Try to edit a flight and to tick off an item on the checklist. You see "No connection" and nothing changes.
+4. Try to edit a flight and to tick off an item on the checklist. You see "You’re offline" and nothing changes or moves.
 5. Turn airplane mode off. The offline message disappears.

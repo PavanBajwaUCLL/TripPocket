@@ -109,10 +109,10 @@ As a traveler, I want to read my notes abroad, so that I always have an address 
 
 | StoryId | Title | Status |
 | --- | --- | --- |
-| Story_001 | Add a note and see it in the list | ReadyForTest |
-| Story_002 | Edit and delete a note | ReadyForTest |
-| Story_003 | Do not lose what I typed | ReadyForTest |
-| Story_004 | View notes without internet | ReadyForTest |
+| Story_001 | Add a note and see it in the list | Done |
+| Story_002 | Edit and delete a note | Done |
+| Story_003 | Do not lose what I typed | Done |
+| Story_004 | View notes without internet | Done |
 
 The stories still have to be checked on a phone. See [test-results.md](test-results.md).
 

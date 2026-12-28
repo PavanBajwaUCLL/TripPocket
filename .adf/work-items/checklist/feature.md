@@ -111,10 +111,10 @@ As a traveler, I want to see my list everywhere, so that I can also check it on 
 
 | StoryId | Title | Status |
 | --- | --- | --- |
-| Story_001 | Add items and see what is left | ReadyForTest |
-| Story_002 | Tick off an item | ReadyForTest |
-| Story_003 | Rename and delete items | ReadyForTest |
-| Story_004 | View the checklist without internet | ReadyForTest |
+| Story_001 | Add items and see what is left | Done |
+| Story_002 | Tick off an item | Done |
+| Story_003 | Rename and delete items | Done |
+| Story_004 | View the checklist without internet | Done |
 
 The stories still have to be checked on a phone. See [test-results.md](test-results.md).
 

@@ -50,7 +50,7 @@ The app currently has:
 * **Onboarding** (3 steps, displayed only on first use).
   * To view the onboarding again in a browser, remove the `trippocket.onboarding-completed` key from your browser's local storage and reload the app.
 * **Sign up, sign in and forgot password**, connected to Supabase Auth. An email code is used to reset a password.
-* **Home screen**, displaying your active, past and upcoming trips.
+* **Home screen**, displaying your active, upcoming and past trips.
 * **New trip**, to create a trip with a destination and dates.
 * **Trip overview**, with all sections of a trip. You can edit or delete the trip.
 * **Flights** of a trip, to add, edit and delete flights. A flight can have one or more stops.
@@ -152,6 +152,20 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
    ```
 
 The project uses Expo SDK 52. The simulator and emulator get the right version of Expo Go by themselves. Expo Go from the App Store does not open this version on a physical iPhone, so that needs a native build.
+
+### Build for an iPhone
+
+You need a Mac with Xcode 26 and CocoaPods (`brew install cocoapods`). An app of Expo SDK 52 that is built with Xcode 27 does not start.
+
+1. Make the iOS project
+   ```sh
+   npx expo prebuild -p ios
+   ```
+2. Open `ios/TripPocket.xcworkspace` in Xcode and choose your team under Signing & Capabilities. A free Apple account is enough, the app then works for 7 days
+3. Connect the iPhone, turn on Developer Mode, and build and install the app
+   ```sh
+   npx expo run:ios --device --configuration Release
+   ```
 
 ### Tests
 

@@ -32,7 +32,11 @@ In the local database, deleting an account also deleted its trips, notes, plans 
 
 None open.
 
-## Not tested
+## Tested on an iPhone
+
+On 28 December 2026 the student went through the test plan on a real iPhone with iOS 27.3.1, with a native build. This part passed. The help screen was not part of it. What needed a change was fixed afterwards. Android was not tested.
+
+## Not tested by the agent
 
 These steps are for the developer. They are in the chapter Profile of [docs/testing.md](../../../docs/testing.md).
 
