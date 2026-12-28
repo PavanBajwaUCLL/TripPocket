@@ -1,31 +1,19 @@
 import { useState } from 'react';
-import { Platform, Pressable, StyleSheet } from 'react-native';
-import DateTimePicker from '@react-native-community/datetimepicker';
+import { Pressable, StyleSheet } from 'react-native';
 import type { DateFieldProps } from '../types/DateField';
-import {
-  formatDate,
-  parseDate,
-  parseTime,
-  toDateString,
-  toTimeString,
-} from '../utils/date';
+import { formatFullDate, toDateString, toTimeString } from '../utils/date';
 import { Field, Icon, Text } from './primitives';
 import { PickerDialog } from './PickerDialog';
 import { colors } from '../theme';
 
 const MODES = {
-  date: { parse: parseDate, toValue: toDateString, format: formatDate },
-  time: {
-    parse: parseTime,
-    toValue: toTimeString,
-    format: (time: string) => time,
-  },
+  date: { toValue: toDateString, format: formatFullDate },
+  time: { toValue: toTimeString, format: (time: string) => time },
 };
 
 /**
- * Opens the picker of the device on Android. The one of iOS hides the days after
- * choosing a month, and forgets a time that is still turning, so iOS has our own.
- * The web version is in DateField.web.tsx.
+ * Opens our own calendar or time wheels, which look and work the same on Android and
+ * iOS. The web version is in DateField.web.tsx.
  */
 export function DateField({
   label,
@@ -39,7 +27,7 @@ export function DateField({
   error,
   testID,
 }: DateFieldProps) {
-  const { parse, toValue, format } = MODES[mode];
+  const { toValue, format } = MODES[mode];
   const [isOpen, setIsOpen] = useState(false);
   const start = value ?? initialValue ?? minimumDate ?? toValue(new Date());
 
@@ -73,21 +61,7 @@ export function DateField({
         )}
       </Field>
 
-      {isOpen && Platform.OS === 'android' && (
-        <DateTimePicker
-          mode={mode}
-          value={parse(start)}
-          minimumDate={minimumDate === undefined ? undefined : parseDate(minimumDate)}
-          maximumDate={maximumDate === undefined ? undefined : parseDate(maximumDate)}
-          is24Hour
-          onChange={(event, date) => {
-            setIsOpen(false);
-            if (event.type === 'set' && date) onChange(toValue(date));
-          }}
-        />
-      )}
-
-      {isOpen && Platform.OS === 'ios' && (
+      {isOpen && (
         <PickerDialog
           mode={mode}
           initialValue={start}

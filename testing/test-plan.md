@@ -21,7 +21,7 @@ The dates are for a trip from 28 December 2026 to 6 January 2027. Use other date
 
 1. Tap + and save an empty form. Every empty field explains what is missing.
 2. Create **Japan**, 28 December 2026 to 6 January 2027.
-3. Create **Marseille** in April 2028. On an iPhone, tap the month in the calendar to choose the month and year at once.
+3. Create **Marseille** in April 2028. Tap the month in the calendar to choose the month and year at once.
 4. Create **New Delhi** in November 2026.
 5. Home shows Active, Upcoming and Past, in that order.
 6. Switch between Trips and Profile. Home is there right away.
@@ -41,7 +41,7 @@ Do everything below in **Japan**.
    | Terminal and seat | A, 14A | 1, 22C |
    | File | `01` | `02` |
 
-2. Choose a time. On an iPhone, tap Done while the wheel is still turning. The form shows the time that was in the middle.
+2. Choose a time, and tap Done while the wheel is still turning. The form shows the time that was in the middle.
 3. Open the flight. The PDF has a preview on an iPhone and an icon on Android. A tap opens it large.
 4. Tap Show next flight, and go back. You are at the first flight again.
 5. Add the traveler **Emma** with seats 14B and 22D, and files `03` and `04`. Switch between the two of you.

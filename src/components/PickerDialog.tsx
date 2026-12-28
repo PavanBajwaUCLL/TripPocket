@@ -31,7 +31,13 @@ export function PickerDialog({
   };
 
   return (
-    <Modal animationType="fade" onRequestClose={onClose} transparent visible>
+    <Modal
+      animationType="fade"
+      onRequestClose={onClose}
+      statusBarTranslucent
+      transparent
+      visible
+    >
       <View style={styles.modal}>
         <Pressable
           accessibilityRole="button"

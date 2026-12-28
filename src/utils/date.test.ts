@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   formatDate,
   formatDateRange,
+  formatFullDate,
   formatMonth,
   formatShortDate,
   fromTimestamp,
@@ -9,7 +10,6 @@ import {
   getTripDateError,
   getWeekday,
   parseDate,
-  parseTime,
   shiftMonth,
   toDateString,
   toTimestamp,
@@ -38,10 +38,6 @@ describe('dates', () => {
 describe('times', () => {
   it('writes two digits', () => {
     expect(toTimeString(new Date(2027, 0, 1, 7, 5))).toBe('07:05');
-  });
-
-  it('reads back the time it wrote', () => {
-    expect(toTimeString(parseTime('23:40'))).toBe('23:40');
   });
 });
 
@@ -96,6 +92,13 @@ describe('days on the timeline', () => {
     expect(getWeekday('2027-04-15')).toBe('Thursday');
     expect(getWeekday('2027-04-18')).toBe('Sunday');
     expect(formatShortDate('2027-04-05')).toBe('5 Apr');
+  });
+});
+
+describe('formatFullDate', () => {
+  it('always shows the year, also when it is this year', () => {
+    expect(formatFullDate('2027-04-15')).toBe('15 Apr 2027');
+    expect(formatFullDate('2028-01-02')).toBe('2 Jan 2028');
   });
 });
 

@@ -30,14 +30,6 @@ export function toTimeString(date: Date): string {
   return `${hours}:${String(date.getMinutes()).padStart(2, '0')}`;
 }
 
-/** Today at the given HH:MM. */
-export function parseTime(value: string): Date {
-  const [hours, minutes] = value.split(':').map(Number);
-  const date = new Date();
-  date.setHours(hours, minutes, 0, 0);
-  return date;
-}
-
 /**
  * A ticket shows the local time of the airport or city, so it is stored without
  * a time zone and never shifts when the phone is somewhere else.
@@ -102,6 +94,11 @@ export function getWeekday(value: string): string {
 export function formatShortDate(value: string): string {
   const date = parseDate(value);
   return `${date.getDate()} ${MONTHS[date.getMonth()].slice(0, 3)}`;
+}
+
+/** "15 Apr 2027". A form always shows the year, so the user can check the choice. */
+export function formatFullDate(value: string): string {
+  return `${formatShortDate(value)} ${parseDate(value).getFullYear()}`;
 }
 
 /** "Jan", "Feb" and so on. */

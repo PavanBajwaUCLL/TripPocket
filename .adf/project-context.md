@@ -60,7 +60,7 @@ Flights are the best example of a complete feature: `app/(app)/trips/[id]/flight
 - Users only see and change their own data. This is enforced in the database, not only in the app.
 - Files are stored in a folder with the id of the user. They are removed when the row that uses them is deleted.
 - Times on a ticket are the local time of the place, stored without a time zone.
-- `DateField` uses the picker of the device on Android and in a browser. iOS has our own `Calendar` and `TimeWheels`, because its picker hid the days after choosing a month and forgot a time that was still turning.
+- `DateField` has our own `Calendar` and `TimeWheels` on Android and iOS, because the picker of iOS hid the days after choosing a month and forgot a time that was still turning. A browser uses its own picker.
 - iOS cannot open the photos, camera or another dialog while a `Modal` is closing. Use `useAfterDismiss` to wait for that.
 - A file can be 10 MB at most. The app and the bucket both check this.
 - All messages for errors of the database are in `errorMessages.ts`. They say what went wrong and what to do.
