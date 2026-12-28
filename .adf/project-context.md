@@ -17,7 +17,8 @@ What every agent must know about TripPocket. Keep it short, and link to other do
 - Boarding passes: a PDF or image and a seat for each traveler on each flight.
 - Hotels: list, add, edit and delete, with a booking confirmation, and links to call or navigate.
 - Transport and tickets: list, add, edit and delete, with one or more files for each ticket, such as a QR code or barcode.
-- Trips, flights, hotels, tickets and their files can be viewed without internet. Changes need internet.
+- Checklist: add, tick off, rename and delete items.
+- Trips, flights, hotels, tickets and their files, and checklists can be viewed without internet. Changes need internet.
 
 The sections that are not built yet are visible on the trip, but cannot be opened. The roadmap in `docs/idea.md` shows what is left.
 

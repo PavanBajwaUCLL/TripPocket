@@ -114,10 +114,22 @@ A step marked with 📱 can only be tested on a phone or simulator.
 1. Tap Edit details, change the type and save. The ticket is in the other group.
 2. Tap Delete ticket and then Cancel. The ticket is still there. Confirm, and it is gone.
 
+## Checklist
+
+**Add and tick off**
+1. Open an empty checklist and tap Add suggestions. Six items are on the list.
+2. Add an item with the plus button, and another one with the return key. 📱 The keyboard stays open.
+3. Add `passport`. The app says that it is on your list already.
+4. Tap an item. It is ticked off, and the number and the bar change. Tap it again to undo this.
+
+**Rename and delete**
+1. Tap the pencil, change a name, delete an item and tap Cancel. Nothing has changed.
+2. Do the same and tap Save changes. The list shows the changes, and ticked items are still ticked.
+
 ## Offline 📱
 
 1. Open Home with internet and wait a moment.
 2. Turn on airplane mode, close the app and open it again. You are still signed in and see your trips.
 3. Open a flight and its boarding pass, a hotel and its confirmation, and a ticket with its files. Both photos and PDFs open.
-4. Try to edit a flight. You see "No connection" and nothing changes.
+4. Try to edit a flight and to tick off an item on the checklist. You see "No connection" and nothing changes.
 5. Turn airplane mode off. The offline message disappears.

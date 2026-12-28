@@ -36,11 +36,11 @@ An app where each trip has its own place for flights, hotels and documents, with
 - [x] Edit and delete a trip
 - [x] Flights: list, add, edit and delete a flight, with stops
 - [x] Boarding pass: view and upload, for several travelers
-- [x] View trips, flights, hotels, tickets and their files without internet
+- [x] View trips, flights, hotels, tickets and their files, and checklists without internet
 - [x] Hotels: list, add, edit and delete a hotel, upload booking confirmation
 - [x] Transport and tickets: list, add, edit and delete a ticket, view and change its files, such as a QR code or barcode
 - [ ] Documents: travel folder with all passes, reservations and tickets
-- [ ] Checklist: tick off items and add new ones
+- [x] Checklist: tick off items, add, rename and delete them
 - [ ] Notes: add, edit and delete notes
 - [ ] Timeline: view the trip day by day, add, edit and delete items
 - [ ] Native iOS and Android builds
