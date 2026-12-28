@@ -66,10 +66,33 @@ A step marked with 📱 can only be tested on a phone or simulator.
 4. Tap the selected name, change the seat and save. The new seat is on the boarding pass.
 5. Remove the traveler. The other travelers are still there.
 
+## Hotels
+
+**Add a hotel**
+1. Tap save on an empty form. The name and dates explain what is missing.
+2. Choose a check-out before the check-in, or a date outside the trip. You see an error and cannot save.
+3. 📱 Choose a date and then a time, and tap Done. Both are in the form.
+4. Fill in only the name and dates and save. The hotel is in the list, and the trip shows the right number.
+5. Add a second hotel. The earliest stay is first, and tapping a closed hotel opens it.
+6. Choose dates that you already have a hotel for. You see a warning, and you can still save.
+
+**Edit and delete a hotel**
+1. Tap the pencil, change the dates and save. The new dates are in the list.
+2. Tap Delete hotel and then Cancel. The hotel is still there. Confirm, and it is gone.
+
+**Booking confirmation**
+1. Tap Upload below the hotel. 📱 You can choose between Photos and Files.
+2. Tap the confirmation. 📱 A photo and a PDF both open large in the app.
+3. Replace it, and remove it with the pencil.
+
+**Call and navigate 📱**
+1. Tap the phone number. Your phone offers to call it. This does not work in the iOS simulator.
+2. Tap the address. The route opens in Apple Maps on iOS and in Google Maps on Android.
+
 ## Offline 📱
 
 1. Open Home with internet and wait a moment.
 2. Turn on airplane mode, close the app and open it again. You are still signed in and see your trips.
-3. Open a flight and its boarding pass. Both the photo and the PDF open.
+3. Open a flight and its boarding pass, and a hotel and its confirmation. Both photos and PDFs open.
 4. Try to edit a flight. You see "No connection" and nothing changes.
 5. Turn airplane mode off. The offline message disappears.

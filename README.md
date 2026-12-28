@@ -55,7 +55,8 @@ The app currently has:
 * **Trip overview**, with all sections of a trip. You can edit or delete the trip.
 * **Flights** of a trip, to add, edit and delete flights. A flight can have one or more stops.
 * **Boarding pass** for each traveler on each flight, uploaded as a PDF or image to private Supabase storage.
-* **Offline**: trips, flights and boarding passes are saved on the device, so you can view them without internet. In a browser this does not include the files.
+* **Hotels** of a trip, with the check-in and check-out, a booking confirmation, and buttons to call or to get the route.
+* **Offline**: trips, flights, hotels and their files are saved on the device, so you can view them without internet. In a browser this does not include the files.
 * **Profile screen**, with your name, email and sign out.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -101,6 +102,7 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 | `flights` | Flights of a trip, with the details of the first departure |
 | `flight_stops` | Stops of a flight, with the details of the next departure |
 | `boarding_passes` | Seat and file of each traveler on each flight |
+| `hotels` | Hotels of a trip, with the booking confirmation |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
