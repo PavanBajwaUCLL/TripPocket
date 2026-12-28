@@ -88,8 +88,11 @@ describe('getOverlappingHotels', () => {
     expect(names(checkIn, checkOut)).toEqual(expected);
   });
 
-  it('waits until both dates are chosen', () => {
-    expect(names('2030-04-15', undefined)).toEqual([]);
+  it('already checks the first night when only the check-in is chosen', () => {
+    expect(names('2030-04-15', undefined)).toEqual(['Tokyo']);
+    expect(names('2030-04-14', undefined)).toEqual([]);
+    expect(names('2030-04-20', undefined)).toEqual(['Kyoto']);
+    expect(names(undefined, '2030-04-20')).toEqual([]);
   });
 });
 
@@ -109,7 +112,7 @@ describe('texts of a hotel', () => {
 
 describe('getStayErrors', () => {
   const trip = { startDate: '2030-04-14', endDate: '2030-04-28' };
-  const outside = 'Your trip is 14 – 28 April 2030.';
+  const outside = 'Pick a date in your trip: 14 – 28 April 2030.';
 
   it('accepts a stay within the trip, including the first and last day', () => {
     expect(getStayErrors('2030-04-14', '2030-04-28', trip)).toEqual({});
@@ -128,7 +131,7 @@ describe('getStayErrors', () => {
 
   it.each(['2030-04-15', '2030-04-14'])('refuses check-out on %s', (checkOut) => {
     expect(getStayErrors('2030-04-15', checkOut, trip).checkOut).toBe(
-      'Choose a date after check-in.',
+      'Pick a date after check-in.',
     );
   });
 });

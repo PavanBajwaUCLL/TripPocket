@@ -40,16 +40,21 @@ export function getCurrentHotel(
 
 /**
  * Hotels with at least one night in common with the chosen dates. Checking out
- * and checking in somewhere else on the same day is not an overlap.
+ * and checking in somewhere else on the same day is not an overlap. Without a
+ * check-out, only the first night counts.
  */
 export function getOverlappingHotels(
   hotels: Hotel[],
   checkInDate: string | undefined,
   checkOutDate: string | undefined,
 ): Hotel[] {
-  if (checkInDate === undefined || checkOutDate === undefined) return [];
+  if (checkInDate === undefined) return [];
   return hotels.filter(
-    (hotel) => hotel.checkInDate < checkOutDate && checkInDate < hotel.checkOutDate,
+    (hotel) =>
+      checkInDate < hotel.checkOutDate &&
+      (checkOutDate === undefined
+        ? hotel.checkInDate <= checkInDate
+        : hotel.checkInDate < checkOutDate),
   );
 }
 
@@ -70,7 +75,7 @@ export function getStayErrors(
   return {
     checkIn: getTripDateError(checkInDate, trip),
     checkOut: isTooEarly
-      ? 'Choose a date after check-in.'
+      ? 'Pick a date after check-in.'
       : getTripDateError(checkOutDate, trip),
   };
 }

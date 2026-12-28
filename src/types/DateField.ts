@@ -6,7 +6,7 @@ export interface DateFieldProps {
   onChange: (value: string) => void;
   /** Lets the user empty an optional field. */
   onClear?: () => void;
-  /** Limits for Android and web. The form has to check them too. */
+  /** Limits of the picker. The form has to check them too, because the web can skip them. */
   minimumDate?: string;
   maximumDate?: string;
   /** Where the picker opens when nothing is chosen yet. */

@@ -80,7 +80,7 @@ export function getTripDateError(
   if (date === undefined || (date >= trip.startDate && date <= trip.endDate)) {
     return undefined;
   }
-  return `Your trip is ${formatDateRange(trip.startDate, trip.endDate)}.`;
+  return `Pick a date in your trip: ${formatDateRange(trip.startDate, trip.endDate)}.`;
 }
 
 const WEEKDAYS = [
@@ -102,4 +102,37 @@ export function getWeekday(value: string): string {
 export function formatShortDate(value: string): string {
   const date = parseDate(value);
   return `${date.getDate()} ${MONTHS[date.getMonth()].slice(0, 3)}`;
+}
+
+/** "Jan", "Feb" and so on. */
+export const MONTH_NAMES = MONTHS.map((name) => name.slice(0, 3));
+
+/** Monday first. */
+export const WEEKDAY_LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+/** "December 2026" for the month 2026-12 */
+export function formatMonth(month: string): string {
+  const date = parseDate(`${month}-01`);
+  return `${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+/** The month that is `count` months later, or earlier when it is negative. */
+export function shiftMonth(month: string, count: number): string {
+  const date = parseDate(`${month}-01`);
+  date.setMonth(date.getMonth() + count);
+  return toDateString(date).slice(0, 7);
+}
+
+/** Every day of a month, after a null for each weekday before the first one. */
+export function getMonthDays(month: string): (string | null)[] {
+  const first = parseDate(`${month}-01`);
+  const daysBefore = (first.getDay() + 6) % 7;
+  const count = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  return [
+    ...Array.from({ length: daysBefore }, () => null),
+    ...Array.from(
+      { length: count },
+      (_, index) => `${month}-${String(index + 1).padStart(2, '0')}`,
+    ),
+  ];
 }

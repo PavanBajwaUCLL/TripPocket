@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import type { DateFieldProps } from '../types/DateField';
 import {
@@ -10,8 +10,8 @@ import {
   toTimeString,
 } from '../utils/date';
 import { Field, Icon, Text } from './primitives';
-import { StyledButton } from './StyledButton';
-import { colors, spacing } from '../theme';
+import { PickerDialog } from './PickerDialog';
+import { colors } from '../theme';
 
 const MODES = {
   date: { parse: parseDate, toValue: toDateString, format: formatDate },
@@ -22,7 +22,11 @@ const MODES = {
   },
 };
 
-/** Opens the date or time picker of the device. The web version is in DateField.web.tsx. */
+/**
+ * Opens the picker of the device on Android. The one of iOS hides the days after
+ * choosing a month, and forgets a time that is still turning, so iOS has our own.
+ * The web version is in DateField.web.tsx.
+ */
 export function DateField({
   label,
   mode = 'date',
@@ -37,13 +41,7 @@ export function DateField({
 }: DateFieldProps) {
   const { parse, toValue, format } = MODES[mode];
   const [isOpen, setIsOpen] = useState(false);
-  // iOS only: the choice is saved when the user taps Done.
-  const [draft, setDraft] = useState(new Date());
-
-  const open = () => {
-    setDraft(parse(value ?? initialValue ?? minimumDate ?? toValue(new Date())));
-    setIsOpen(true);
-  };
+  const start = value ?? initialValue ?? minimumDate ?? toValue(new Date());
 
   return (
     <>
@@ -51,7 +49,7 @@ export function DateField({
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`${label}, ${value === undefined ? 'not set' : format(value)}`}
-          onPress={open}
+          onPress={() => setIsOpen(true)}
           style={styles.button}
           testID={testID}
         >
@@ -78,7 +76,7 @@ export function DateField({
       {isOpen && Platform.OS === 'android' && (
         <DateTimePicker
           mode={mode}
-          value={draft}
+          value={parse(start)}
           minimumDate={minimumDate === undefined ? undefined : parseDate(minimumDate)}
           maximumDate={maximumDate === undefined ? undefined : parseDate(maximumDate)}
           is24Hour
@@ -89,46 +87,18 @@ export function DateField({
         />
       )}
 
-      {Platform.OS === 'ios' && (
-        <Modal
-          animationType="fade"
-          onRequestClose={() => setIsOpen(false)}
-          transparent
-          visible={isOpen}
-        >
-          <View style={styles.modal}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Close"
-              onPress={() => setIsOpen(false)}
-              style={styles.backdrop}
-            />
-            <View style={styles.dialog}>
-              <DateTimePicker
-                // No earliest or latest date here. iOS uses the same picker again for
-                // the next field, and the limits of a date then block the time.
-                mode={mode}
-                value={draft}
-                accentColor={colors.primary}
-                display={mode === 'date' ? 'inline' : 'spinner'}
-                // British English shows the time in 24 hours.
-                locale="en-GB"
-                onChange={(event, date) => {
-                  // Closing also gives an event, with the old value.
-                  if (event.type === 'set' && date) setDraft(date);
-                }}
-                themeVariant="light"
-              />
-              <StyledButton
-                label="Done"
-                onPress={() => {
-                  setIsOpen(false);
-                  onChange(toValue(draft));
-                }}
-              />
-            </View>
-          </View>
-        </Modal>
+      {isOpen && Platform.OS === 'ios' && (
+        <PickerDialog
+          mode={mode}
+          initialValue={start}
+          minimumDate={minimumDate}
+          maximumDate={maximumDate}
+          onClose={() => setIsOpen(false)}
+          onDone={(selected) => {
+            setIsOpen(false);
+            onChange(selected);
+          }}
+        />
       )}
     </>
   );
@@ -137,15 +107,4 @@ export function DateField({
 const styles = StyleSheet.create({
   button: { flex: 1, height: '100%', justifyContent: 'center', paddingHorizontal: 14.5 },
   clear: { alignItems: 'center', height: '100%', justifyContent: 'center', width: 44 },
-  modal: { flex: 1, justifyContent: 'center', padding: spacing.lg },
-  backdrop: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(13,13,60,0.55)',
-  },
-  dialog: {
-    backgroundColor: colors.white,
-    borderRadius: 22,
-    gap: spacing.md,
-    padding: spacing.md,
-  },
 });
