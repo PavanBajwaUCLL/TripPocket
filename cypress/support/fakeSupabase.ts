@@ -4,6 +4,7 @@
  */
 type Row = Record<string, any>;
 type TableName =
+  | 'users'
   | 'trips'
   | 'flights'
   | 'flight_stops'
@@ -17,7 +18,6 @@ type TableName =
   | 'plans';
 
 export interface FakeSupabase extends Record<TableName, Row[]> {
-  users: Row[];
   /** Paths of the uploaded files. */
   files: string[];
   /** Makes requests to these tables, or 'storage', fail. */
@@ -200,7 +200,8 @@ export function startFakeSupabase(data: Partial<FakeSupabase> = {}): FakeSupabas
         : fail('otp_expired');
     }
     if (action === 'user' && method === 'PUT') {
-      db.users[0].password = body.password;
+      if (body.password !== undefined) db.users[0].password = body.password;
+      if (body.data !== undefined) db.users[0].name = body.data.full_name;
       return [200, toUser(db.users[0])];
     }
     return [200, {}];
@@ -252,6 +253,11 @@ export function startFakeSupabase(data: Partial<FakeSupabase> = {}): FakeSupabas
       if (req.method === 'DELETE') {
         db.files = db.files.filter((file) => !body.prefixes.includes(file));
         reply(200, []);
+      } else if (target.startsWith('object/list/')) {
+        const start = `${body.prefix}/`;
+        const own = db.files.filter((file) => file.startsWith(start));
+        const names = own.map((file) => ({ name: file.slice(start.length) }));
+        reply(200, names.slice(body.offset, body.offset + body.limit));
       } else if (target.startsWith('object/sign/') && req.method === 'POST') {
         reply(200, { signedURL: `/object/sign/documents/${path}?token=test` });
       } else if (req.method === 'GET') {
@@ -261,6 +267,14 @@ export function startFakeSupabase(data: Partial<FakeSupabase> = {}): FakeSupabas
         db.files.push(path);
         reply(200, { Id: path, Key: `documents/${path}` });
       }
+      return;
+    }
+
+    if (target === 'rpc/delete_account') {
+      // The database also deletes the trips of the account.
+      db.users.shift();
+      remove('trips', db.trips);
+      reply(204, '');
       return;
     }
 

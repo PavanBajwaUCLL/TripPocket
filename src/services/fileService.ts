@@ -95,3 +95,18 @@ export async function saveWithFile<Result>(
     throw error;
   }
 }
+
+const LIST_SIZE = 100;
+
+/** Paths of all files in the user's own folder. */
+export async function getOwnFiles(userId: string): Promise<string[]> {
+  const paths: string[] = [];
+  for (;;) {
+    const { data, error } = await supabase.storage
+      .from(BUCKET)
+      .list(userId, { limit: LIST_SIZE, offset: paths.length });
+    if (error) throw error;
+    paths.push(...data.map((file) => `${userId}/${file.name}`));
+    if (data.length < LIST_SIZE) return paths;
+  }
+}

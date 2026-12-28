@@ -17,6 +17,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   otp_expired: 'This code is incorrect or has expired.',
   over_email_send_rate_limit: 'Too many emails sent. Please try again later.',
   over_request_rate_limit: 'Too many attempts. Please try again later.',
+  reauthentication_needed: 'Sign out and in again first, then change your password.',
   same_password: 'Choose a password that differs from your current one.',
   weak_password: 'This password is too weak. Choose a stronger one.',
   unexpected_failure: 'Our server could not complete this. Please try again later.',

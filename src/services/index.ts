@@ -1,3 +1,4 @@
+export * from './accountService';
 export * from './authService';
 export * from './checklistService';
 export * from './documentService';

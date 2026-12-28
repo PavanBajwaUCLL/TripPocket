@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { Avatar, Stack, Text } from '@/components/primitives';
 import { ProfileRow } from '@/components/ProfileRow';
 import { FormError } from '@/components/auth/FormError';
@@ -30,23 +31,20 @@ export default function ProfileScreen() {
         <ProfileRow
           icon={require('../../assets/images/icons/user-active.png')}
           label="Account details"
-        />
-        <ProfileRow
-          icon={require('../../assets/images/icons/bell.png')}
-          label="Notifications"
-        />
-        <ProfileRow
-          icon={require('../../assets/images/icons/globe.png')}
-          label="Language"
-          value="English"
+          onPress={() => router.push('/settings/account')}
+          testID="account-details"
         />
         <ProfileRow
           icon={require('../../assets/images/icons/lock.png')}
           label="Privacy & security"
+          onPress={() => router.push('/settings/privacy')}
+          testID="privacy"
         />
         <ProfileRow
           icon={require('../../assets/images/icons/help.png')}
           label="Help & support"
+          onPress={() => router.push('/settings/help')}
+          testID="help"
         />
         <ProfileRow
           icon={require('../../assets/images/icons/logout.png')}

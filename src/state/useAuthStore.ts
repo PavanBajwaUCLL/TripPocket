@@ -1,5 +1,9 @@
 import { create } from 'zustand';
 import {
+  deleteAccount as deleteAccountService,
+  updateName as updateNameService,
+} from '../services/accountService';
+import {
   login as loginService,
   logout as logoutService,
   onUserChange,
@@ -18,11 +22,14 @@ interface AuthState {
   recoveryEmail: string | null;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  updateName: (name: string) => Promise<void>;
+  /** Deletes everything of the user, and signs out. */
+  deleteAccount: () => Promise<void>;
   setRecovering: (isRecovering: boolean) => void;
   setRecoveryEmail: (email: string | null) => void;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
+export const useAuthStore = create<AuthState>((set, get) => ({
   user: null,
   isAuthenticated: false,
   isLoading: false,
@@ -41,6 +48,18 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
   logout: async () => {
     await logoutService();
+    set({ user: null, isAuthenticated: false });
+  },
+  updateName: async (name) => {
+    const { user } = get();
+    if (user === null) return;
+    await updateNameService(user.id, name);
+    set({ user: { ...user, name } });
+  },
+  deleteAccount: async () => {
+    const { user } = get();
+    if (user === null) return;
+    await deleteAccountService(user.id);
     set({ user: null, isAuthenticated: false });
   },
   setRecovering: (isRecovering) => set({ isRecovering }),
