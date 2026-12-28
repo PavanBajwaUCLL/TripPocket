@@ -35,5 +35,5 @@ The status of a story goes from `ToDo` to `Doing`, `ReadyForTest` and `Done`.
 ## Differences from ADF Core
 
 - Three agents instead of eight, because one developer builds this app.
-- No Jira or Confluence. The input comes from `docs/idea.md`, the design and the developer.
+- No Jira or Confluence. The input comes from `IDEA.md`, the design and the developer.
 - The agents never commit and never run SQL on the database.

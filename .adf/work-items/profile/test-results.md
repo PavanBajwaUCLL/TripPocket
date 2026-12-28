@@ -38,7 +38,7 @@ On 28 December 2026 the student went through the test plan on a real iPhone with
 
 ## Not tested by the agent
 
-These steps are for the developer. They are in the chapter Profile of [docs/testing.md](../../../docs/testing.md).
+These steps are for the developer. They are in the chapter Profile of [the test plan](../../../testing/test-plan.md).
 
 1. Run the migration and delete a **test account** in the real Supabase. Check that its folder in the bucket `documents` is empty.
 2. 📱 Change the name and password.

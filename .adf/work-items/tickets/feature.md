@@ -1,7 +1,7 @@
 # Transport and tickets
 
 **Status:** approved by the developer
-**Sources:** the Transport & Tickets, Add Ticket, Ticket and Change QR code screens in the Figma design, `docs/idea.md`, and the way flights and hotels work in the app
+**Sources:** the Transport & Tickets, Add Ticket, Ticket and Change QR code screens in the Figma design, `IDEA.md`, and the way flights and hotels work in the app
 
 ## Goal
 

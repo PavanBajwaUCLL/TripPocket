@@ -49,7 +49,7 @@ On 28 December 2026 the student went through the test plan on a real iPhone with
 
 ## Not tested by the agent
 
-These steps are for the developer. They are in the chapters Hotels and Offline of [docs/testing.md](../../../docs/testing.md).
+These steps are for the developer. They are in the chapters Hotels and Offline of [the test plan](../../../testing/test-plan.md).
 
 1. 📱 Choose a date and then a time, change both, and save.
 2. 📱 Choose a photo and a PDF as confirmation, and open both.

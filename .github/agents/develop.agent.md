@@ -45,7 +45,7 @@ Your purpose is to build approved stories as working, readable code that fits th
 ## Required Outputs
 - Code and tests in the repository.
 - A migration in `supabase/migrations` when the database changes. It is safe to run twice and ends with a query that shows the result.
-- `README.md`, `docs/idea.md` and `docs/testing.md`, updated when they are no longer correct.
+- `README.md`, `IDEA.md` and `testing/test-plan.md`, updated when they are no longer correct.
 - `.adf/work-items/{work-item-id}/development-summary.md`, with for each story: what changed, which files, which tests cover which acceptance criteria, technical choices and known limits.
 - The status in the tracker of `feature.md`: `Doing` when you start and `ReadyForTest` when you finish.
 

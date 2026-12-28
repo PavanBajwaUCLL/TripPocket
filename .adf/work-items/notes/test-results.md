@@ -39,7 +39,7 @@ On 28 December 2026 the student went through the test plan on a real iPhone with
 
 ## Not tested by the agent
 
-These steps are for the developer. They are in the chapters Notes and Offline of [docs/testing.md](../../../docs/testing.md).
+These steps are for the developer. They are in the chapters Notes and Offline of [the test plan](../../../testing/test-plan.md).
 
 1. 📱 Leave a changed note with the back button, a swipe on iOS and the back button of Android.
 2. 📱 Write a long note with the keyboard open.

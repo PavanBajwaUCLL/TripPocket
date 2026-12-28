@@ -1,7 +1,7 @@
 # Notes
 
 **Status:** approved by the developer
-**Sources:** the Notes and Edit Note screens in the Figma design, `docs/idea.md`, and the way the other sections of a trip work in the app
+**Sources:** the Notes and Edit Note screens in the Figma design, `IDEA.md`, and the way the other sections of a trip work in the app
 
 ## Goal
 

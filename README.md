@@ -23,14 +23,22 @@
     </li>
     <li><a href="#public-link-and-login">Public Link and Login</a></li>
     <li><a href="#the-idea">The Idea</a></li>
-    <li><a href="#database">Database</a></li>
+    <li>
+      <a href="#database">Database</a>
+      <ul>
+        <li><a href="#files">Files</a></li>
+      </ul>
+    </li>
     <li>
       <a href="#getting-started">Getting Started</a>
       <ul>
         <li><a href="#prerequisites">Prerequisites</a></li>
         <li><a href="#installation">Installation</a></li>
+        <li><a href="#build-for-an-iphone">Build for an iPhone</a></li>
+        <li><a href="#agents">Agents</a></li>
       </ul>
     </li>
+    <li><a href="#testing">Testing</a></li>
     <li><a href="#usage">Usage</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="#acknowledgments">Acknowledgments</a></li>
@@ -42,7 +50,7 @@
 TripPocket is a mobile app that allows you to store all the digital information for a single trip in one central place. When traveling, you often have to search through apps
 and emails to find items such as a boarding pass, hotel reservation or train tickets. TripPocket brings all this information together in one well-organized app.
 
-TripPocket is made for iOS and Android with Expo. The same codebase also works in a browser, as a Progressive Web App (PWA) that can be installed on a phone.
+TripPocket is made for Android and iOS with Expo. The final version is delivered as an Android app, and the iOS build is used for testing. The same codebase also works in a browser, as a Progressive Web App (PWA) that can be installed on a phone.
 
 The app currently has:
 
@@ -58,7 +66,7 @@ The app currently has:
 * **Hotels** of a trip, with the check-in and check-out, a booking confirmation, and buttons to call or to get the route.
 * **Transport and tickets** of a trip, with one or more files for each ticket, such as a QR code or barcode.
 * **Camera**, to take a picture of a ticket. You can also choose a photo or file.
-* **Checklist** of a trip, to tick off what is packed or arranged.
+* **Checklist** of a trip, to tick off what is packed or arranged. Swipe an item to delete it.
 * **Notes** of a trip.
 * **Documents** of a trip: the files of all flights, hotels and tickets in one list, and other documents that you add.
 * **Timeline** of a trip, with the bookings of each day and your own plans in between.
@@ -90,7 +98,7 @@ The app currently has:
 
 ## The Idea
 
-The target audience, roadmap and competitors are described in [docs/idea.md](docs/idea.md).
+The target audience, roadmap and competitors are described in [IDEA.md](IDEA.md).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -115,6 +123,15 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 | `notes` | Notes of a trip |
 | `documents` | Documents that belong to no flight, hotel or ticket, such as a travel insurance |
 | `plans` | Own plans on the timeline, such as a dinner with friends |
+
+### Files
+
+Boarding passes, booking confirmations, tickets and documents are stored in the private Supabase bucket `documents`. Every user has their own folder, which nobody else can open.
+
+* A file can be **10 MB** at most. Most tickets and reservations are much smaller. The limit saves storage, and keeps uploading fast on slow internet.
+* PDF, JPG, PNG, WebP and HEIC are allowed.
+* The app checks the size and type before uploading, and the bucket checks them again.
+* The free plan of Supabase has 1 GB of storage for all users together.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -155,6 +172,8 @@ The project uses Expo SDK 52. The simulator and emulator get the right version o
 
 ### Build for an iPhone
 
+This is only for testing, because the final version is the Android app.
+
 You need a Mac with Xcode 26 and CocoaPods (`brew install cocoapods`). An app of Expo SDK 52 that is built with Xcode 27 does not start.
 
 1. Make the iOS project
@@ -167,23 +186,23 @@ You need a Mac with Xcode 26 and CocoaPods (`brew install cocoapods`). An app of
    npx expo run:ios --device --configuration Release
    ```
 
-### Tests
-
-* Unit tests of the functions for dates, trips, flights, hotels, tickets, checklists, notes, documents, the timeline and passwords
-  ```sh
-  npm test
-  ```
-* End-to-end tests with Cypress. Start the app first, and run Cypress in a second terminal
-  ```sh
-  npx expo start --web
-  npm run cypress:run
-  ```
-
-Cypress answers every Supabase request itself, so the tests never touch real data. The checklist for testing on a phone is in [docs/testing.md](docs/testing.md).
-
 ### Agents
 
 Three AI agents help to build this app: `features` describes a feature, `develop` builds it and `test` checks it. They are in [.github/agents](.github/agents), and what they write is in [.adf](.adf/README.md).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Testing
+
+| What | How | Where |
+| --- | --- | --- |
+| Unit tests | `npm test` (Vitest) | `src/**/*.test.ts` |
+| End-to-end tests | `npm run cypress:run` (Cypress, in a browser) | `cypress/e2e` |
+| On a phone | The steps of the [test plan](testing/test-plan.md) | `testing` |
+
+* **End-to-end tests:** start the app first with `npx expo start --web`, and run Cypress in a second terminal. Cypress answers every Supabase request itself, so the tests never touch real data.
+* **Test plan:** [testing/test-plan.md](testing/test-plan.md) goes through the whole app with one trip, step by step.
+* **Test files:** [testing/files](testing/files) has the boarding passes, reservations, tickets and documents that the plan uses, as PDFs and images with QR codes and barcodes. They are samples, not real tickets.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

@@ -1,7 +1,7 @@
 # Hotels
 
 **Status:** approved by the developer
-**Sources:** the Hotels and Add Hotel screens in the Figma design, `docs/idea.md`, and the way flights work in the app
+**Sources:** the Hotels and Add Hotel screens in the Figma design, `IDEA.md`, and the way flights work in the app
 
 ## Goal
 

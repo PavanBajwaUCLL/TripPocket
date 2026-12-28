@@ -43,7 +43,7 @@ Your purpose is to prove whether a feature does what its stories promise, and to
 
 ## Required Outputs
 - Tests in `src/**/*.test.ts` and `cypress/e2e`.
-- `docs/testing.md`, with a checklist for the new feature.
+- `testing/test-plan.md`, with steps for the new feature.
 - The status in the tracker of `feature.md`.
 - `.adf/work-items/{work-item-id}/test-results.md`, with:
   1. **Summary**: how many tests ran, passed and failed, and with which commands.

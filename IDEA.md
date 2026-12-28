@@ -44,7 +44,8 @@ An app where each trip has its own place for flights, hotels and documents, with
 - [x] Notes: add, edit and delete notes
 - [x] Timeline: view the trip day by day with all bookings, add, edit and delete own plans
 - [x] Profile: change your name and password, find help and delete your account
-- [ ] Native iOS and Android builds
+- [ ] Native Android build, the version that is delivered
+- [x] Native iOS build, only used to test on an iPhone
 
 ## Who are the competitors?
 

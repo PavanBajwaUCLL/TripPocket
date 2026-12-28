@@ -39,7 +39,7 @@ On 28 December 2026 the student went through the test plan on a real iPhone with
 
 ## Not tested by the agent
 
-These steps are for the developer. They are in the chapters Timeline and Offline of [docs/testing.md](../../../docs/testing.md).
+These steps are for the developer. They are in the chapters Timeline and Offline of [the test plan](../../../testing/test-plan.md).
 
 1. 📱 Scroll through the days of a long trip, also when it opens on today.
 2. 📱 Open a booking and go back with a swipe on iOS and the back button of Android.

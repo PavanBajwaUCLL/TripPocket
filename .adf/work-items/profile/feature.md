@@ -1,7 +1,7 @@
 # Profile
 
 **Status:** approved by the developer
-**Sources:** the Profile screen in the Figma design and `docs/idea.md`
+**Sources:** the Profile screen in the Figma design and `IDEA.md`
 
 ## Goal
 

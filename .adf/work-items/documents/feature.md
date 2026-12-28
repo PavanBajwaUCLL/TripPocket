@@ -1,7 +1,7 @@
 # Documents
 
 **Status:** approved by the developer
-**Sources:** the Documents screen in the Figma design, `docs/idea.md`, and the way flights, hotels and tickets keep their files
+**Sources:** the Documents screen in the Figma design, `IDEA.md`, and the way flights, hotels and tickets keep their files
 
 ## Goal
 

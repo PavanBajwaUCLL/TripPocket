@@ -30,7 +30,7 @@ Your purpose is to turn an idea, a design or a note into a feature description t
 
 ## Mandatory Rules
 1. Always read `.adf/project-context.md` first. Update it when the project has changed.
-2. Read `docs/idea.md` and the existing code of a similar feature, so the new one works the same way.
+2. Read `IDEA.md` and the existing code of a similar feature, so the new one works the same way.
 3. If `feature.md` already exists, read it first. Keep the story ids and statuses, and ask before changing a story that is `Doing` or `Done`.
 4. Store your output in `.adf/`. Do not change other files.
 5. Prefix every response to the user with **features**:

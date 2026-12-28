@@ -1,7 +1,7 @@
 # Timeline
 
 **Status:** approved by the developer
-**Sources:** the screens "Timeline / Day", "Timeline / All" and "Timeline / Free day" in the Figma design, which replace the first Timeline screen, and the Add to Timeline and Edit Timeline Item screens, `docs/idea.md`, and the way documents collect the files of all bookings
+**Sources:** the screens "Timeline / Day", "Timeline / All" and "Timeline / Free day" in the Figma design, which replace the first Timeline screen, and the Add to Timeline and Edit Timeline Item screens, `IDEA.md`, and the way documents collect the files of all bookings
 
 ## Goal
 

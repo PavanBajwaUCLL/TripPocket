@@ -41,7 +41,7 @@ On 28 December 2026 the student went through the test plan on a real iPhone with
 
 ## Not tested by the agent
 
-These steps are for the developer. They are in the chapters Documents and Offline of [docs/testing.md](../../../docs/testing.md).
+These steps are for the developer. They are in the chapters Documents and Offline of [the test plan](../../../testing/test-plan.md).
 
 1. 📱 Open a photo and a PDF from the list.
 2. 📱 Add a document with the photos, the camera and the files.

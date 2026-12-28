@@ -38,7 +38,7 @@ On 28 December 2026 the student went through the test plan on a real iPhone with
 
 ## Not tested by the agent
 
-These steps are for the developer. They are in the chapters Checklist and Offline of [docs/testing.md](../../../docs/testing.md).
+These steps are for the developer. They are in the chapters Checklist and Offline of [the test plan](../../../testing/test-plan.md).
 
 1. 📱 Add several items with the keyboard open, and tap the plus button.
 2. 📱 Open the checklist in airplane mode.
