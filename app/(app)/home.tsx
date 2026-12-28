@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useState } from 'react';
-import { Image, Pressable, StyleSheet } from 'react-native';
+import { Image, InteractionManager, Pressable, StyleSheet } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { FormError } from '@/components/auth/FormError';
 import { OfflineNotice } from '@/components/OfflineNotice';
@@ -92,7 +92,11 @@ export default function HomeScreen() {
   useFocusEffect(
     useCallback(() => {
       run(loadTrips).then(() => {
-        if (!isOffline) saveForOffline();
+        if (isOffline) return;
+        // Waits for the animation between the screens.
+        InteractionManager.runAfterInteractions(() => {
+          saveForOffline();
+        });
       });
     }, [isOffline, loadTrips, run]),
   );
@@ -117,7 +121,7 @@ export default function HomeScreen() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Profile"
-          onPress={() => router.replace('/profile')}
+          onPress={() => router.navigate('/profile')}
           style={({ pressed }) => [
             styles.profileButton,
             pressed && styles.pressed,

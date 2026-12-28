@@ -7,7 +7,7 @@ import { hasCompletedOnboarding } from '@/services';
 import { useAuthStore } from '@/state/useAuthStore';
 import { colors } from '@/theme';
 
-const SPLASH_DURATION_MS = 1500;
+const SPLASH_DURATION_MS = 700;
 
 export default function SplashScreen() {
   const { isAuthenticated, isReady } = useAuthStore();

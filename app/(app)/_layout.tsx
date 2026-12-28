@@ -24,6 +24,7 @@ export default function AppLayout() {
       screenOptions={({ route }) => ({
         // Tabs switch instantly, screens on top of them slide in.
         animation: TAB_ROUTES.includes(route.name) ? 'none' : 'default',
+        gestureEnabled: !TAB_ROUTES.includes(route.name),
         headerShown: false,
       })}
     />

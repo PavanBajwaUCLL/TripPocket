@@ -8,6 +8,7 @@ import {
 import { isOffline } from '../services/networkService';
 import { readSaved, save } from '../services/savedDataService';
 import type { Trip, TripInput } from '../types/Trip';
+import { isSame } from '../utils/isSame';
 import { useAuthStore } from './useAuthStore';
 
 interface TripState {
@@ -40,7 +41,8 @@ export const useTripStore = create<TripState>((set, get) => ({
     if (get().trips !== null && (await isOffline())) return;
 
     const trips = await getTripsService();
-    if (isSameUser()) set({ trips });
+    // Nothing is drawn again when nothing has changed.
+    if (isSameUser() && !isSame(get().trips, trips)) set({ trips });
   },
   createTrip: async (input) => {
     const trip = await createTripService(input);

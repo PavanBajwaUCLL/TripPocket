@@ -1,6 +1,7 @@
 import type { StoreApi } from 'zustand';
 import { isOffline } from '../services/networkService';
 import { readSaved, save } from '../services/savedDataService';
+import { isSame } from '../utils/isSame';
 import { useAuthStore } from './useAuthStore';
 import { useTripStore } from './useTripStore';
 
@@ -51,7 +52,10 @@ export function createTripItems<Item extends { id: string }>({
 
       const items = await fetchItems(tripId);
       // Ignore an answer that arrives after switching accounts.
-      if (userId === getUserId()) change(tripId, () => items);
+      if (userId !== getUserId()) return;
+      // Nothing is drawn again when nothing has changed.
+      if (isSame(getItems()[tripId], [...items].sort(compare))) return;
+      change(tripId, () => items);
     },
     /** Loads the items of every trip, to have them without internet. */
     loadAll: async () => {
@@ -62,7 +66,7 @@ export function createTripItems<Item extends { id: string }>({
       (useTripStore.getState().trips ?? []).forEach(({ id }) => {
         items[id] = (all[id] ?? []).sort(compare);
       });
-      setItems(items);
+      if (!isSame(getItems(), items)) setItems(items);
     },
     add: (tripId: string, item: Item) => change(tripId, (items) => [...items, item]),
     replace: (tripId: string, item: Item) =>

@@ -21,7 +21,8 @@ export function BottomNav({ active }: BottomNavProps) {
             ? require('../../assets/images/icons/home-active.png')
             : require('../../assets/images/icons/home-inactive.png')
         }
-        onPress={() => router.replace('/home')}
+        // Home stays open below Profile, so going back to it is instant.
+        onPress={() => active !== 'trips' && router.dismissTo('/home')}
       />
       <NavItem
         label="Profile"
@@ -31,7 +32,7 @@ export function BottomNav({ active }: BottomNavProps) {
             ? require('../../assets/images/icons/nav-user-active.png')
             : require('../../assets/images/icons/user-inactive.png')
         }
-        onPress={() => router.replace('/profile')}
+        onPress={() => active !== 'profile' && router.navigate('/profile')}
       />
       <View style={styles.newTripRow} pointerEvents="box-none">
         <Pressable
