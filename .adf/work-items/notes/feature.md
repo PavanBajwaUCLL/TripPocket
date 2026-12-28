@@ -22,7 +22,7 @@ Travelers write down small things in chats, emails and other apps: an address, a
 ## Screens
 
 **Notes**, opened with the Notes tile on a trip
-- The title is "Notes", with "Tap the pencil to edit a note" below it.
+- The title is "Notes", with "Little things worth remembering" below it.
 - Each note shows its title, its whole text with the lines as typed, and a pencil.
 - The "Add note" button is at the bottom.
 - Empty: "No notes yet", with a short explanation. Loading: grey placeholders. Error: a message with "Try again".
@@ -126,3 +126,4 @@ The developer approved these answers on 28 December 2026.
 | OQ-2 | Does the list show the whole note, or only the first lines? | The whole note, like in the design, so you never have to open the form to read it |
 | OQ-3 | In which order are the notes? | The order in which you added them, so a note stays in its place after a change |
 | OQ-4 | Do we warn you when you leave without saving? The other forms do not | Yes, only for notes, because a note can be long |
+| OQ-5 | The design says "Tap the pencil to edit a note". Do we keep that? | No, that sounds like a manual. The texts in the app are friendly and do not explain buttons |

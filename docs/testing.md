@@ -140,10 +140,23 @@ A step marked with 📱 can only be tested on a phone or simulator.
 3. 📱 Change a note and swipe back on iOS. You stay on the screen. The back button of Android shows the question.
 4. Open a note and leave without a change. You see no question.
 
+## Documents
+
+**Files of your bookings**
+1. Upload a boarding pass, a booking confirmation and a ticket file. All of them are under From your bookings, without adding them again.
+2. Tap each one. 📱 A photo and a PDF both open large in the app.
+3. Replace a file at its hotel. The list opens the new one.
+4. The Documents row on the trip shows the right number.
+
+**Your own documents**
+1. Add a document without a name and file. The app explains what is missing.
+2. Add a travel insurance. 📱 Try the photos, the camera and the files. It is under Added by you, with a pencil.
+3. Change its name, replace its file and delete it.
+
 ## Offline 📱
 
 1. Open Home with internet and wait a moment.
 2. Turn on airplane mode, close the app and open it again. You are still signed in and see your trips.
-3. Open a flight and its boarding pass, a hotel and its confirmation, and a ticket with its files. Both photos and PDFs open.
+3. Open a flight and its boarding pass, a hotel and its confirmation, a ticket with its files, and the documents. Both photos and PDFs open.
 4. Try to edit a flight and to tick off an item on the checklist. You see "No connection" and nothing changes.
 5. Turn airplane mode off. The offline message disappears.
