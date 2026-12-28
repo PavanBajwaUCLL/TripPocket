@@ -16,7 +16,8 @@ What every agent must know about TripPocket. Keep it short, and link to other do
 - Flights: list, add, edit and delete, with stops.
 - Boarding passes: a PDF or image and a seat for each traveler on each flight.
 - Hotels: list, add, edit and delete, with a booking confirmation, and links to call or navigate.
-- Trips, flights, hotels and their files can be viewed without internet. Changes need internet.
+- Transport and tickets: list, add, edit and delete, with one or more files for each ticket, such as a QR code or barcode.
+- Trips, flights, hotels, tickets and their files can be viewed without internet. Changes need internet.
 
 The sections that are not built yet are visible on the trip, but cannot be opened. The roadmap in `docs/idea.md` shows what is left.
 
@@ -44,7 +45,7 @@ Screen (app/) → Store (src/state) → Service (src/services) → Supabase (lib
 | `src/types` | Shared types |
 | `supabase/migrations` | SQL, run by hand in the SQL Editor in the order of the file names |
 
-Flights are the best example of a complete feature: `app/(app)/trips/[id]/flights`, `useFlightStore.ts` and `flightService.ts`. Hotels are a simpler example. The stores of all sections share `src/state/tripItems.ts`.
+Flights are the best example of a complete feature: `app/(app)/trips/[id]/flights`, `useFlightStore.ts` and `flightService.ts`. Hotels are a simpler example, and tickets are an example with several files. The stores of all sections share `src/state/tripItems.ts`.
 
 ## Rules
 
@@ -54,6 +55,7 @@ Flights are the best example of a complete feature: `app/(app)/trips/[id]/flight
 - Files are stored in a folder with the id of the user. They are removed when the row that uses them is deleted.
 - Times on a ticket are the local time of the place, stored without a time zone.
 - The date picker keeps its earliest and latest date on iOS when it is used again, so `DateField` does not set them there.
+- iOS cannot open the photos, camera or another dialog while a `Modal` is closing. `FileSourceSheet` waits for `onDismiss`.
 - Percentages in absolutely positioned elements ignore the padding of the parent on native, unlike on web.
 - A new screen with an id in its path also needs a rewrite in `vercel.json`.
 - Work happens on the branch `dev`. The developer makes every commit, with a message in English.

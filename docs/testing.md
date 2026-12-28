@@ -89,10 +89,35 @@ A step marked with 📱 can only be tested on a phone or simulator.
 1. Tap the phone number. Your phone offers to call it. This does not work in the iOS simulator.
 2. Tap the address. The route opens in Apple Maps on iOS and in Google Maps on Android.
 
+## Transport and tickets
+
+**Add a ticket**
+1. Tap save on an empty form. The name and date explain what is missing.
+2. Choose Transport and fill in only From. You cannot save until To is filled in too.
+3. Save a train with a route. It is under Transport, and the list shows the route.
+4. Save a museum with a file. It is under Tickets & reservations, and the list shows "1 file".
+5. The Transport and Tickets tiles on the trip show the right numbers.
+
+**Show and change a ticket file**
+1. Open a ticket. The image is on the screen, and tapping it opens it large. 📱 A photo and a PDF both open in the app.
+2. Tap Change file. 📱 Upload from photos and Choose a file both open after the sheet closes.
+3. 📱 Tap Scan with camera on a real phone and take a picture. The picture is the new file.
+4. 📱 Do not allow the camera. The app explains how to allow it. In the iOS simulator, it says that the camera does not work.
+5. Tap Remove current file and then Cancel. The file is still there. Confirm, and only the ticket is left.
+
+**Several files**
+1. Tap Add file, choose a file and fill in a name. The new file is selected.
+2. Switch between the files. Each one shows its own image or PDF.
+3. Tap the selected name to change or remove it. The other files stay the same.
+
+**Edit and delete a ticket**
+1. Tap Edit details, change the type and save. The ticket is in the other group.
+2. Tap Delete ticket and then Cancel. The ticket is still there. Confirm, and it is gone.
+
 ## Offline 📱
 
 1. Open Home with internet and wait a moment.
 2. Turn on airplane mode, close the app and open it again. You are still signed in and see your trips.
-3. Open a flight and its boarding pass, and a hotel and its confirmation. Both photos and PDFs open.
+3. Open a flight and its boarding pass, a hotel and its confirmation, and a ticket with its files. Both photos and PDFs open.
 4. Try to edit a flight. You see "No connection" and nothing changes.
 5. Turn airplane mode off. The offline message disappears.

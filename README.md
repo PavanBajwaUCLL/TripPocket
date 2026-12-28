@@ -56,7 +56,8 @@ The app currently has:
 * **Flights** of a trip, to add, edit and delete flights. A flight can have one or more stops.
 * **Boarding pass** for each traveler on each flight, uploaded as a PDF or image to private Supabase storage.
 * **Hotels** of a trip, with the check-in and check-out, a booking confirmation, and buttons to call or to get the route.
-* **Offline**: trips, flights, hotels and their files are saved on the device, so you can view them without internet. In a browser this does not include the files.
+* **Transport and tickets** of a trip, with one or more files for each ticket, such as a QR code or barcode.
+* **Offline**: trips, flights, hotels, tickets and their files are saved on the device, so you can view them without internet. In a browser this does not include the files.
 * **Profile screen**, with your name, email and sign out.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -103,6 +104,8 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 | `flight_stops` | Stops of a flight, with the details of the next departure |
 | `boarding_passes` | Seat and file of each traveler on each flight |
 | `hotels` | Hotels of a trip, with the booking confirmation |
+| `tickets` | Transport, museums, events and other reservations of a trip |
+| `ticket_files` | Files of a ticket, such as a QR code or barcode for each traveler |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -140,7 +143,7 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 
 ### Tests
 
-* Unit tests of the functions for dates, trips, flights and passwords
+* Unit tests of the functions for dates, trips, flights, hotels, tickets and passwords
   ```sh
   npm test
   ```

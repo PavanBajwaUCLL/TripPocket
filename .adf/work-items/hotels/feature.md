@@ -174,4 +174,4 @@ The developer answered these questions on 27 December 2026.
 | OQ-3 | The design shows a note, but the form has no field for it. Do we add one? | Yes, an optional "Note" field |
 | OQ-4 | Can a hotel be outside the dates of the trip? | No. A night before you leave also belongs to the trip, so the trip has to start earlier |
 | OQ-5 | Can you tap the phone number and address? | Yes, to call or to get the route in Apple Maps on iOS and Google Maps on Android |
-| OQ-6 | What happens with two hotels on the same night? Found while testing | Proposed: warn, but allow it, because a family can be spread over two hotels. To be confirmed by the developer |
+| OQ-6 | What happens with two hotels on the same night? Found while testing | Warn, but allow it, because a family can be spread over two hotels |
