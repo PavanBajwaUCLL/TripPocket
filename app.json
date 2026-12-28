@@ -29,7 +29,12 @@
       "expo-font",
       "expo-asset",
       "expo-sqlite",
-      ["expo-secure-store", { "faceIDPermission": false }],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
       [
         "expo-splash-screen",
         {
@@ -49,6 +54,15 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "e58e9064-84f5-437c-819f-681cfda2c851"
+      }
+    },
+    "owner": "pavanbajwaucll"
   }
 }
