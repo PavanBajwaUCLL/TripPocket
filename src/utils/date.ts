@@ -66,3 +66,19 @@ export function formatDateRange(start: string, end: string): string {
   const first = isSameMonth ? parseDate(start).getDate() : formatDate(start);
   return `${first} – ${formatDate(end)}`;
 }
+
+/** "15 April · 15:00", or only the date when the time is not known. */
+export function formatMoment(date: string, time: string | null): string {
+  return time === null ? formatDate(date) : `${formatDate(date)} · ${time}`;
+}
+
+/** What is wrong with a date outside the trip. A date that is not chosen yet is fine. */
+export function getTripDateError(
+  date: string | undefined,
+  trip: { startDate: string; endDate: string },
+): string | undefined {
+  if (date === undefined || (date >= trip.startDate && date <= trip.endDate)) {
+    return undefined;
+  }
+  return `Your trip is ${formatDateRange(trip.startDate, trip.endDate)}.`;
+}

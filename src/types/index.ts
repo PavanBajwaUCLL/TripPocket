@@ -12,4 +12,11 @@ export type {
 } from './Flight';
 export type { Hotel, HotelInput } from './Hotel';
 export type { PickedFile } from './PickedFile';
+export type {
+  Ticket,
+  TicketFile,
+  TicketFileInput,
+  TicketInput,
+  TicketType,
+} from './Ticket';
 export type { Trip, TripInput, TripItemType } from './Trip';

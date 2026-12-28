@@ -67,6 +67,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 42,
   },
-  badge: { alignSelf: 'center' },
+  badge: { alignSelf: 'center', maxWidth: '50%' },
   text: { flex: 1, gap: spacing.hairline },
 });

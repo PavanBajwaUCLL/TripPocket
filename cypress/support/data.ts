@@ -78,6 +78,34 @@ export function createHotel(name: string, start: number, end: number, values: ob
   };
 }
 
+/** A museum ticket of the trip to Japan. Only the required fields are filled in. */
+export function createTicket(name: string, day: number, values: object = {}) {
+  return {
+    id: `ticket-${name.toLowerCase().replace(/ /g, '-')}`,
+    trip_id: 'trip-japan',
+    type: 'museum',
+    name,
+    date: inDays(day),
+    time: null,
+    from_place: '',
+    to_place: '',
+    reservation_number: '',
+    ...values,
+  };
+}
+
+/** A file of a ticket. It is an image unless the path says something else. */
+export function createTicketFile(ticketId: string, position: number, values: object = {}) {
+  return {
+    id: `file-${position}`,
+    ticket_id: ticketId,
+    name: '',
+    file_path: `user-1/file-${position}.png`,
+    created_at: `2026-01-01T00:00:0${position}`,
+    ...values,
+  };
+}
+
 export const PDF = {
   contents: Cypress.Buffer.from('%PDF-1.4 test'),
   fileName: 'boarding-pass.pdf',

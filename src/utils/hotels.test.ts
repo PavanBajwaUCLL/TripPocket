@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Hotel } from '../types';
+import { formatMoment } from './date';
 import {
   compareHotels,
-  formatStayMoment,
   getCurrentHotel,
   getHotelSummary,
   getOverlappingHotels,
@@ -95,8 +95,8 @@ describe('getOverlappingHotels', () => {
 
 describe('texts of a hotel', () => {
   it('leaves out a time that is not known', () => {
-    expect(formatStayMoment('2030-04-15', '15:00')).toBe('15 April 2030 · 15:00');
-    expect(formatStayMoment('2030-04-15', null)).toBe('15 April 2030');
+    expect(formatMoment('2030-04-15', '15:00')).toBe('15 April 2030 · 15:00');
+    expect(formatMoment('2030-04-15', null)).toBe('15 April 2030');
   });
 
   it('leaves out an empty reservation number', () => {

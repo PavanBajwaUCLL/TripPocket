@@ -8,12 +8,18 @@ import { colors, spacing } from '../theme';
 interface FilePreviewProps {
   /** Path of the stored file, null when there is none yet. */
   path: string | null;
+  emptyIcon?: React.ComponentProps<typeof Icon>['name'];
   emptyLabel: string;
   openLabel: string;
 }
 
 /** Shows a stored image or PDF. Tap to open it large. */
-export function FilePreview({ path, emptyLabel, openLabel }: FilePreviewProps) {
+export function FilePreview({
+  path,
+  emptyIcon = 'qr-code-outline',
+  emptyLabel,
+  openLabel,
+}: FilePreviewProps) {
   const { url, error } = useFileUrl(path);
   const isPdf = path?.endsWith('.pdf') ?? false;
   const { open, openError, viewer } = useOpenFile(url, isPdf);
@@ -21,7 +27,7 @@ export function FilePreview({ path, emptyLabel, openLabel }: FilePreviewProps) {
   if (path === null || error !== undefined) {
     return (
       <View style={[styles.box, styles.empty]}>
-        <Icon name="qr-code-outline" size={28} color={colors.muted} />
+        <Icon name={emptyIcon} size={28} color={colors.muted} />
         <Text size="bodyTight" color={colors.muted} align="center">
           {error ?? emptyLabel}
         </Text>

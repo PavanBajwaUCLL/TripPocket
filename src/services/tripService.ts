@@ -1,12 +1,14 @@
 import { supabase } from '../../lib/supabase';
+import type { TicketType } from '../types/Ticket';
 import type { Trip, TripInput } from '../types/Trip';
 import { FileError, removeFiles } from './fileService';
 import { getFilePaths, getFlights } from './flightService';
 import { getHotelFilePaths, getHotels } from './hotelService';
 import { requireInternet } from './networkService';
+import { getTicketFilePaths, getTickets } from './ticketService';
 
 const TRIP_COLUMNS =
-  'id, name, destination, start_date, end_date, flights(id), hotels(id)';
+  'id, name, destination, start_date, end_date, flights(id), hotels(id), tickets(type)';
 
 interface TripRow {
   id: string;
@@ -16,16 +18,23 @@ interface TripRow {
   end_date: string;
   flights: { id: string }[];
   hotels: { id: string }[];
+  tickets: { type: TicketType }[];
 }
 
 function toTrip(row: TripRow): Trip {
+  const rides = row.tickets.filter(({ type }) => type === 'transport').length;
   return {
     id: row.id,
     name: row.name,
     destination: row.destination,
     startDate: row.start_date,
     endDate: row.end_date,
-    itemCounts: { flight: row.flights.length, hotel: row.hotels.length },
+    itemCounts: {
+      flight: row.flights.length,
+      hotel: row.hotels.length,
+      transport: rides,
+      ticket: row.tickets.length - rides,
+    },
   };
 }
 
@@ -76,10 +85,18 @@ export async function updateTrip(id: string, trip: TripInput): Promise<Trip> {
 
 /** The database also deletes everything that belongs to the trip. */
 export async function deleteTrip(id: string): Promise<void> {
-  const [flights, hotels] = await Promise.all([getFlights(id), getHotels(id)]);
+  const [flights, hotels, tickets] = await Promise.all([
+    getFlights(id),
+    getHotels(id),
+    getTickets(id),
+  ]);
   const { error } = await supabase.from('trips').delete().eq('id', id);
   if (error) throw error;
-  await removeFiles([...flights.flatMap(getFilePaths), ...getHotelFilePaths(hotels)]);
+  await removeFiles([
+    ...flights.flatMap(getFilePaths),
+    ...getHotelFilePaths(hotels),
+    ...tickets.flatMap(getTicketFilePaths),
+  ]);
 }
 
 export function getDataErrorMessage(error: unknown): string {

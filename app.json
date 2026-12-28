@@ -30,8 +30,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "TripPocket uses your photos to add boarding passes to a flight.",
-          "cameraPermission": false,
+          "photosPermission": "TripPocket uses your photos to add boarding passes, reservations and tickets to a trip.",
+          "cameraPermission": "TripPocket uses the camera to take a picture of a ticket.",
           "microphonePermission": false
         }
       ]

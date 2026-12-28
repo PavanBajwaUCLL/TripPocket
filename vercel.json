@@ -43,6 +43,26 @@
     {
       "source": "/trips/:id/hotels/:hotelId",
       "destination": "/trips/[id]/hotels/[hotelId]"
+    },
+    {
+      "source": "/trips/:id/tickets",
+      "destination": "/trips/[id]/tickets"
+    },
+    {
+      "source": "/trips/:id/tickets/new",
+      "destination": "/trips/[id]/tickets/new"
+    },
+    {
+      "source": "/trips/:id/tickets/:ticketId",
+      "destination": "/trips/[id]/tickets/[ticketId]"
+    },
+    {
+      "source": "/trips/:id/tickets/:ticketId/edit",
+      "destination": "/trips/[id]/tickets/[ticketId]/edit"
+    },
+    {
+      "source": "/trips/:id/tickets/:ticketId/file",
+      "destination": "/trips/[id]/tickets/[ticketId]/file"
     }
   ]
 }

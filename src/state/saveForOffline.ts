@@ -1,16 +1,18 @@
 import { saveFilesOnDevice } from '../services/fileService';
 import { getFilePaths } from '../services/flightService';
 import { getHotelFilePaths } from '../services/hotelService';
+import { getTicketFilePaths } from '../services/ticketService';
 import { getTripPhase } from '../utils/trips';
 import { useFlightStore } from './useFlightStore';
 import { useHotelStore } from './useHotelStore';
+import { useTicketStore } from './useTicketStore';
 import { useTripStore } from './useTripStore';
 
 let isSaving = false;
 
 /**
- * Saves all flights and hotels, and the files of trips that are not over yet, so
- * they also open without internet when you never looked at them before.
+ * Saves all flights, hotels and tickets, and the files of trips that are not over
+ * yet, so they also open without internet when you never looked at them before.
  */
 export async function saveForOffline(): Promise<void> {
   if (isSaving) return;
@@ -19,14 +21,17 @@ export async function saveForOffline(): Promise<void> {
     await Promise.all([
       useFlightStore.getState().loadAllFlights(),
       useHotelStore.getState().loadAllHotels(),
+      useTicketStore.getState().loadAllTickets(),
     ]);
     const { flightsByTrip } = useFlightStore.getState();
     const { hotelsByTrip } = useHotelStore.getState();
+    const { ticketsByTrip } = useTicketStore.getState();
     const paths = (useTripStore.getState().trips ?? [])
       .filter((trip) => getTripPhase(trip) !== 'past')
       .flatMap(({ id }) => [
         ...(flightsByTrip[id] ?? []).flatMap(getFilePaths),
         ...getHotelFilePaths(hotelsByTrip[id] ?? []),
+        ...(ticketsByTrip[id] ?? []).flatMap(getTicketFilePaths),
       ]);
     await saveFilesOnDevice(paths);
   } catch (error) {

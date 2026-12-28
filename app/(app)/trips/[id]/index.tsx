@@ -62,6 +62,9 @@ export default function TripScreen() {
     return count === 0 ? `No ${singular}s yet` : formatCount(count, singular);
   };
 
+  // Both tiles are on the same screen in the design.
+  const openTickets = () => router.push(`/trips/${id}/tickets`);
+
   return (
     <Screen padding="none" backgroundColor={colors.white}>
       <StatusBar style="light" />
@@ -101,12 +104,14 @@ export default function TripScreen() {
               icon="train-outline"
               title="Transport"
               subtitle={describe('transport', 'ride')}
+              onPress={openTickets}
             />
             <TripSectionCard
               variant="tile"
               icon="ticket-outline"
               title="Tickets"
               subtitle={describe('ticket', 'ticket')}
+              onPress={openTickets}
             />
           </View>
           <View style={styles.tiles}>

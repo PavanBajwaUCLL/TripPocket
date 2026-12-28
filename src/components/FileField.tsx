@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { FormError } from './auth/FormError';
+import { FileSourceSheet } from './FileSourceSheet';
 import { Icon, Text } from './primitives';
+import { FileError } from '../services';
 import { colors, spacing } from '../theme';
 import type { PickedFile } from '../types';
 import { pickFile } from '../utils/pickFile';
@@ -11,6 +13,9 @@ interface FileFieldProps {
   name: string;
   /** Shown below the label when there is no file yet. */
   hint?: string;
+  icon?: React.ComponentProps<typeof Icon>['name'];
+  /** Also offers to take a picture. */
+  withCamera?: boolean;
   /** The path of a saved file, or a file that is uploaded when the form is saved. */
   value: string | PickedFile | null;
   onChange: (value: PickedFile | null) => void;
@@ -21,20 +26,27 @@ interface FileFieldProps {
 export function FileField({
   name,
   hint = 'PDF or image · optional',
+  icon = 'push-outline',
+  withCamera = false,
   value,
   onChange,
   testID,
 }: FileFieldProps) {
   const [error, setError] = useState<string>();
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
   const label = value === null ? `Upload ${name}` : `Replace ${name}`;
 
-  const choose = async () => {
+  const choose = async (pick: () => Promise<PickedFile | undefined>) => {
     setError(undefined);
     try {
-      const file = await pickFile(label);
+      const file = await pick();
       if (file) onChange(file);
-    } catch {
-      setError('This file could not be opened. Please try again.');
+    } catch (cause) {
+      setError(
+        cause instanceof FileError
+          ? cause.message
+          : 'This file could not be opened. Please try again.',
+      );
     }
   };
 
@@ -49,13 +61,15 @@ export function FileField({
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`${label}, ${getDescription()}`}
-          onPress={choose}
+          onPress={() =>
+            withCamera ? setIsSheetOpen(true) : choose(() => pickFile(label))
+          }
           style={({ pressed }) => [styles.choose, pressed && styles.pressed]}
           testID={testID}
         >
           <View style={styles.icon}>
             <Icon
-              name={value === null ? 'push-outline' : 'checkmark'}
+              name={value === null ? icon : 'checkmark'}
               size={22}
               color={colors.primary}
             />
@@ -84,6 +98,14 @@ export function FileField({
         )}
       </View>
       <FormError message={error} />
+      {withCamera && (
+        <FileSourceSheet
+          title={label}
+          visible={isSheetOpen}
+          onClose={() => setIsSheetOpen(false)}
+          onChoose={choose}
+        />
+      )}
     </>
   );
 }

@@ -7,7 +7,8 @@ import { FormRow } from './FormRow';
 import { Text } from './primitives';
 import { colors, spacing } from '../theme';
 import type { Hotel } from '../types';
-import { formatStayMoment, getPhoneUrl, getRouteUrl } from '../utils/hotels';
+import { formatMoment } from '../utils/date';
+import { getPhoneUrl, getRouteUrl } from '../utils/hotels';
 
 interface HotelCardProps {
   hotel: Hotel;
@@ -40,12 +41,12 @@ export function HotelCard({ hotel, onEdit }: HotelCardProps) {
       <FormRow>
         <Detail
           label="Check-in"
-          value={formatStayMoment(hotel.checkInDate, hotel.checkInTime)}
+          value={formatMoment(hotel.checkInDate, hotel.checkInTime)}
           numberOfLines={2}
         />
         <Detail
           label="Check-out"
-          value={formatStayMoment(hotel.checkOutDate, hotel.checkOutTime)}
+          value={formatMoment(hotel.checkOutDate, hotel.checkOutTime)}
           numberOfLines={2}
         />
       </FormRow>

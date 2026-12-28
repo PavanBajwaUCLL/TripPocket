@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Raise the version when the shape of the saved data changes.
-const PREFIX = 'trippocket.saved.v2.';
+const PREFIX = 'trippocket.saved.v3.';
 
 /** Reads data that was saved on the device for use without internet. */
 export async function readSaved<T>(key: string): Promise<T | null> {

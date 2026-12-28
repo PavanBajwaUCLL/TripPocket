@@ -3,6 +3,7 @@ import {
   formatDate,
   formatDateRange,
   fromTimestamp,
+  getTripDateError,
   parseDate,
   parseTime,
   toDateString,
@@ -70,5 +71,17 @@ describe('formatDateRange', () => {
     ['2027-12-28', '2028-01-04', '28 December – 4 January 2028'],
   ])('from %s to %s', (start, end, expected) => {
     expect(formatDateRange(start, end)).toBe(expected);
+  });
+});
+
+describe('getTripDateError', () => {
+  const trip = { startDate: '2030-04-14', endDate: '2030-04-28' };
+
+  it.each([undefined, '2030-04-14', '2030-04-28'])('accepts %s', (date) => {
+    expect(getTripDateError(date, trip)).toBeUndefined();
+  });
+
+  it.each(['2030-04-13', '2030-04-29'])('refuses %s', (date) => {
+    expect(getTripDateError(date, trip)).toBe('Your trip is 14 – 28 April 2030.');
   });
 });

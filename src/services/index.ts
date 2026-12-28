@@ -5,4 +5,5 @@ export * from './hotelService';
 export * from './itemService';
 export * from './networkService';
 export * from './onboardingService';
+export * from './ticketService';
 export * from './tripService';

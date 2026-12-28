@@ -3,7 +3,14 @@
  * change real data and need no password. Only used by the tests.
  */
 type Row = Record<string, any>;
-type TableName = 'trips' | 'flights' | 'flight_stops' | 'boarding_passes' | 'hotels';
+type TableName =
+  | 'trips'
+  | 'flights'
+  | 'flight_stops'
+  | 'boarding_passes'
+  | 'hotels'
+  | 'tickets'
+  | 'ticket_files';
 
 export interface FakeSupabase extends Record<TableName, Row[]> {
   users: Row[];
@@ -32,12 +39,14 @@ const CHILDREN: Partial<Record<TableName, [TableName, string][]>> = {
   trips: [
     ['flights', 'trip_id'],
     ['hotels', 'trip_id'],
+    ['tickets', 'trip_id'],
   ],
   flights: [
     ['flight_stops', 'flight_id'],
     ['boarding_passes', 'flight_id'],
   ],
   flight_stops: [['boarding_passes', 'stop_id']],
+  tickets: [['ticket_files', 'ticket_id']],
 };
 
 function toUser(user: Row) {
@@ -87,6 +96,8 @@ export function startFakeSupabase(data: Partial<FakeSupabase> = {}): FakeSupabas
     flight_stops: [],
     boarding_passes: [],
     hotels: [],
+    tickets: [],
+    ticket_files: [],
     files: [],
     failing: [],
     isOffline: false,

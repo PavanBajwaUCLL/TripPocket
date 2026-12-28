@@ -1,4 +1,10 @@
-import { createHotel, createTrip, createTripWithFlight, inDays } from '../support/data';
+import {
+  createHotel,
+  createTicket,
+  createTrip,
+  createTripWithFlight,
+  inDays,
+} from '../support/data';
 import { startFakeSupabase } from '../support/fakeSupabase';
 
 describe('Offline', () => {
@@ -66,6 +72,40 @@ describe('Offline', () => {
     cy.byTestId('save-button').click();
     cy.see('No connection. Check your internet and try again.');
     cy.then(() => expect(db.hotels[0].check_out_date).to.equal(inDays(10)));
+  });
+
+  it('shows tickets that you never opened before', () => {
+    const db = startFakeSupabase({
+      trips: [createTrip('Japan', 5, 19)],
+      tickets: [createTicket('Art museum', 7, { reservation_number: 'AM-1' })],
+    });
+    cy.login();
+    cy.see('Japan');
+    cy.window().should((window) => {
+      const saved = Object.entries(window.localStorage).some(
+        ([key, value]) => key.endsWith('.tickets') && value.includes('AM-1'),
+      );
+      expect(saved).to.equal(true);
+    });
+
+    cy.then(() => {
+      db.isOffline = true;
+    });
+    cy.visit('/home', {
+      onBeforeLoad: (window) => {
+        Object.defineProperty(window.navigator, 'onLine', { get: () => false });
+      },
+    });
+    cy.byTestId('trip-card').click();
+    cy.byTestId('section-tickets').click();
+    cy.byTestId('ticket-row').click();
+    cy.byTestId('ticket-card').should('contain', 'AM-1');
+
+    cy.byTestId('edit-details-button').click();
+    cy.fill('name-input', 'Other name');
+    cy.byTestId('save-button').click();
+    cy.see('No connection. Check your internet and try again.');
+    cy.then(() => expect(db.tickets[0].name).to.equal('Art museum'));
   });
 
   it('removes the saved data after signing out', () => {

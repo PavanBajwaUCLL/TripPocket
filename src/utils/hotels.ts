@@ -1,17 +1,12 @@
 import type { Hotel } from '../types/Hotel';
 import type { TripInput } from '../types/Trip';
-import { formatDate, formatDateRange, toDateString } from './date';
+import { formatDateRange, getTripDateError, toDateString } from './date';
 
 /** The first check-in comes first, and stays on the same dates go by name. */
 export function compareHotels(a: Hotel, b: Hotel): number {
   const toKey = (hotel: Hotel) =>
     `${hotel.checkInDate}${hotel.checkInTime ?? ''}${hotel.checkOutDate}${hotel.name}`;
   return toKey(a).localeCompare(toKey(b));
-}
-
-/** "15 April · 15:00", or only the date when the time is not known. */
-export function formatStayMoment(date: string, time: string | null): string {
-  return time === null ? formatDate(date) : `${formatDate(date)} · ${time}`;
 }
 
 /** "15 – 20 April · 123456" */
@@ -69,19 +64,14 @@ export function getStayErrors(
   checkOutDate: string | undefined,
   trip: Pick<TripInput, 'startDate' | 'endDate'>,
 ): StayErrors {
-  const outside = `Your trip is ${formatDateRange(trip.startDate, trip.endDate)}.`;
-  const isOutside = (date?: string) =>
-    date !== undefined && (date < trip.startDate || date > trip.endDate);
   const isTooEarly =
     checkInDate !== undefined && checkOutDate !== undefined && checkOutDate <= checkInDate;
 
   return {
-    checkIn: isOutside(checkInDate) ? outside : undefined,
+    checkIn: getTripDateError(checkInDate, trip),
     checkOut: isTooEarly
       ? 'Choose a date after check-in.'
-      : isOutside(checkOutDate)
-        ? outside
-        : undefined,
+      : getTripDateError(checkOutDate, trip),
   };
 }
 
