@@ -68,7 +68,7 @@ export function FileSourceSheet({
             />
             <SheetRow
               icon="camera-outline"
-              label="Scan with camera"
+              label="Take a photo"
               onPress={() => closeAndThen(() => onChoose(takePicture))}
               testID="source-camera"
             />

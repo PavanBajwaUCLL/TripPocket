@@ -21,8 +21,8 @@ describe('Story_001: add a hotel and see it in the list', () => {
     cy.see('No hotels yet');
     cy.byTestId('add-button').click();
     cy.byTestId('save-button').click();
-    cy.see('Enter a hotel name.');
-    cy.see('Choose a date.');
+    cy.see('Which hotel is it?');
+    cy.see('Pick a date.');
     cy.then(() => expect(db.hotels).to.have.length(0));
   });
 
@@ -33,9 +33,9 @@ describe('Story_001: add a hotel and see it in the list', () => {
     cy.fill('name-input', 'Tokyo Central Hotel');
     cy.fill('check-in-date-input', inDays(7));
     cy.fill('check-out-date-input', inDays(7));
-    cy.see('Choose a date after check-in.');
+    cy.see('Pick a date after check-in.');
     cy.fill('check-out-date-input', inDays(20));
-    cy.see('Your trip is');
+    cy.see('Pick a date in your trip');
     cy.byTestId('save-button').click();
     cy.then(() => expect(db.hotels).to.have.length(0));
   });
@@ -67,6 +67,9 @@ describe('Story_001: add a hotel and see it in the list', () => {
     openHotels();
     cy.byTestId('add-button').click();
     cy.fill('name-input', 'Family Hotel');
+    cy.fill('check-in-date-input', inDays(6));
+    // Also before the check-out is chosen.
+    cy.byTestId('overlap-warning').should('contain', 'Tokyo Central Hotel');
     cy.fill('check-in-date-input', inDays(10));
     cy.fill('check-out-date-input', inDays(12));
     // Changing hotels on the same day is normal.
@@ -97,7 +100,7 @@ describe('Story_001: add a hotel and see it in the list', () => {
       db.failing = ['hotels'];
     });
     cy.byTestId('save-button').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.byTestId('name-input').should('have.value', 'Tokyo Central Hotel');
     // The file that was uploaded already is cleaned up.
     cy.then(() => expect(db.files).to.have.length(0));
@@ -178,7 +181,7 @@ describe('Story_003: edit and delete a hotel', () => {
 
     cy.byTestId('delete-button').click();
     cy.byTestId('confirm-button').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.then(() => {
       expect(db.hotels).to.have.length(1);
       db.failing = [];
@@ -241,12 +244,12 @@ describe('Story_004: keep the booking confirmation with the hotel', () => {
     const db = start([createHotel('Tokyo Central Hotel', 5, 10)]);
     openHotels();
     cy.chooseFile('upload-button', { ...PDF, fileName: 'a.txt', mimeType: 'text/plain' });
-    cy.see('Choose a PDF or an image');
+    cy.see('Choose a PDF or a photo');
     cy.chooseFile('upload-button', {
       ...PDF,
       contents: Cypress.Buffer.alloc(10 * 1024 * 1024 + 1),
     });
-    cy.see('This file is too big. The maximum is 10 MB.');
+    cy.see('This file is bigger than 10 MB.');
     cy.then(() => expect(db.files).to.have.length(0));
   });
 

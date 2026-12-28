@@ -10,6 +10,7 @@ import { getDataErrorMessage } from '../services';
 import { colors, spacing } from '../theme';
 import type { JourneyLeg, PassInput, TravelerInput } from '../types';
 import { getFlightTitle, getLegSummary } from '../utils/flights';
+import { getTakenNameError } from '../utils/names';
 
 interface TravelerFormProps {
   title: string;
@@ -47,11 +48,8 @@ export function TravelerForm({
     );
 
   const getNameError = () => {
-    const value = name.trim().toLowerCase();
-    if (value === '') return 'Enter a name.';
-    return otherNames.some((other) => other.toLowerCase() === value)
-      ? 'This traveler is already on this flight.'
-      : undefined;
+    if (name.trim() === '') return 'Who is traveling?';
+    return getTakenNameError(name, otherNames);
   };
 
   const handleSubmit = () => {

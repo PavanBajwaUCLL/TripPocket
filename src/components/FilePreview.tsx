@@ -1,4 +1,5 @@
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { WebView } from 'react-native-webview';
 import { FormError } from './auth/FormError';
 import { Icon, Spinner, Text } from './primitives';
 import { useFileUrl } from '../hooks/useFileUrl';
@@ -13,7 +14,7 @@ interface FilePreviewProps {
   openLabel: string;
 }
 
-/** Shows a stored image or PDF. Tap to open it large. */
+/** Shows a stored image or PDF, or an icon where a PDF cannot be shown. Tap to open it large. */
 export function FilePreview({
   path,
   emptyIcon = 'qr-code-outline',
@@ -51,9 +52,22 @@ export function FilePreview({
         style={({ pressed }) => [styles.box, pressed && styles.pressed]}
         testID="file-preview"
       >
-        {isPdf ? (
+        {isPdf && Platform.OS === 'ios' && (
+          // The box around it handles the tap.
+          <View pointerEvents="none" style={styles.image}>
+            <WebView
+              allowingReadAccessToURL={url}
+              originWhitelist={['file://*']}
+              scrollEnabled={false}
+              source={{ uri: url }}
+              style={styles.pdf}
+            />
+          </View>
+        )}
+        {isPdf && Platform.OS !== 'ios' && (
           <Icon name="document-text-outline" size={28} color={colors.primary} />
-        ) : (
+        )}
+        {!isPdf && (
           <Image source={{ uri: url }} resizeMode="contain" style={styles.image} />
         )}
         <Text size="bodyTight" weight="bold" color={colors.primary}>
@@ -79,4 +93,5 @@ const styles = StyleSheet.create({
   empty: { borderColor: colors.dashed, borderStyle: 'dashed', borderWidth: 1.5 },
   pressed: { opacity: 0.6 },
   image: { alignSelf: 'stretch', height: 220 },
+  pdf: { backgroundColor: 'transparent', flex: 1 },
 });

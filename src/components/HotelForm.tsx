@@ -65,7 +65,7 @@ export function HotelForm({
     .map((hotel) => hotel.name)
     .join(' and ');
   const getDateError = (date: string | undefined, stayError: string | undefined) =>
-    stayError ?? (isSubmitted && date === undefined ? 'Choose a date.' : undefined);
+    stayError ?? (isSubmitted && date === undefined ? 'Pick a date.' : undefined);
 
   const handleSubmit = () => {
     setIsSubmitted(true);
@@ -115,7 +115,7 @@ export function HotelForm({
           placeholder="Tokyo Central Hotel"
           autoCapitalize="words"
           error={
-            isSubmitted && values.name.trim() === '' ? 'Enter a hotel name.' : undefined
+            isSubmitted && values.name.trim() === '' ? 'Which hotel is it?' : undefined
           }
           testID="name-input"
         />
@@ -195,7 +195,6 @@ export function HotelForm({
             value={values.reservationNumber}
             onChangeText={(reservationNumber) => change({ reservationNumber })}
             placeholder="Optional"
-            autoCapitalize="characters"
             testID="reservation-input"
           />
         </FormRow>

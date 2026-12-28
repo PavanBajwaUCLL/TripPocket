@@ -9,6 +9,7 @@ import { useAction } from '../hooks/useAction';
 import { getDataErrorMessage } from '../services';
 import { spacing } from '../theme';
 import type { PickedFile, TicketFileInput } from '../types';
+import { getTakenNameError } from '../utils/names';
 
 interface TicketFileFormProps {
   title: string;
@@ -17,6 +18,8 @@ interface TicketFileFormProps {
   onBack: () => void;
   submitLabel: string;
   initialFile?: TicketFileInput;
+  /** Names on the other files of the ticket. */
+  otherNames: string[];
   /** Saves the file and leaves the screen. An error is shown in the form. */
   onSubmit: (ticketFile: TicketFileInput) => Promise<void>;
   /** Shown below the submit button. */
@@ -29,6 +32,7 @@ export function TicketFileForm({
   onBack,
   submitLabel,
   initialFile,
+  otherNames,
   onSubmit,
   secondaryAction,
 }: TicketFileFormProps) {
@@ -39,9 +43,11 @@ export function TicketFileForm({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const { isLoading, error, run } = useAction(getDataErrorMessage);
 
+  const nameError = getTakenNameError(name, otherNames);
+
   const handleSubmit = () => {
     setIsSubmitted(true);
-    if (isLoading || file === null) return;
+    if (isLoading || file === null || nameError !== undefined) return;
     run(() => onSubmit({ name: name.trim(), file }));
   };
 
@@ -69,6 +75,7 @@ export function TicketFileForm({
         onChangeText={setName}
         placeholder="Optional, for example Emma"
         autoCapitalize="words"
+        error={isSubmitted ? nameError : undefined}
         testID="name-input"
       />
       <FileField
@@ -81,7 +88,7 @@ export function TicketFileForm({
         testID="file"
       />
       <FormError
-        message={error ?? (isSubmitted && file === null ? 'Add a file.' : undefined)}
+        message={error ?? (isSubmitted && file === null ? 'Add a file first.' : undefined)}
       />
     </DetailScreen>
   );

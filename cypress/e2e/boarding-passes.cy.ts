@@ -51,7 +51,7 @@ describe('Boarding passes', () => {
       fileName: 'notes.txt',
       mimeType: 'text/plain',
     });
-    cy.see('Choose a PDF or an image');
+    cy.see('Choose a PDF or a photo');
     cy.then(() => expect(db.files).to.have.length(0));
   });
 
@@ -62,6 +62,13 @@ describe('Boarding passes', () => {
     cy.see('30C');
     cy.see('20:15');
     cy.get('[data-testid="next-flight-button"]:visible').should('not.exist');
+
+    // Back to the flight before it, and then to the list.
+    cy.see('Previous flight');
+    cy.goBack();
+    cy.byTestId('next-flight-button').should('exist');
+    cy.goBack();
+    cy.byTestId('add-button').should('exist');
   });
 
   it('adds a traveler with a seat and boarding pass for each flight', () => {
@@ -72,9 +79,9 @@ describe('Boarding passes', () => {
     cy.see('Doha → New Delhi');
 
     cy.byTestId('save-button').click();
-    cy.see('Enter a name.');
+    cy.see('Who is traveling?');
     cy.fill('name-input', TEST_USER.name);
-    cy.see('This traveler is already on this flight.');
+    cy.see('is already here. Add a last name.');
 
     cy.fill('name-input', 'Emma');
     cy.fill('seat-0-input', '14B');

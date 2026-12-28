@@ -92,7 +92,7 @@ export default function BoardingPassScreen() {
               label="Show next flight"
               variant="outline"
               onPress={() =>
-                router.replace({
+                router.push({
                   pathname: '/trips/[id]/flights/[flightId]',
                   params: {
                     id,

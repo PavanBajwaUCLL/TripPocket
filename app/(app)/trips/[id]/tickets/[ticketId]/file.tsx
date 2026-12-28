@@ -37,6 +37,9 @@ export default function TicketFileScreen() {
       onBack={() => goBack(fileId)}
       submitLabel={ticketFile === undefined ? 'Save file' : 'Save changes'}
       initialFile={ticketFile}
+      otherNames={ticket.files
+        .filter((item) => item !== ticketFile)
+        .map((item) => item.name)}
       onSubmit={async (input) => {
         if (ticketFile === undefined) {
           const { files } = await addFile(id, ticketId, input);
