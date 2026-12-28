@@ -4,6 +4,7 @@ import { getHotelFilePaths } from '../services/hotelService';
 import { getTicketFilePaths } from '../services/ticketService';
 import { getTripPhase } from '../utils/trips';
 import { useChecklistStore } from './useChecklistStore';
+import { useDocumentStore } from './useDocumentStore';
 import { useFlightStore } from './useFlightStore';
 import { useHotelStore } from './useHotelStore';
 import { useNoteStore } from './useNoteStore';
@@ -26,16 +27,19 @@ export async function saveForOffline(): Promise<void> {
       useTicketStore.getState().loadAllTickets(),
       useChecklistStore.getState().loadAllChecklists(),
       useNoteStore.getState().loadAllNotes(),
+      useDocumentStore.getState().loadAllDocuments(),
     ]);
     const { flightsByTrip } = useFlightStore.getState();
     const { hotelsByTrip } = useHotelStore.getState();
     const { ticketsByTrip } = useTicketStore.getState();
+    const { documentsByTrip } = useDocumentStore.getState();
     const paths = (useTripStore.getState().trips ?? [])
       .filter((trip) => getTripPhase(trip) !== 'past')
       .flatMap(({ id }) => [
         ...(flightsByTrip[id] ?? []).flatMap(getFilePaths),
         ...getHotelFilePaths(hotelsByTrip[id] ?? []),
         ...(ticketsByTrip[id] ?? []).flatMap(getTicketFilePaths),
+        ...(documentsByTrip[id] ?? []).map((document) => document.file),
       ]);
     await saveFilesOnDevice(paths);
   } catch (error) {

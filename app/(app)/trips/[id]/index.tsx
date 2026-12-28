@@ -136,6 +136,7 @@ export default function TripScreen() {
             title="Documents"
             subtitle="Passes, reservations, tickets"
             count={trip.itemCounts.document}
+            onPress={() => router.push(`/trips/${id}/documents`)}
           />
           <TripSectionCard
             variant="row"

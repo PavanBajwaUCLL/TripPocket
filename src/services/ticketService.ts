@@ -7,7 +7,7 @@ import type {
   TicketInput,
   TicketType,
 } from '../types/Ticket';
-import { removeFiles, uploadFile } from './fileService';
+import { removeFiles, saveWithFile } from './fileService';
 import { requireInternet } from './networkService';
 
 const TICKET_COLUMNS = `
@@ -102,21 +102,6 @@ export async function getAllTickets(): Promise<Record<string, Ticket[]>> {
     (ticketsByTrip[row.trip_id] ??= []).push(toTicket(row));
   });
   return ticketsByTrip;
-}
-
-/** Uploads a new file, and removes it again when saving fails. */
-async function saveWithFile(
-  file: string | PickedFile,
-  save: (path: string) => Promise<void>,
-): Promise<void> {
-  if (typeof file === 'string') return save(file);
-  const path = await uploadFile(file);
-  try {
-    await save(path);
-  } catch (error) {
-    await removeFiles([path]);
-    throw error;
-  }
 }
 
 async function insertFile(

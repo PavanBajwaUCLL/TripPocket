@@ -32,7 +32,7 @@ describe('Story_001: add a note and see it in the list', () => {
   it('shows the whole note with the same lines, below the others', () => {
     const db = start([createNote('Hotel address', 1)]);
     openNotes();
-    cy.see('Tap the pencil to edit a note');
+    cy.see('Little things worth remembering');
     cy.byTestId('add-button').click();
     cy.fill('title-input', 'Other notes');
     cy.fill('content-input', 'Book a restaurant{enter}Bring an adapter');

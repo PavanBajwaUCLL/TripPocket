@@ -60,7 +60,7 @@ export function TripCard(props: TripCardProps) {
                 {name}
               </Text>
               <Text color={colors.white}>{dates}</Text>
-              <Row gap="sm">
+              <Row gap="sm" wrap>
                 {props.chips.map((chip) => (
                   <Badge key={chip} label={chip} variant="onImage" />
                 ))}

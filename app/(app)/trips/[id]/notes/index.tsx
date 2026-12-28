@@ -13,7 +13,7 @@ export default function NotesScreen() {
   return (
     <SectionListScreen
       title="Notes"
-      subtitle={notes?.length ? 'Tap the pencil to edit a note' : undefined}
+      subtitle={notes?.length ? 'Little things worth remembering' : undefined}
       backLabel={trip?.name ?? 'Trip'}
       onBack={() => router.dismissTo(`/trips/${id}`)}
       addLabel="Add note"

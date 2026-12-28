@@ -12,7 +12,8 @@ type TableName =
   | 'tickets'
   | 'ticket_files'
   | 'checklist_items'
-  | 'notes';
+  | 'notes'
+  | 'documents';
 
 export interface FakeSupabase extends Record<TableName, Row[]> {
   users: Row[];
@@ -44,6 +45,7 @@ const CHILDREN: Partial<Record<TableName, [TableName, string][]>> = {
     ['tickets', 'trip_id'],
     ['checklist_items', 'trip_id'],
     ['notes', 'trip_id'],
+    ['documents', 'trip_id'],
   ],
   flights: [
     ['flight_stops', 'flight_id'],
@@ -104,6 +106,7 @@ export function startFakeSupabase(data: Partial<FakeSupabase> = {}): FakeSupabas
     ticket_files: [],
     checklist_items: [],
     notes: [],
+    documents: [],
     files: [],
     failing: [],
     isOffline: false,
@@ -114,7 +117,9 @@ export function startFakeSupabase(data: Partial<FakeSupabase> = {}): FakeSupabas
   const withChildren = (table: TableName, row: Row): Row => {
     const children = (CHILDREN[table] ?? []).map(([child, key]) => [
       child,
-      db[child].filter((item) => item[key] === row.id),
+      db[child]
+        .filter((item) => item[key] === row.id)
+        .map((item) => withChildren(child, item)),
     ]);
     return { ...row, ...Object.fromEntries(children) };
   };

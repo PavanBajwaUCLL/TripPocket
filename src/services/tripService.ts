@@ -1,14 +1,19 @@
 import { supabase } from '../../lib/supabase';
 import type { TicketType } from '../types/Ticket';
 import type { Trip, TripInput } from '../types/Trip';
+import { getDocuments } from './documentService';
 import { FileError, removeFiles } from './fileService';
 import { getFilePaths, getFlights } from './flightService';
 import { getHotelFilePaths, getHotels } from './hotelService';
 import { requireInternet } from './networkService';
 import { getTicketFilePaths, getTickets } from './ticketService';
 
-const TRIP_COLUMNS =
-  'id, name, destination, start_date, end_date, flights(id), hotels(id), tickets(type), checklist_items(id), notes(id)';
+const TRIP_COLUMNS = `
+  id, name, destination, start_date, end_date,
+  flights(boarding_passes!boarding_passes_flight_id_fkey(file_path)),
+  hotels(confirmation_path), tickets(type, ticket_files(id)),
+  checklist_items(id), notes(id), documents(id)
+`;
 
 interface TripRow {
   id: string;
@@ -16,11 +21,23 @@ interface TripRow {
   destination: string;
   start_date: string;
   end_date: string;
-  flights: { id: string }[];
-  hotels: { id: string }[];
-  tickets: { type: TicketType }[];
+  flights: { boarding_passes: { file_path: string | null }[] }[];
+  hotels: { confirmation_path: string | null }[];
+  tickets: { type: TicketType; ticket_files: { id: string }[] }[];
   checklist_items: { id: string }[];
   notes: { id: string }[];
+  documents: { id: string }[];
+}
+
+/** Files of the bookings, and documents that the traveler added. */
+function countDocuments({ flights, hotels, tickets, documents }: TripRow): number {
+  const passes = flights.flatMap((flight) => flight.boarding_passes);
+  return (
+    passes.filter((pass) => pass.file_path !== null).length +
+    hotels.filter((hotel) => hotel.confirmation_path !== null).length +
+    tickets.flatMap((ticket) => ticket.ticket_files).length +
+    documents.length
+  );
 }
 
 function toTrip(row: TripRow): Trip {
@@ -38,6 +55,7 @@ function toTrip(row: TripRow): Trip {
       ticket: row.tickets.length - rides,
       checklist: row.checklist_items.length,
       note: row.notes.length,
+      document: countDocuments(row),
     },
   };
 }
@@ -89,10 +107,11 @@ export async function updateTrip(id: string, trip: TripInput): Promise<Trip> {
 
 /** The database also deletes everything that belongs to the trip. */
 export async function deleteTrip(id: string): Promise<void> {
-  const [flights, hotels, tickets] = await Promise.all([
+  const [flights, hotels, tickets, documents] = await Promise.all([
     getFlights(id),
     getHotels(id),
     getTickets(id),
+    getDocuments(id),
   ]);
   const { error } = await supabase.from('trips').delete().eq('id', id);
   if (error) throw error;
@@ -100,6 +119,7 @@ export async function deleteTrip(id: string): Promise<void> {
     ...flights.flatMap(getFilePaths),
     ...getHotelFilePaths(hotels),
     ...tickets.flatMap(getTicketFilePaths),
+    ...documents.map((document) => document.file),
   ]);
 }
 

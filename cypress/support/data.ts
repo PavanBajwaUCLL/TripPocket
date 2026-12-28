@@ -128,6 +128,17 @@ export function createNote(title: string, position: number, content = '') {
   };
 }
 
+/** A document that was added to the trip to Japan. */
+export function createDocument(name: string, position: number) {
+  return {
+    id: `document-${position}`,
+    trip_id: 'trip-japan',
+    name,
+    file_path: `user-1/document-${position}.pdf`,
+    created_at: `2026-01-01T00:00:0${position}`,
+  };
+}
+
 export const PDF = {
   contents: Cypress.Buffer.from('%PDF-1.4 test'),
   fileName: 'boarding-pass.pdf',

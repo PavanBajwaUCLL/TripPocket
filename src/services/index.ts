@@ -1,5 +1,6 @@
 export * from './authService';
 export * from './checklistService';
+export * from './documentService';
 export * from './fileService';
 export * from './flightService';
 export * from './hotelService';

@@ -1,5 +1,6 @@
 import {
   createChecklistItem,
+  createDocument,
   createHotel,
   createNote,
   createTicket,
@@ -177,6 +178,40 @@ describe('Offline', () => {
     cy.see('No connection. Check your internet and try again.');
     cy.byTestId('content-input').should('have.value', '1234');
     cy.then(() => expect(db.notes[0].content).to.equal('4821'));
+  });
+
+  it('shows a travel folder that you never opened before', () => {
+    const db = startFakeSupabase({
+      trips: [createTrip('Japan', 5, 19)],
+      hotels: [createHotel('Kyoto Hotel', 5, 10, { confirmation_path: 'user-1/a.pdf' })],
+      documents: [createDocument('Visa', 1)],
+    });
+    cy.login();
+    cy.see('Japan');
+    cy.window().should((window) => {
+      const saved = Object.entries(window.localStorage).some(
+        ([key, value]) => key.endsWith('.documents') && value.includes('Visa'),
+      );
+      expect(saved).to.equal(true);
+    });
+
+    cy.then(() => {
+      db.isOffline = true;
+    });
+    cy.visit('/home', {
+      onBeforeLoad: (window) => {
+        Object.defineProperty(window.navigator, 'onLine', { get: () => false });
+      },
+    });
+    cy.byTestId('trip-card').click();
+    cy.byTestId('section-documents').click();
+    cy.see('Reservation Kyoto Hotel');
+    cy.byTestId('document-row').should('contain', 'Visa');
+    cy.byTestId('edit-document-button').click();
+    cy.fill('name-input', 'Other name');
+    cy.byTestId('save-button').click();
+    cy.see('No connection. Check your internet and try again.');
+    cy.then(() => expect(db.documents[0].name).to.equal('Visa'));
   });
 
   it('removes the saved data after signing out', () => {

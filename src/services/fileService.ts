@@ -80,3 +80,18 @@ export async function removeFiles(paths: string[]): Promise<void> {
   const { error } = await supabase.storage.from(BUCKET).remove(paths);
   if (error && __DEV__) console.warn('Files not removed:', error);
 }
+
+/** Uploads a new file before saving, and removes it again when saving fails. */
+export async function saveWithFile<Result>(
+  file: string | PickedFile,
+  save: (path: string) => Promise<Result>,
+): Promise<Result> {
+  if (typeof file === 'string') return save(file);
+  const path = await uploadFile(file);
+  try {
+    return await save(path);
+  } catch (error) {
+    await removeFiles([path]);
+    throw error;
+  }
+}

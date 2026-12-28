@@ -83,6 +83,18 @@
     {
       "source": "/trips/:id/notes/:noteId",
       "destination": "/trips/[id]/notes/[noteId]"
+    },
+    {
+      "source": "/trips/:id/documents",
+      "destination": "/trips/[id]/documents"
+    },
+    {
+      "source": "/trips/:id/documents/new",
+      "destination": "/trips/[id]/documents/new"
+    },
+    {
+      "source": "/trips/:id/documents/:documentId",
+      "destination": "/trips/[id]/documents/[documentId]"
     }
   ]
 }

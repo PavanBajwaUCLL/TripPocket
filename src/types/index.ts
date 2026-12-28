@@ -21,4 +21,5 @@ export type {
   TicketInput,
   TicketType,
 } from './Ticket';
+export type { BookingDocument, TripDocument, TripDocumentInput } from './TripDocument';
 export type { Trip, TripInput, TripItemType } from './Trip';
