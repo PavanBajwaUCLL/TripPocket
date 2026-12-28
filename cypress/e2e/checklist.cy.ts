@@ -74,7 +74,7 @@ describe('Story_001: add items and see what is left', () => {
       db.failing = ['checklist_items'];
     });
     cy.byTestId('add-item-button').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.byTestId('item-input').should('have.value', 'Sunscreen');
     seeNumberOfItems(3);
   });
@@ -106,12 +106,31 @@ describe('Story_002: tick off an item', () => {
       db.failing = ['checklist_items'];
     });
     cy.byTestId('checklist-item').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.see('1 of 3 done');
   });
 });
 
 describe('Story_003: rename and delete items', () => {
+  it('deletes one item with a swipe, and brings it back when that fails', () => {
+    const db = start([
+      createChecklistItem('Passport', 1),
+      createChecklistItem('Phone', 2),
+    ]);
+    openChecklist();
+    // The button is outside the row until you swipe.
+    cy.get('[data-testid="swipe-delete-button"]').last().click({ force: true });
+    seeNumberOfItems(1);
+    cy.wrap(db).should(() => expect(db.checklist_items).to.have.length(1));
+
+    cy.then(() => {
+      db.failing = ['checklist_items'];
+    });
+    cy.get('[data-testid="swipe-delete-button"]').last().click({ force: true });
+    cy.byTestId('toast').should('contain', 'That didn’t work.');
+    cy.byTestId('checklist-item').should('contain', 'Passport');
+  });
+
   it('saves new names and deleted items together', () => {
     const db = startWithItems();
     openChecklist();
@@ -152,7 +171,7 @@ describe('Story_003: rename and delete items', () => {
     cy.byTestId('edit-button').click();
     cy.byTestId('item-name-input').clear();
     cy.byTestId('save-button').click();
-    cy.see('Enter a name.');
+    cy.see('Give this item a name.');
     cy.byTestId('item-name-input').type('wallet');
     cy.see('This is on your list already.');
     cy.fill('item-name-input', 'Tablet');
@@ -161,7 +180,7 @@ describe('Story_003: rename and delete items', () => {
       db.failing = ['checklist_items'];
     });
     cy.byTestId('save-button').click();
-    cy.see('Something went wrong. Please try again.');
+    cy.see('That didn’t work. Please try again.');
     cy.byTestId('item-name-input').should('have.value', 'Tablet');
   });
 

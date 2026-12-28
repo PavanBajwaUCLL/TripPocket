@@ -32,7 +32,7 @@ describe('the checklist', () => {
 
 describe('getItemNameError', () => {
   it.each(['', '   '])('refuses the empty name "%s"', (name) => {
-    expect(getItemNameError(name, [])).toBe('Enter a name.');
+    expect(getItemNameError(name, [])).toBe('Give this item a name.');
   });
 
   it.each(['Phone', 'phone', ' PHONE '])('refuses "%s" when it is on the list', (name) => {

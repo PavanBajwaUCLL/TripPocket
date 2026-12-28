@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, View } from 'react-native';
 import { FormError } from './auth/FormError';
 import { Icon, InputField, Spinner } from './primitives';
 import { useAction } from '../hooks/useAction';
@@ -21,7 +21,12 @@ export function AddItemField({ names, onAdd }: AddItemFieldProps) {
 
   const handleAdd = () => {
     const trimmed = name.trim();
-    if (isLoading || trimmed === '') return;
+    if (isLoading) return;
+    // Done on an empty field means that the list is ready.
+    if (trimmed === '') {
+      Keyboard.dismiss();
+      return;
+    }
     const problem = getItemNameError(trimmed, names);
     setNameError(problem);
     if (problem !== undefined) return;

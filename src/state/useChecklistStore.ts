@@ -7,7 +7,9 @@ import {
   renameChecklistItems,
   setChecklistItemDone,
 } from '../services/checklistService';
+import { requireInternet } from '../services/networkService';
 import type { ChecklistItem } from '../types/ChecklistItem';
+import { animateLayout } from '../utils/animateLayout';
 import { compareChecklistItems } from '../utils/checklist';
 import { createTripItems, keepTripItems } from './tripItems';
 import type { ItemsByTrip } from './tripItems';
@@ -20,6 +22,7 @@ interface ChecklistState {
   loadAllChecklists: () => Promise<void>;
   addItems: (tripId: string, names: string[]) => Promise<void>;
   toggleItem: (tripId: string, item: ChecklistItem) => Promise<void>;
+  deleteItem: (tripId: string, item: ChecklistItem) => Promise<void>;
   /** Saves the items that are left after editing, with their new names. */
   saveItems: (
     tripId: string,
@@ -46,21 +49,36 @@ export const useChecklistStore = create<ChecklistState>((set, get) => {
     loadAllChecklists: items.loadAll,
     addItems: async (tripId, names) => {
       const added = await addChecklistItems(tripId, names);
+      animateLayout();
       added.forEach((item) => items.add(tripId, item));
     },
     toggleItem: async (tripId, item) => {
       // A second tap waits, otherwise the two changes can arrive in the wrong order.
       if (savingIds.has(item.id)) return;
       savingIds.add(item.id);
-      // Shows the change immediately, and undoes it when saving fails.
-      items.replace(tripId, { ...item, isDone: !item.isDone });
       try {
+        // Without internet nothing changes, otherwise the item goes on and off again.
+        await requireInternet();
+        // Shows the change immediately, and undoes it when saving fails.
+        items.replace(tripId, { ...item, isDone: !item.isDone });
         items.replace(tripId, await setChecklistItemDone(item.id, !item.isDone));
       } catch (error) {
         items.replace(tripId, item);
         throw error;
       } finally {
         savingIds.delete(item.id);
+      }
+    },
+    deleteItem: async (tripId, item) => {
+      await requireInternet();
+      animateLayout();
+      items.remove(tripId, item.id);
+      try {
+        await deleteChecklistItems([item.id]);
+      } catch (error) {
+        animateLayout();
+        items.add(tripId, item);
+        throw error;
       }
     },
     saveItems: async (tripId, edited) => {

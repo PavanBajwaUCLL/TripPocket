@@ -15,6 +15,8 @@ interface DetailScreenProps {
   action?: React.ReactNode;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  /** Short message over the screen. */
+  toast?: string;
 }
 
 /** Layout of every screen below the tabs: back button, title, content and button. */
@@ -26,9 +28,10 @@ export function DetailScreen({
   action,
   children,
   footer,
+  toast,
 }: DetailScreenProps) {
   return (
-    <PaddedScreen footer={footer}>
+    <PaddedScreen footer={footer} toast={toast}>
       <View style={styles.back}>
         <BackButton onPress={onBack} />
         <View style={styles.backLabel}>

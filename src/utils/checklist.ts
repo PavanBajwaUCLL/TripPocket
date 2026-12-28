@@ -29,7 +29,7 @@ export function getChecklistSummary(items: ChecklistItem[]): string {
 /** What is wrong with a name. "Phone" and "phone " are the same item. */
 export function getItemNameError(name: string, otherNames: string[]): string | undefined {
   const toKey = (value: string) => value.trim().toLowerCase();
-  if (toKey(name) === '') return 'Enter a name.';
+  if (toKey(name) === '') return 'Give this item a name.';
   return otherNames.some((other) => toKey(other) === toKey(name))
     ? 'This is on your list already.'
     : undefined;

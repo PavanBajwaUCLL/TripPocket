@@ -1,7 +1,7 @@
 import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Screen, Stack } from './primitives';
+import { Screen, Stack, Toast } from './primitives';
 import { colors, spacing } from '../theme';
 
 const TOP_PADDING = 56;
@@ -10,10 +10,12 @@ interface PaddedScreenProps {
   children: React.ReactNode;
   /** Stays at the bottom of the screen. */
   footer?: React.ReactNode;
+  /** Short message over the screen. */
+  toast?: string;
 }
 
 /** White scrolling screen that keeps clear of the notch and the keyboard. */
-export function PaddedScreen({ children, footer }: PaddedScreenProps) {
+export function PaddedScreen({ children, footer, toast }: PaddedScreenProps) {
   const insets = useSafeAreaInsets();
 
   return (
@@ -38,6 +40,7 @@ export function PaddedScreen({ children, footer }: PaddedScreenProps) {
           {footer}
         </View>
       </Screen>
+      <Toast message={toast ?? ''} visible={toast !== undefined} />
     </KeyboardAvoidingView>
   );
 }

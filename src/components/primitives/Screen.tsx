@@ -1,4 +1,4 @@
-import { RefreshControl, ScrollView, View, StyleSheet } from 'react-native';
+import { Platform, RefreshControl, ScrollView, View, StyleSheet } from 'react-native';
 import { colors, spacing } from '../../theme';
 
 interface ScreenProps {
@@ -35,6 +35,8 @@ export function Screen({
       contentContainerStyle={[styles.content, styles[padding]]}
       // Otherwise the first tap on a button only closes the keyboard.
       keyboardShouldPersistTaps="handled"
+      // Dragging the screen closes the keyboard. A browser does this by itself.
+      keyboardDismissMode={Platform.OS === 'web' ? 'none' : 'on-drag'}
       refreshControl={
         onRefresh && (
           <RefreshControl
