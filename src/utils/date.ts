@@ -82,3 +82,24 @@ export function getTripDateError(
   }
   return `Your trip is ${formatDateRange(trip.startDate, trip.endDate)}.`;
 }
+
+const WEEKDAYS = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
+
+/** "Thursday" */
+export function getWeekday(value: string): string {
+  return WEEKDAYS[parseDate(value).getDay()];
+}
+
+/** "15 Apr" */
+export function formatShortDate(value: string): string {
+  const date = parseDate(value);
+  return `${date.getDate()} ${MONTHS[date.getMonth()].slice(0, 3)}`;
+}

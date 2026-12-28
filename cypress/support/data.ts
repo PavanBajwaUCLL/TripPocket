@@ -139,6 +139,19 @@ export function createDocument(name: string, position: number) {
   };
 }
 
+/** An own plan on the timeline of the trip to Japan. */
+export function createPlan(title: string, day: number, values: object = {}) {
+  return {
+    id: `plan-${title.toLowerCase().replace(/ /g, '-')}`,
+    trip_id: 'trip-japan',
+    title,
+    date: inDays(day),
+    time: null,
+    notes: '',
+    ...values,
+  };
+}
+
 export const PDF = {
   contents: Cypress.Buffer.from('%PDF-1.4 test'),
   fileName: 'boarding-pass.pdf',

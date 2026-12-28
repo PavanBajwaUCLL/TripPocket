@@ -8,5 +8,6 @@ export * from './itemService';
 export * from './networkService';
 export * from './noteService';
 export * from './onboardingService';
+export * from './planService';
 export * from './ticketService';
 export * from './tripService';

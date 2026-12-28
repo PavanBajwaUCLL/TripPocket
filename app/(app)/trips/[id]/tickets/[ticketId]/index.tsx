@@ -10,6 +10,7 @@ import { FileSourceSheet } from '@/components/FileSourceSheet';
 import { StyledButton } from '@/components/StyledButton';
 import { TicketCard } from '@/components/TicketCard';
 import { useAction } from '@/hooks/useAction';
+import { useBackToTimeline } from '@/hooks/useBackToTimeline';
 import { getDataErrorMessage } from '@/services';
 import { useTicketStore } from '@/state/useTicketStore';
 import { spacing } from '@/theme';
@@ -26,6 +27,9 @@ export default function TicketScreen() {
   }>();
   const { ticketsByTrip, addFile, updateFile, deleteFile } = useTicketStore();
   const { isLoading, error, run } = useAction(getDataErrorMessage);
+  const { backLabel, onBack } = useBackToTimeline('Tickets', () =>
+    router.dismissTo(`/trips/${id}/tickets`),
+  );
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [isConfirming, setIsConfirming] = useState(false);
 
@@ -56,8 +60,8 @@ export default function TicketScreen() {
     <DetailScreen
       title={ticket.name}
       subtitle={formatMoment(ticket.date, ticket.time)}
-      backLabel="Tickets"
-      onBack={() => router.dismissTo(`/trips/${id}/tickets`)}
+      backLabel={backLabel}
+      onBack={onBack}
       action={<EditButton accessibilityLabel="Edit ticket" onPress={editTicket} />}
       footer={
         <View style={styles.footer}>

@@ -8,6 +8,7 @@ import { useDocumentStore } from './useDocumentStore';
 import { useFlightStore } from './useFlightStore';
 import { useHotelStore } from './useHotelStore';
 import { useNoteStore } from './useNoteStore';
+import { usePlanStore } from './usePlanStore';
 import { useTicketStore } from './useTicketStore';
 import { useTripStore } from './useTripStore';
 
@@ -28,6 +29,7 @@ export async function saveForOffline(): Promise<void> {
       useChecklistStore.getState().loadAllChecklists(),
       useNoteStore.getState().loadAllNotes(),
       useDocumentStore.getState().loadAllDocuments(),
+      usePlanStore.getState().loadAllPlans(),
     ]);
     const { flightsByTrip } = useFlightStore.getState();
     const { hotelsByTrip } = useHotelStore.getState();

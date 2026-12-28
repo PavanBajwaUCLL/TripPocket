@@ -3,6 +3,7 @@ import {
   createDocument,
   createHotel,
   createNote,
+  createPlan,
   createTicket,
   createTrip,
   createTripWithFlight,
@@ -212,6 +213,39 @@ describe('Offline', () => {
     cy.byTestId('save-button').click();
     cy.see('No connection. Check your internet and try again.');
     cy.then(() => expect(db.documents[0].name).to.equal('Visa'));
+  });
+
+  it('shows a timeline that you never opened before', () => {
+    const db = startFakeSupabase({
+      trips: [createTrip('Japan', 5, 19)],
+      hotels: [createHotel('Kyoto Hotel', 5, 10)],
+      plans: [createPlan('Dinner', 6)],
+    });
+    cy.login();
+    cy.see('Japan');
+    cy.window().should((window) => {
+      const saved = Object.entries(window.localStorage).some(
+        ([key, value]) => key.endsWith('.plans') && value.includes('Dinner'),
+      );
+      expect(saved).to.equal(true);
+    });
+
+    cy.then(() => {
+      db.isOffline = true;
+    });
+    cy.visit('/home', {
+      onBeforeLoad: (window) => {
+        Object.defineProperty(window.navigator, 'onLine', { get: () => false });
+      },
+    });
+    cy.byTestId('trip-card').click();
+    cy.byTestId('section-timeline').click();
+    cy.see('Check-in Kyoto Hotel');
+    cy.byTestId('timeline-plan').should('contain', 'Dinner').click();
+    cy.fill('title-input', 'Lunch');
+    cy.byTestId('save-button').click();
+    cy.see('No connection. Check your internet and try again.');
+    cy.then(() => expect(db.plans[0].title).to.equal('Dinner'));
   });
 
   it('removes the saved data after signing out', () => {

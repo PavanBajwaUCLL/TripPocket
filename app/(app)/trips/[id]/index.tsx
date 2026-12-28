@@ -143,6 +143,7 @@ export default function TripScreen() {
             icon="calendar-outline"
             title="Timeline"
             subtitle="Your trip day by day"
+            onPress={() => router.push(`/trips/${id}/timeline`)}
           />
         </Stack>
       </View>

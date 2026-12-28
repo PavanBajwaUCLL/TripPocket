@@ -95,6 +95,18 @@
     {
       "source": "/trips/:id/documents/:documentId",
       "destination": "/trips/[id]/documents/[documentId]"
+    },
+    {
+      "source": "/trips/:id/timeline",
+      "destination": "/trips/[id]/timeline"
+    },
+    {
+      "source": "/trips/:id/timeline/new",
+      "destination": "/trips/[id]/timeline/new"
+    },
+    {
+      "source": "/trips/:id/timeline/:planId",
+      "destination": "/trips/[id]/timeline/[planId]"
     }
   ]
 }

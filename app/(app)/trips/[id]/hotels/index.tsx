@@ -5,6 +5,7 @@ import { HotelCard } from '@/components/HotelCard';
 import { ItemRow } from '@/components/ItemRow';
 import { SectionListScreen } from '@/components/SectionListScreen';
 import { useAction } from '@/hooks/useAction';
+import { useBackToTimeline } from '@/hooks/useBackToTimeline';
 import { useTripSection } from '@/hooks/useTripSection';
 import { getDataErrorMessage } from '@/services';
 import { useHotelStore } from '@/state/useHotelStore';
@@ -14,11 +15,15 @@ import { pickFile } from '@/utils/pickFile';
 import { formatCount } from '@/utils/trips';
 
 export default function HotelsScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  // `hotel` is the id of the hotel to open first.
+  const { id, hotel: hotelId } = useLocalSearchParams<{ id: string; hotel?: string }>();
   const { hotelsByTrip, loadHotels, updateHotel } = useHotelStore();
   const { trip, error, reload } = useTripSection(id, loadHotels);
   const upload = useAction(getDataErrorMessage);
-  const [selectedId, setSelectedId] = useState<string>();
+  const [selectedId, setSelectedId] = useState(hotelId);
+  const { backLabel, onBack } = useBackToTimeline(trip?.name ?? 'Trip', () =>
+    router.dismissTo(`/trips/${id}`),
+  );
 
   const hotels = hotelsByTrip[id];
   const openHotel =
@@ -35,8 +40,8 @@ export default function HotelsScreen() {
     <SectionListScreen
       title="Hotels"
       subtitle={hotels?.length ? formatCount(hotels.length, 'reservation') : undefined}
-      backLabel={trip?.name ?? 'Trip'}
-      onBack={() => router.dismissTo(`/trips/${id}`)}
+      backLabel={backLabel}
+      onBack={onBack}
       addLabel="Add hotel"
       onAdd={() => router.push(`/trips/${id}/hotels/new`)}
       emptyTitle="No hotels yet"

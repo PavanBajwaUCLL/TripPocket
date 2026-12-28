@@ -14,6 +14,7 @@ export type {
 export type { Hotel, HotelInput } from './Hotel';
 export type { Note, NoteInput } from './Note';
 export type { PickedFile } from './PickedFile';
+export type { Plan, PlanInput, TimelineItem } from './Plan';
 export type {
   Ticket,
   TicketFile,

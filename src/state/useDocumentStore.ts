@@ -8,11 +8,9 @@ import {
 } from '../services/documentService';
 import type { TripDocument, TripDocumentInput } from '../types/TripDocument';
 import { compareDocuments } from '../utils/documents';
+import { loadBookings } from './loadBookings';
 import { createTripItems, keepTripItems } from './tripItems';
 import type { ItemsByTrip } from './tripItems';
-import { useFlightStore } from './useFlightStore';
-import { useHotelStore } from './useHotelStore';
-import { useTicketStore } from './useTicketStore';
 
 interface DocumentState {
   /**
@@ -67,8 +65,6 @@ keepTripItems(useDocumentStore, 'documents', (state) => state.documentsByTrip, {
 export async function loadTravelFolder(tripId: string): Promise<void> {
   await Promise.all([
     useDocumentStore.getState().loadDocuments(tripId),
-    useFlightStore.getState().loadFlights(tripId),
-    useHotelStore.getState().loadHotels(tripId),
-    useTicketStore.getState().loadTickets(tripId),
+    loadBookings(tripId),
   ]);
 }

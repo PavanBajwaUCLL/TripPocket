@@ -7,6 +7,7 @@ import { EditButton } from '@/components/EditButton';
 import { StyledButton } from '@/components/StyledButton';
 import { TravelerTabs } from '@/components/TravelerTabs';
 import { useAction } from '@/hooks/useAction';
+import { useBackToTimeline } from '@/hooks/useBackToTimeline';
 import { getDataErrorMessage } from '@/services';
 import { useFlightStore } from '@/state/useFlightStore';
 import { useTripStore } from '@/state/useTripStore';
@@ -25,6 +26,10 @@ export default function BoardingPassScreen() {
   const trip = useTripStore((state) => state.trips?.find((item) => item.id === id));
   const { flightsByTrip, updateTraveler } = useFlightStore();
   const { isLoading, error, run } = useAction(getDataErrorMessage);
+  const { backLabel, onBack } = useBackToTimeline(
+    trip === undefined ? 'Flights' : `${trip.name} · Flights`,
+    () => router.dismissTo(`/trips/${id}/flights`),
+  );
 
   const flights = flightsByTrip[id] ?? [];
   const legs = flights.flatMap(getJourneyLegs);
@@ -64,8 +69,8 @@ export default function BoardingPassScreen() {
   return (
     <DetailScreen
       title="Boarding pass"
-      backLabel={trip === undefined ? 'Flights' : `${trip.name} · Flights`}
-      onBack={() => router.dismissTo(`/trips/${id}/flights`)}
+      backLabel={backLabel}
+      onBack={onBack}
       action={
         <EditButton
           accessibilityLabel="Edit flight"

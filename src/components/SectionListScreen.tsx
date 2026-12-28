@@ -10,6 +10,8 @@ interface SectionListScreenProps {
   onBack: () => void;
   addLabel: string;
   onAdd: () => void;
+  /** Stays above the items, also when there are none. */
+  header?: React.ReactNode;
   emptyTitle: string;
   emptyDescription: string;
   /** Undefined while the items are loading for the first time. */
@@ -27,6 +29,7 @@ export function SectionListScreen({
   onBack,
   addLabel,
   onAdd,
+  header,
   emptyTitle,
   emptyDescription,
   count,
@@ -54,6 +57,7 @@ export function SectionListScreen({
       {count === undefined && error !== undefined && (
         <StyledButton label="Try again" variant="secondary" onPress={onRetry} />
       )}
+      {header}
       {count === 0 && (
         <EmptyState title={emptyTitle} description={emptyDescription} />
       )}

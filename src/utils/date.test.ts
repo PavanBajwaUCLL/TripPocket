@@ -2,8 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   formatDate,
   formatDateRange,
+  formatShortDate,
   fromTimestamp,
   getTripDateError,
+  getWeekday,
   parseDate,
   parseTime,
   toDateString,
@@ -83,5 +85,13 @@ describe('getTripDateError', () => {
 
   it.each(['2030-04-13', '2030-04-29'])('refuses %s', (date) => {
     expect(getTripDateError(date, trip)).toBe('Your trip is 14 – 28 April 2030.');
+  });
+});
+
+describe('days on the timeline', () => {
+  it('knows the weekday and a short date', () => {
+    expect(getWeekday('2027-04-15')).toBe('Thursday');
+    expect(getWeekday('2027-04-18')).toBe('Sunday');
+    expect(formatShortDate('2027-04-05')).toBe('5 Apr');
   });
 });
