@@ -63,6 +63,14 @@
     {
       "source": "/trips/:id/tickets/:ticketId/file",
       "destination": "/trips/[id]/tickets/[ticketId]/file"
+    },
+    {
+      "source": "/trips/:id/checklist",
+      "destination": "/trips/[id]/checklist"
+    },
+    {
+      "source": "/trips/:id/checklist/edit",
+      "destination": "/trips/[id]/checklist/edit"
     }
   ]
 }

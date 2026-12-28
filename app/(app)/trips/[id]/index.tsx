@@ -120,6 +120,7 @@ export default function TripScreen() {
               icon="checkmark"
               title="Checklist"
               subtitle={describe('checklist', 'item')}
+              onPress={() => router.push(`/trips/${id}/checklist`)}
             />
             <TripSectionCard
               variant="tile"

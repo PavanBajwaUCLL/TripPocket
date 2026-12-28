@@ -1,4 +1,5 @@
 import {
+  createChecklistItem,
   createHotel,
   createTicket,
   createTrip,
@@ -106,6 +107,42 @@ describe('Offline', () => {
     cy.byTestId('save-button').click();
     cy.see('No connection. Check your internet and try again.');
     cy.then(() => expect(db.tickets[0].name).to.equal('Art museum'));
+  });
+
+  it('shows a checklist that you never opened before', () => {
+    const db = startFakeSupabase({
+      trips: [createTrip('Japan', 5, 19)],
+      checklist_items: [createChecklistItem('Passport', 1)],
+    });
+    cy.login();
+    cy.see('Japan');
+    cy.window().should((window) => {
+      const saved = Object.entries(window.localStorage).some(
+        ([key, value]) => key.endsWith('.checklists') && value.includes('Passport'),
+      );
+      expect(saved).to.equal(true);
+    });
+
+    cy.then(() => {
+      db.isOffline = true;
+    });
+    cy.visit('/home', {
+      onBeforeLoad: (window) => {
+        Object.defineProperty(window.navigator, 'onLine', { get: () => false });
+      },
+    });
+    cy.byTestId('trip-card').click();
+    cy.byTestId('section-checklist').click();
+    cy.byTestId('checklist-item').should('contain', 'Passport').click();
+    cy.see('No connection. Check your internet and try again.');
+    cy.see('0 of 1 done');
+    cy.fill('item-input', 'Phone');
+    cy.byTestId('add-item-button').click();
+    cy.get('[data-testid="checklist-item"]:visible').should('have.length', 1);
+    cy.then(() => {
+      expect(db.checklist_items).to.have.length(1);
+      expect(db.checklist_items[0].is_done).to.equal(false);
+    });
   });
 
   it('removes the saved data after signing out', () => {

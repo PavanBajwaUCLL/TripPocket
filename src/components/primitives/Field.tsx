@@ -4,18 +4,28 @@ import { Text } from './Text';
 
 interface FieldProps {
   label: string;
+  /** For a field that explains itself. Screen readers still read the label. */
+  isLabelHidden?: boolean;
   children: React.ReactNode;
   error?: string;
   isFocused?: boolean;
 }
 
 /** Label, box and error message shared by every form field. */
-export function Field({ label, children, error, isFocused = false }: FieldProps) {
+export function Field({
+  label,
+  isLabelHidden = false,
+  children,
+  error,
+  isFocused = false,
+}: FieldProps) {
   return (
     <View style={styles.container}>
-      <Text size="bodyTight" weight="semibold" color={colors.muted}>
-        {label}
-      </Text>
+      {!isLabelHidden && (
+        <Text size="bodyTight" weight="semibold" color={colors.muted}>
+          {label}
+        </Text>
+      )}
       <View
         style={[
           styles.box,

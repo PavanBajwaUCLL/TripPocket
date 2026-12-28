@@ -3,6 +3,7 @@ import { getFilePaths } from '../services/flightService';
 import { getHotelFilePaths } from '../services/hotelService';
 import { getTicketFilePaths } from '../services/ticketService';
 import { getTripPhase } from '../utils/trips';
+import { useChecklistStore } from './useChecklistStore';
 import { useFlightStore } from './useFlightStore';
 import { useHotelStore } from './useHotelStore';
 import { useTicketStore } from './useTicketStore';
@@ -11,8 +12,8 @@ import { useTripStore } from './useTripStore';
 let isSaving = false;
 
 /**
- * Saves all flights, hotels and tickets, and the files of trips that are not over
- * yet, so they also open without internet when you never looked at them before.
+ * Saves all flights, hotels, tickets and checklists, and the files of trips that are
+ * not over yet, so they also open without internet when you never looked at them before.
  */
 export async function saveForOffline(): Promise<void> {
   if (isSaving) return;
@@ -22,6 +23,7 @@ export async function saveForOffline(): Promise<void> {
       useFlightStore.getState().loadAllFlights(),
       useHotelStore.getState().loadAllHotels(),
       useTicketStore.getState().loadAllTickets(),
+      useChecklistStore.getState().loadAllChecklists(),
     ]);
     const { flightsByTrip } = useFlightStore.getState();
     const { hotelsByTrip } = useHotelStore.getState();

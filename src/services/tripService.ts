@@ -8,7 +8,7 @@ import { requireInternet } from './networkService';
 import { getTicketFilePaths, getTickets } from './ticketService';
 
 const TRIP_COLUMNS =
-  'id, name, destination, start_date, end_date, flights(id), hotels(id), tickets(type)';
+  'id, name, destination, start_date, end_date, flights(id), hotels(id), tickets(type), checklist_items(id)';
 
 interface TripRow {
   id: string;
@@ -19,6 +19,7 @@ interface TripRow {
   flights: { id: string }[];
   hotels: { id: string }[];
   tickets: { type: TicketType }[];
+  checklist_items: { id: string }[];
 }
 
 function toTrip(row: TripRow): Trip {
@@ -34,6 +35,7 @@ function toTrip(row: TripRow): Trip {
       hotel: row.hotels.length,
       transport: rides,
       ticket: row.tickets.length - rides,
+      checklist: row.checklist_items.length,
     },
   };
 }

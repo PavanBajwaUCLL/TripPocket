@@ -33,6 +33,8 @@ export function Screen({
     <ScrollView
       style={[styles.scroll, background]}
       contentContainerStyle={[styles.content, styles[padding]]}
+      // Otherwise the first tap on a button only closes the keyboard.
+      keyboardShouldPersistTaps="handled"
       refreshControl={
         onRefresh && (
           <RefreshControl

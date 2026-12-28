@@ -7,6 +7,7 @@ export const colors = {
   ink: '#0d1b3e',
   muted: '#5b6779',
   border: '#dde3ec',
+  checkbox: '#9aa9b6',
   dashed: '#b8c4cf',
   field: '#f4f6fa',
   danger: '#b42318',

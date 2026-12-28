@@ -10,7 +10,8 @@ type TableName =
   | 'boarding_passes'
   | 'hotels'
   | 'tickets'
-  | 'ticket_files';
+  | 'ticket_files'
+  | 'checklist_items';
 
 export interface FakeSupabase extends Record<TableName, Row[]> {
   users: Row[];
@@ -40,6 +41,7 @@ const CHILDREN: Partial<Record<TableName, [TableName, string][]>> = {
     ['flights', 'trip_id'],
     ['hotels', 'trip_id'],
     ['tickets', 'trip_id'],
+    ['checklist_items', 'trip_id'],
   ],
   flights: [
     ['flight_stops', 'flight_id'],
@@ -98,6 +100,7 @@ export function startFakeSupabase(data: Partial<FakeSupabase> = {}): FakeSupabas
     hotels: [],
     tickets: [],
     ticket_files: [],
+    checklist_items: [],
     files: [],
     failing: [],
     isOffline: false,
@@ -127,6 +130,8 @@ export function startFakeSupabase(data: Partial<FakeSupabase> = {}): FakeSupabas
     lastId += 1;
     const row = {
       id: `${table}-${lastId}`,
+      // Only the checklist uses this, a stop has its own position.
+      position: 100 + lastId,
       created_at: `2027-01-01T00:00:00.${String(lastId).padStart(6, '0')}`,
       ...values,
     };

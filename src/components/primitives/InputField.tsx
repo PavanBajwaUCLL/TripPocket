@@ -10,11 +10,13 @@ interface InputFieldProps
     TextInputProps,
     | 'autoCapitalize'
     | 'autoComplete'
+    | 'blurOnSubmit'
     | 'keyboardType'
     | 'onSubmitEditing'
     | 'returnKeyType'
   > {
   label: string;
+  isLabelHidden?: boolean;
   value: string;
   onChangeText: (text: string) => void;
   placeholder?: string;
@@ -25,6 +27,7 @@ interface InputFieldProps
 
 export function InputField({
   label,
+  isLabelHidden,
   value,
   onChangeText,
   placeholder,
@@ -38,7 +41,12 @@ export function InputField({
   const [isRevealed, setIsRevealed] = useState(false);
 
   return (
-    <Field label={label} error={error} isFocused={isFocused}>
+    <Field
+      label={label}
+      isLabelHidden={isLabelHidden}
+      error={error}
+      isFocused={isFocused}
+    >
       <TextInput
         {...inputProps}
         accessibilityLabel={label}
