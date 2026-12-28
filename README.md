@@ -60,7 +60,8 @@ The app currently has:
 * **Checklist** of a trip, to tick off what is packed or arranged.
 * **Notes** of a trip.
 * **Documents** of a trip: the files of all flights, hotels and tickets in one list, and other documents that you add.
-* **Offline**: trips, flights, hotels, tickets and their files, checklists, notes and documents are saved on the device, so you can view them without internet. In a browser this does not include the files.
+* **Timeline** of a trip, with the bookings of each day and your own plans in between.
+* **Offline**: trips, flights, hotels, tickets and their files, checklists, notes, documents and the timeline are saved on the device, so you can view them without internet. In a browser this does not include the files.
 * **Profile screen**, with your name, email and sign out.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -112,6 +113,7 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 | `checklist_items` | Items on the checklist of a trip, and which ones are done |
 | `notes` | Notes of a trip |
 | `documents` | Documents that belong to no flight, hotel or ticket, such as a travel insurance |
+| `plans` | Own plans on the timeline, such as a dinner with friends |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -149,7 +151,7 @@ The target audience, roadmap and competitors are described in [docs/idea.md](doc
 
 ### Tests
 
-* Unit tests of the functions for dates, trips, flights, hotels, tickets, checklists, notes, documents and passwords
+* Unit tests of the functions for dates, trips, flights, hotels, tickets, checklists, notes, documents, the timeline and passwords
   ```sh
   npm test
   ```
@@ -176,7 +178,7 @@ Three AI agents help to build this app: `features` describes a feature, `develop
 5. Tap a trip to see its overview, and the pencil to edit or delete it.
 6. Use the bottom navigation to switch between Trips and Profile.
 
-The other sections of a trip and the other Profile rows are not active yet.
+The other Profile rows are not active yet.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

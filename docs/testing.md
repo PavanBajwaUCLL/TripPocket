@@ -153,10 +153,23 @@ A step marked with 📱 can only be tested on a phone or simulator.
 2. Add a travel insurance. 📱 Try the photos, the camera and the files. It is under Added by you, with a pencil.
 3. Change its name, replace its file and delete it.
 
+## Timeline
+
+**Your bookings**
+1. Open the timeline of a trip with a flight, a hotel and a ticket. All of them are on the right day, and the hotel is there at check-in and at check-out.
+2. Tap each one. The booking opens, and going back leads to the timeline. 📱 Also try the swipe of iOS and the back button of Android.
+3. Open a trip that is going on now. The timeline opens on today.
+4. Tap a day without a dot. It is a free day. 📱 Scroll through the days, and All stays in view.
+
+**Your own plans**
+1. Choose a day and add a plan. The date is filled in already, and the plan is between the bookings of that day.
+2. Tap the plan and change its date. The timeline shows the new day.
+3. Tap Delete from timeline and then Cancel. The plan is still there. Confirm, and it is gone.
+
 ## Offline 📱
 
 1. Open Home with internet and wait a moment.
 2. Turn on airplane mode, close the app and open it again. You are still signed in and see your trips.
-3. Open a flight and its boarding pass, a hotel and its confirmation, a ticket with its files, and the documents. Both photos and PDFs open.
+3. Open a flight and its boarding pass, a hotel and its confirmation, a ticket with its files, the documents and the timeline. Both photos and PDFs open.
 4. Try to edit a flight and to tick off an item on the checklist. You see "No connection" and nothing changes.
 5. Turn airplane mode off. The offline message disappears.

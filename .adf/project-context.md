@@ -20,9 +20,10 @@ What every agent must know about TripPocket. Keep it short, and link to other do
 - Checklist: add, tick off, rename and delete items.
 - Notes: list, add, edit and delete, with a warning when you leave without saving.
 - Documents: all files of a trip in one list, and documents that the traveler adds.
-- Trips, flights, hotels, tickets and their files, checklists, notes and documents can be viewed without internet. Changes need internet.
+- Timeline: the bookings of a trip for each day, with own plans in between.
+- Trips, flights, hotels, tickets and their files, checklists, notes, documents and the timeline can be viewed without internet. Changes need internet.
 
-The sections that are not built yet are visible on the trip, but cannot be opened. The roadmap in `docs/idea.md` shows what is left.
+Every section of a trip is built. The roadmap in `docs/idea.md` shows what is left.
 
 ## Technology
 
@@ -62,6 +63,7 @@ Flights are the best example of a complete feature: `app/(app)/trips/[id]/flight
 - Percentages in absolutely positioned elements ignore the padding of the parent on native, unlike on web.
 - A new screen with an id in its path also needs a rewrite in `vercel.json`.
 - Work happens on the branch `dev`. The developer makes every commit, with a message in English.
+- A booking can be opened from its list and from the timeline. `useBackToTimeline` makes sure that going back leads to the right one.
 - Texts in the app are short and friendly. They do not explain which button to tap.
 - Keys are in `.env` and in Vercel, never in the repository.
 
