@@ -27,7 +27,6 @@ Travelers keep what they still have to pack or arrange in their head or on a pap
 - The title is "Checklist", with "Before you leave · 4 of 6 done" and a progress bar below it.
 - Each item has a box to tick off and its name. A ticked item is grey.
 - Below the items is the field "Add an item" with a plus button.
-- At the bottom: "A reminder only: no passport details are stored."
 - Empty: "Nothing on your list yet", with a short explanation and the button "Add suggestions". Loading: grey placeholders. Error: a message with "Try again".
 
 **Edit checklist**, opened with the pencil
@@ -129,3 +128,4 @@ The developer approved these answers on 28 December 2026.
 | OQ-2 | The design has a pencil, but no screen for it. What does it do? | It opens the list for editing: change names, delete items, then "Save changes" or "Cancel" |
 | OQ-3 | Can you tick off items without internet? | No, changes need internet everywhere in the app. You can view the list |
 | OQ-4 | Do ticked items move to the bottom? | No, every item stays in its place, so nothing jumps while you tap |
+| OQ-5 | Is the text "A reminder only: no passport details are stored" from the design needed? | No, the app never asks for passport details |

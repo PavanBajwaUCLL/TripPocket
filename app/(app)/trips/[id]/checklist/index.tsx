@@ -3,14 +3,13 @@ import { AddItemField } from '@/components/AddItemField';
 import { FormError } from '@/components/auth/FormError';
 import { DetailScreen } from '@/components/DetailScreen';
 import { EditButton } from '@/components/EditButton';
-import { Checkbox, EmptyState, Skeleton, Text } from '@/components/primitives';
+import { Checkbox, EmptyState, Skeleton } from '@/components/primitives';
 import { ProgressBar } from '@/components/ProgressBar';
 import { StyledButton } from '@/components/StyledButton';
 import { useAction } from '@/hooks/useAction';
 import { useTripSection } from '@/hooks/useTripSection';
 import { getDataErrorMessage } from '@/services';
 import { useChecklistStore } from '@/state/useChecklistStore';
-import { colors } from '@/theme';
 import { countDone, getChecklistSummary, SUGGESTED_ITEMS } from '@/utils/checklist';
 
 export default function ChecklistScreen() {
@@ -37,11 +36,6 @@ export default function ChecklistScreen() {
             onPress={() => router.push(`/trips/${id}/checklist/edit`)}
           />
         )
-      }
-      footer={
-        <Text size="sm" color={colors.muted} align="center">
-          A reminder only: no passport details are stored.
-        </Text>
       }
     >
       <FormError message={error ?? toggle.error ?? suggest.error} />
