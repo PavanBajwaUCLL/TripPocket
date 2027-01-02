@@ -11,6 +11,7 @@ interface TripCardBaseProps {
   name: string;
   dates: string;
   illustration: ImageSourcePropType;
+  onPress: () => void;
 }
 
 interface FeaturedTripCardProps extends TripCardBaseProps {
@@ -26,17 +27,17 @@ interface CompactTripCardProps extends TripCardBaseProps {
 type TripCardProps = FeaturedTripCardProps | CompactTripCardProps;
 
 export function TripCard(props: TripCardProps) {
-  const { name, dates, illustration, variant } = props;
+  const { name, dates, illustration, variant, onPress } = props;
   const details =
     props.variant === "featured" ? props.chips.join(", ") : props.status;
 
   return (
-    <Card>
-      <View
-        accessible
-        accessibilityLabel={`${name}, ${dates}, ${details}`}
-        style={[styles.photo, styles[`${variant}Photo`]]}
-      >
+    <Card
+      accessibilityLabel={`${name}, ${dates}, ${details}`}
+      onPress={onPress}
+      testID="trip-card"
+    >
+      <View style={[styles.photo, styles[`${variant}Photo`]]}>
         <Image
           source={illustration}
           resizeMode="cover"
@@ -50,11 +51,16 @@ export function TripCard(props: TripCardProps) {
         {props.variant === "featured" ? (
           <View style={styles.featuredContent}>
             <Stack gap="xs">
-              <Text size="title" weight="extrabold" color={colors.white}>
+              <Text
+                size="title"
+                weight="extrabold"
+                color={colors.white}
+                numberOfLines={1}
+              >
                 {name}
               </Text>
               <Text color={colors.white}>{dates}</Text>
-              <Row gap="sm">
+              <Row gap="sm" wrap>
                 {props.chips.map((chip) => (
                   <Badge key={chip} label={chip} variant="onImage" />
                 ))}
@@ -63,15 +69,20 @@ export function TripCard(props: TripCardProps) {
           </View>
         ) : (
           <View style={styles.compactContent}>
-            <Row justify="space-between" align="flex-end">
-              <Stack>
-                <Text size="cardTitle" weight="extrabold" color={colors.white}>
+            <Row justify="space-between" align="flex-end" gap="sm">
+              <View style={styles.compactText}>
+                <Text
+                  size="cardTitle"
+                  weight="extrabold"
+                  color={colors.white}
+                  numberOfLines={1}
+                >
                   {name}
                 </Text>
                 <Text size="bodyTight" color={colors.white}>
                   {dates}
                 </Text>
-              </Stack>
+              </View>
               <Badge label={props.status} variant="onImage" />
             </Row>
           </View>
@@ -99,6 +110,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: 20,
   },
+  compactText: { flex: 1 },
   compactContent: {
     bottom: 12,
     left: spacing.md,

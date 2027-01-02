@@ -1,37 +1,48 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
-import { useAuthStore } from '../src/state/useAuthStore';
-import { InputField } from '../src/components/primitives/InputField';
-import { StyledButton } from '../src/components/StyledButton';
-import { Stack } from '../src/components/primitives/Stack';
-import { Text } from '../src/components/primitives/Text';
+import { AuthLink } from '@/components/auth/AuthLink';
+import { AuthScreen } from '@/components/auth/AuthScreen';
+import { FormError } from '@/components/auth/FormError';
+import { GuestOnly } from '@/components/auth/GuestOnly';
+import { InputField } from '@/components/primitives';
+import { StyledButton } from '@/components/StyledButton';
+import { useAuthAction } from '@/hooks/useAuthAction';
+import { useAuthStore } from '@/state/useAuthStore';
+import { getEmailError, normalizeEmail } from '@/validation';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const { login, isLoading } = useAuthStore();
+  const { error, run } = useAuthAction();
 
-  const handleLogin = async () => {
-    setError('');
-    try {
-      await login(email, password);
-      router.replace('/');
-    } catch {
-      setError('Login failed. Check your credentials.');
-    }
+  const emailError = getEmailError(email);
+  const passwordError = password === '' ? 'Fill in your password.' : undefined;
+
+  const handleLogin = () => {
+    setIsSubmitted(true);
+    if (isLoading || emailError !== undefined || passwordError !== undefined) return;
+
+    // On success GuestOnly redirects to Home.
+    run(() => login(normalizeEmail(email), password));
   };
 
   return (
-    <View style={styles.container}>
-      <Stack gap="lg" padding="lg">
-        <Text size="xl" weight="bold" align="center">Welcome back</Text>
+    <GuestOnly>
+      <AuthScreen
+        title="Sign in now"
+        subtitle="Please sign in to continue to TripPocket"
+      >
         <InputField
           label="Email"
           value={email}
           onChangeText={setEmail}
           placeholder="you@example.com"
+          keyboardType="email-address"
+          autoComplete="email"
+          onSubmitEditing={handleLogin}
+          error={isSubmitted ? emailError : undefined}
           testID="email-input"
         />
         <InputField
@@ -39,20 +50,31 @@ export default function LoginScreen() {
           value={password}
           onChangeText={setPassword}
           secureTextEntry
+          autoComplete="current-password"
+          onSubmitEditing={handleLogin}
+          error={isSubmitted ? passwordError : undefined}
           testID="password-input"
-          error={error !== '' ? error : undefined}
         />
+        <AuthLink
+          label="Forgot Password?"
+          align="flex-end"
+          onPress={() => router.push('/forgot-password')}
+          testID="forgot-password-link"
+        />
+        <FormError message={error} />
         <StyledButton
-          label="Log in"
+          label="Sign In"
           onPress={handleLogin}
           isLoading={isLoading}
           testID="login-button"
         />
-      </Stack>
-    </View>
+        <AuthLink
+          prefix="Don’t have an account?"
+          label="Sign up"
+          onPress={() => router.replace('/sign-up')}
+          testID="sign-up-link"
+        />
+      </AuthScreen>
+    </GuestOnly>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1 },
-});

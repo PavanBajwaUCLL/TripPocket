@@ -10,15 +10,22 @@ const TOP_PADDING = 56;
 interface TabScreenProps {
   active: 'trips' | 'profile';
   children: React.ReactNode;
+  onRefresh?: () => void;
+  isRefreshing?: boolean;
 }
 
-export function TabScreen({ active, children }: TabScreenProps) {
+export function TabScreen({
+  active,
+  children,
+  onRefresh,
+  isRefreshing,
+}: TabScreenProps) {
   const insets = useSafeAreaInsets();
 
   return (
     <Screen scrollable={false} padding="none" backgroundColor={colors.white}>
       <StatusBar style="dark" />
-      <Screen padding="none">
+      <Screen padding="none" onRefresh={onRefresh} isRefreshing={isRefreshing}>
         <View
           style={[
             styles.content,

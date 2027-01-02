@@ -2,5 +2,111 @@
   "buildCommand": "npx expo export -p web",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "framework": null
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/trips/:id",
+      "destination": "/trips/[id]"
+    },
+    {
+      "source": "/trips/:id/edit",
+      "destination": "/trips/[id]/edit"
+    },
+    {
+      "source": "/trips/:id/flights",
+      "destination": "/trips/[id]/flights"
+    },
+    {
+      "source": "/trips/:id/flights/new",
+      "destination": "/trips/[id]/flights/new"
+    },
+    {
+      "source": "/trips/:id/flights/:flightId",
+      "destination": "/trips/[id]/flights/[flightId]"
+    },
+    {
+      "source": "/trips/:id/flights/:flightId/edit",
+      "destination": "/trips/[id]/flights/[flightId]/edit"
+    },
+    {
+      "source": "/trips/:id/flights/:flightId/traveler",
+      "destination": "/trips/[id]/flights/[flightId]/traveler"
+    },
+    {
+      "source": "/trips/:id/hotels",
+      "destination": "/trips/[id]/hotels"
+    },
+    {
+      "source": "/trips/:id/hotels/new",
+      "destination": "/trips/[id]/hotels/new"
+    },
+    {
+      "source": "/trips/:id/hotels/:hotelId",
+      "destination": "/trips/[id]/hotels/[hotelId]"
+    },
+    {
+      "source": "/trips/:id/tickets",
+      "destination": "/trips/[id]/tickets"
+    },
+    {
+      "source": "/trips/:id/tickets/new",
+      "destination": "/trips/[id]/tickets/new"
+    },
+    {
+      "source": "/trips/:id/tickets/:ticketId",
+      "destination": "/trips/[id]/tickets/[ticketId]"
+    },
+    {
+      "source": "/trips/:id/tickets/:ticketId/edit",
+      "destination": "/trips/[id]/tickets/[ticketId]/edit"
+    },
+    {
+      "source": "/trips/:id/tickets/:ticketId/file",
+      "destination": "/trips/[id]/tickets/[ticketId]/file"
+    },
+    {
+      "source": "/trips/:id/checklist",
+      "destination": "/trips/[id]/checklist"
+    },
+    {
+      "source": "/trips/:id/checklist/edit",
+      "destination": "/trips/[id]/checklist/edit"
+    },
+    {
+      "source": "/trips/:id/notes",
+      "destination": "/trips/[id]/notes"
+    },
+    {
+      "source": "/trips/:id/notes/new",
+      "destination": "/trips/[id]/notes/new"
+    },
+    {
+      "source": "/trips/:id/notes/:noteId",
+      "destination": "/trips/[id]/notes/[noteId]"
+    },
+    {
+      "source": "/trips/:id/documents",
+      "destination": "/trips/[id]/documents"
+    },
+    {
+      "source": "/trips/:id/documents/new",
+      "destination": "/trips/[id]/documents/new"
+    },
+    {
+      "source": "/trips/:id/documents/:documentId",
+      "destination": "/trips/[id]/documents/[documentId]"
+    },
+    {
+      "source": "/trips/:id/timeline",
+      "destination": "/trips/[id]/timeline"
+    },
+    {
+      "source": "/trips/:id/timeline/new",
+      "destination": "/trips/[id]/timeline/new"
+    },
+    {
+      "source": "/trips/:id/timeline/:planId",
+      "destination": "/trips/[id]/timeline/[planId]"
+    }
+  ]
 }

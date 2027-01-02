@@ -27,19 +27,25 @@ An app where each trip has its own place for flights, hotels and documents, with
 
 **Final version: native app**
 
-- [ ] Connect Home and Profile to the database
-- [ ] Sign in and sign up. Maybe with Google and Apple aswell (If i have extra time)
-- [ ] Forgot password with email code verification
-- [ ] Create a new trip screen
-- [ ] Trip overview with all trip sections
-- [ ] Flights: list, add a flight, view and upload boarding pass
-- [ ] Hotels: list, add a hotel, upload booking confirmation
-- [ ] Transport and tickets: list, add a ticket, view and change QR code
-- [ ] Documents: travel folder with all passes, reservations and tickets
-- [ ] Checklist: tick off items and add new ones
-- [ ] Notes: add, edit and delete notes
-- [ ] Timeline: view the trip day by day, add, edit and delete items
-- [ ] Native iOS and Android builds
+- [x] Connect Home and Profile to the database
+- [x] Sign in and sign up
+- [ ] Sign in with Google and Apple (if I have extra time)
+- [x] Forgot password with email code verification
+- [x] Create a new trip screen
+- [x] Trip overview with all trip sections
+- [x] Edit and delete a trip
+- [x] Flights: list, add, edit and delete a flight, with stops
+- [x] Boarding pass: view and upload, for several travelers
+- [x] View trips, flights, hotels, tickets and their files, checklists, notes, documents and the timeline without internet
+- [x] Hotels: list, add, edit and delete a hotel, upload booking confirmation
+- [x] Transport and tickets: list, add, edit and delete a ticket, view and change its files, such as a QR code or barcode
+- [x] Documents: travel folder with all passes, reservations and tickets, and other documents
+- [x] Checklist: tick off items, add, rename and delete them
+- [x] Notes: add, edit and delete notes
+- [x] Timeline: view the trip day by day with all bookings, add, edit and delete own plans
+- [x] Profile: change your name and password, find help and delete your account
+- [ ] Native Android build, the version that is delivered
+- [x] Native iOS build, only used to test on an iPhone
 
 ## Who are the competitors?
 

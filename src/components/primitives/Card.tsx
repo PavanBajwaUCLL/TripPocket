@@ -1,18 +1,33 @@
-import { View, Pressable, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { colors, spacing } from '../../theme';
+import { PressableScale } from '../PressableScale';
 
 interface CardProps {
   children: React.ReactNode;
   onPress?: () => void;
   variant?: 'plain' | 'outlined';
+  accessibilityLabel?: string;
+  testID?: string;
 }
 
-export function Card({ children, onPress, variant = 'plain' }: CardProps) {
+export function Card({
+  children,
+  onPress,
+  variant = 'plain',
+  accessibilityLabel,
+  testID,
+}: CardProps) {
   if (onPress !== undefined) {
     return (
-      <Pressable onPress={onPress} style={[styles.base, styles[variant]]}>
+      <PressableScale
+        accessibilityLabel={accessibilityLabel}
+        accessibilityRole="button"
+        onPress={onPress}
+        style={[styles.base, styles[variant]]}
+        testID={testID}
+      >
         {children}
-      </Pressable>
+      </PressableScale>
     );
   }
 

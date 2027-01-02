@@ -1,6 +1,9 @@
 node_modules/
 .expo/
 dist/
+# Native projects, made by Expo from app.json
+/ios
+/android
 web-build/
 cypress/videos/
 cypress/screenshots/

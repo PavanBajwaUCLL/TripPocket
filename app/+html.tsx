@@ -9,6 +9,9 @@ const registerServiceWorker = `
   }
 `;
 
+// Fields show focus with their own border.
+const fieldStyles = 'input:focus { outline: none; }';
+
 export default function Root({ children }: PropsWithChildren) {
   return (
     <html lang="en">
@@ -20,6 +23,7 @@ export default function Root({ children }: PropsWithChildren) {
         <link rel="manifest" href="/manifest.json" />
         <link rel="apple-touch-icon" href="/logo192.png" />
         <ScrollViewStyleReset />
+        <style dangerouslySetInnerHTML={{ __html: fieldStyles }} />
         <script dangerouslySetInnerHTML={{ __html: registerServiceWorker }} />
       </head>
       <body>{children}</body>
